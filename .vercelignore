@@ -1,0 +1,15 @@
+.git
+.cache
+.venv
+.env*
+node_modules
+frontend/dist
+public
+data/*.sqlite*
+data/downloads
+data/kofa-assets.json
+data/dictionaries/*.json
+data/dictionaries/raw
+**/__pycache__
+test-results
+playwright-report
