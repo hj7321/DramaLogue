@@ -4,7 +4,8 @@
   "buildCommand": "npm ci --include=dev && npm run build && node scripts/vercel-static.mjs",
   "functions": {
     "backend/main.py": {
-      "excludeFiles": "{node_modules/**,frontend/**,public/**,tests/**,docs/**,scripts/**}"
+      "includeFiles": "frontend/dist/**",
+      "excludeFiles": "{node_modules/**,frontend/src/**,frontend/public/**,tests/**,docs/**,scripts/**}"
     }
   }
 }

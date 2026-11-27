@@ -32,7 +32,7 @@ npm start
 
 ## Vercel 배포
 
-저장소 루트를 [Vercel FastAPI 프로젝트](https://vercel.com/docs/frameworks/backend/fastapi)로 가져오거나 `vercel deploy --prod`를 실행합니다. Vercel은 Python 3.12에서 `/api/*`를 실행하고, 빌드된 프런트엔드와 글꼴은 CDN에서 제공합니다. 추가 API 키는 필요하지 않습니다. `/api/health`로 상태를 확인할 수 있습니다.
+저장소 루트를 [Vercel FastAPI 프로젝트](https://vercel.com/docs/frameworks/backend/fastapi)로 가져오거나 `vercel deploy --prod`를 실행합니다. Vercel은 Python 3.12에서 `/api/*`를 실행하고, 같은 서비스에서 빌드된 프런트엔드와 글꼴을 제공합니다. 추가 API 키는 필요하지 않습니다. `/api/health`로 상태를 확인할 수 있습니다.
 
 사전과 KOFA 소장자료는 저장소의 압축 스냅샷을 읽습니다. 원본 JSON을 로컬에서 다시 수입했다면 `python scripts/pack_data.py`를 실행해 배포 스냅샷을 갱신합니다. Vercel 함수의 SQLite 색인은 임시 공간에서 재생성되며, 쓰기 가능한 영속 카탈로그가 필요한 온라인 작품 추가는 로컬 앱에서 제공합니다. 단어장과 학습장은 해당 브라우저와 접속 주소에 저장되므로 로컬 주소의 기록은 배포 URL에 자동으로 옮겨지지 않습니다.
 

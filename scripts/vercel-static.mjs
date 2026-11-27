@@ -1,9 +1,6 @@
-import {cp, readdir, realpath, unlink} from 'node:fs/promises';
+import {readdir, realpath, unlink} from 'node:fs/promises';
 import {join, sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
-
-// FastAPI's Vercel preset serves the root public directory from its CDN.
-await cp(new URL('../frontend/dist/', import.meta.url), new URL('../public/', import.meta.url), {recursive: true});
 
 if (process.env.VERCEL === '1') {
   // The upstream package ships frequencies for dozens of languages. The app
