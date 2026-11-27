@@ -1,0 +1,82 @@
+[
+  {
+    "source_id": "wikidata",
+    "scope": "us-film",
+    "status": "partial",
+    "imported_count": 399,
+    "checked_at": "2026-11-23T11:25:08.900875+00:00",
+    "note": "Wikidata P495=Q30, P364=Q1860, P31/P279*=Q11424. 메타데이터만 수입. 2페이지, 제외 1건. 이 조건에 누락된 작품·언어·유형은 포함하지 않으며 대사 확보를 뜻하지 않습니다."
+  },
+  {
+    "source_id": "wikidata",
+    "scope": "uk-film",
+    "status": "partial",
+    "imported_count": 399,
+    "checked_at": "2026-11-23T11:32:46.444732+00:00",
+    "note": "Wikidata P495=Q145, P364=Q1860, P31/P279*=Q11424. 메타데이터만 수입. 2페이지, 제외 1건. 이 조건에 누락된 작품·언어·유형은 포함하지 않으며 대사 확보를 뜻하지 않습니다."
+  },
+  {
+    "source_id": "wikidata",
+    "scope": "us-series",
+    "status": "partial",
+    "imported_count": 400,
+    "checked_at": "2026-11-23T11:33:58.577436+00:00",
+    "note": "Wikidata P495=Q30, P364=Q1860, P31/P279*=Q5398426. 메타데이터만 수입. 2페이지, 제외 0건. 이 조건에 누락된 작품·언어·유형은 포함하지 않으며 대사 확보를 뜻하지 않습니다."
+  },
+  {
+    "source_id": "wikidata",
+    "scope": "uk-series",
+    "status": "partial",
+    "imported_count": 394,
+    "checked_at": "2026-11-23T11:35:10.965685+00:00",
+    "note": "Wikidata P495=Q145, P364=Q1860, P31/P279*=Q5398426. 메타데이터만 수입. 2페이지, 제외 6건. 이 조건에 누락된 작품·언어·유형은 포함하지 않으며 대사 확보를 뜻하지 않습니다."
+  },
+  {
+    "source_id": "wikidata",
+    "scope": "jp-film",
+    "status": "partial",
+    "imported_count": 399,
+    "checked_at": "2026-11-23T11:36:38.861025+00:00",
+    "note": "Wikidata P495=Q17, P364=Q5287, P31/P279*=Q11424. 메타데이터만 수입. 2페이지, 제외 1건. 이 조건에 누락된 작품·언어·유형은 포함하지 않으며 대사 확보를 뜻하지 않습니다."
+  },
+  {
+    "source_id": "wikidata",
+    "scope": "jp-series",
+    "status": "partial",
+    "imported_count": 400,
+    "checked_at": "2026-11-23T11:37:51.014499+00:00",
+    "note": "Wikidata P495=Q17, P364=Q5287, P31/P279*=Q5398426. 메타데이터만 수입. 2페이지, 제외 0건. 이 조건에 누락된 작품·언어·유형은 포함하지 않으며 대사 확보를 뜻하지 않습니다."
+  },
+  {
+    "source_id": "wikidata",
+    "scope": "jp-anime",
+    "status": "partial",
+    "imported_count": 400,
+    "checked_at": "2026-11-23T11:39:02.356093+00:00",
+    "note": "Wikidata P495=Q17, P364=Q5287, P31/P279*=Q63952888. 메타데이터만 수입. 2페이지, 제외 0건. 이 조건에 누락된 작품·언어·유형은 포함하지 않으며 대사 확보를 뜻하지 않습니다."
+  },
+  {
+    "source_id": "wikidata",
+    "scope": "kr-film",
+    "status": "partial",
+    "imported_count": 400,
+    "checked_at": "2026-11-23T11:40:57.640157+00:00",
+    "note": "Wikidata P495=Q884, P364=Q9176, P31/P279*=Q11424. 메타데이터만 수입. 2페이지, 제외 0건. 이 조건에 누락된 작품·언어·유형은 포함하지 않으며 대사 확보를 뜻하지 않습니다."
+  },
+  {
+    "source_id": "wikidata",
+    "scope": "kr-series",
+    "status": "partial",
+    "imported_count": 400,
+    "checked_at": "2026-11-23T11:45:30.490029+00:00",
+    "note": "Wikidata P495=Q884, P364=Q9176, P31/P279*=Q5398426. 메타데이터만 수입. 2페이지, 제외 0건. 이 조건에 누락된 작품·언어·유형은 포함하지 않으며 대사 확보를 뜻하지 않습니다."
+  },
+  {
+    "source_id": "kofa",
+    "scope": "2026-09-02 공식 소장자료목록DB 중 시나리오 CSV",
+    "status": "complete_for_scope",
+    "imported_count": 113880,
+    "checked_at": "2026-11-19T16:12:37.536241+00:00",
+    "note": "파일 kofa-scenarios.csv의 자료 레코드 113880건, 중복/누락 제외 0건. 작품 수가 아님. 실제 CSV에 영화작품코드·제작국가·원어가 없어 작품 연결은 미확인입니다. 자료의 언어는 작품 원어를 뜻하지 않습니다. 대사 본문은 수집하지 않았습니다."
+  }
+]

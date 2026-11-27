@@ -1,0 +1,28 @@
+import {describe,expect,it} from 'vitest';
+import {sessionsJSON,sessionsMarkdown,vocabularyCSV,vocabularyMarkdown} from '../../frontend/src/export';
+import type {VocabularyEntry} from '../../frontend/src/types';
+import {example,meaningSource,session} from './fixtures';
+const entry:VocabularyEntry={id:'v1',number:7,language:'en',word:'light',meaning:'빛',examples:[example],created_at:'2026-11-17T00:00:00Z',reviewed:false};
+describe('Rights-aware exports',()=>{
+ it('exports a word without examples and keeps the review and attribution columns aligned',()=>{
+  const item={...entry,examples:[],meaning_sources:[meaningSource]};
+  const [header,row]=vocabularyCSV([item]).split('\r\n').map(line=>line.split(',').map(cell=>cell.replace(/^\uFEFF?"|"$/g,'')));
+  expect(row).toHaveLength(header.length);
+  expect(row[header.indexOf('확정한 뜻')]).toBe('빛');
+  expect(row[header.indexOf('예문')]).toBe('');
+  expect(row[header.indexOf('저장 시각')]).toBe(entry.created_at);
+  expect(row[header.indexOf('사전 원문 URL')]).toBe(meaningSource.source_url);
+  expect(vocabularyMarkdown([item])).toContain('light — 빛');
+ });
+ it('retains dictionary source, license and change notices in all export formats',()=>{
+  const item={...entry,meaning_sources:[meaningSource]};const value=session();value.terms[0].meaning_source=meaningSource;
+  for(const text of [vocabularyMarkdown([item]),vocabularyCSV([item]),sessionsMarkdown([value]),sessionsJSON([value])]){
+   expect(text).toContain(meaningSource.source);expect(text).toContain(meaningSource.source_url);expect(text).toContain(meaningSource.license_url);
+  }
+  expect(vocabularyMarkdown([item])).toContain('사용자가 수정함');expect(vocabularyCSV([item])).toContain('사용자가 수정함');
+ });
+ it('exports the numbered word, confirmed sense, source, context and explicit demo label',()=>{const text=vocabularyMarkdown([entry]);for(const value of ['[ 단어 7 ]','학습 언어: 영어','light — 빛','Carry the light.','https://example.org','장면 맥락','타임스탬프 정보 없음','실제 드라마 대사 아님'])expect(text).toContain(value);});
+ it('keeps chosen and supplemental examples in separate sections',()=>{const text=vocabularyMarkdown([{...entry,examples:[example,{...example,id:'extra',supplement_type:'격언'}]}]);expect(text).toContain('선택 작품 예문');expect(text).toContain('외부 보완 예문');});
+ it('never leaks restricted text through Markdown, CSV or JSON exports',()=>{const noExport={...example,rights:{...example.rights,export_text:false}};const item={...entry,examples:[noExport]};expect(vocabularyMarkdown([item])).not.toContain(example.quote);expect(vocabularyCSV([item])).not.toContain(example.quote);const value=session();value.results[0].selected_examples=[noExport];expect(sessionsJSON([value])).not.toContain(example.quote);expect(sessionsMarkdown([value])).not.toContain(example.quote);});
+ it('escapes CSV formulas, quotes and newlines',()=>{const csv=vocabularyCSV([{...entry,word:'=HYPERLINK("bad")',meaning:'첫 줄\n두 번째 줄'}]);expect(csv).toContain('"\'=HYPERLINK(""bad"")"');expect(csv).toContain('"첫 줄\n두 번째 줄"');expect(csv.startsWith('\uFEFF')).toBe(true);});
+});

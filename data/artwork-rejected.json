@@ -1,0 +1,72 @@
+{
+  "wd:Q1002254": {
+    "image": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Wacky_Races_-_The_Mean_Machine_%28cropped%29.jpg/960px-Wacky_Races_-_The_Mean_Machine_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Wacky_Races_-_The_Mean_Machine_(cropped).jpg",
+      "license_name": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "attribution": "big-ashb · Wacky Races - The Mean Machine",
+      "kind": "representative_image",
+      "filename": "File:Wacky Races - The Mean Machine (cropped).jpg",
+      "checked_at": "2026-11-23T11:26:16.560655+00:00",
+      "evidence_url": "https://www.wikidata.org/wiki/Q1002254"
+    },
+    "reason": "P18 links a related subject photograph; no verified poster, still, title-card or key-art role."
+  },
+  "wd:Q100278859": {
+    "image": {
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/6e/1981_Brixton_Riots.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "source_url": "https://commons.wikimedia.org/wiki/File:1981_Brixton_Riots.jpg",
+      "license_name": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "attribution": "Kim Aldis · https://kim-aldis.co.uk/the-1981-brixton-riots/",
+      "kind": "representative_image",
+      "filename": "File:1981 Brixton Riots.jpg",
+      "checked_at": "2026-11-23T11:26:21.966458+00:00",
+      "evidence_url": "https://www.wikidata.org/wiki/Q100278859"
+    },
+    "reason": "P18 links a related subject photograph; no verified poster, still, title-card or key-art role."
+  },
+  "wd:Q1004567": {
+    "image": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Inveraray_Castle%2C_Argyll_and_Bute%2C_Scotland-31May2010.jpg/960px-Inveraray_Castle%2C_Argyll_and_Bute%2C_Scotland-31May2010.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Inveraray_Castle,_Argyll_and_Bute,_Scotland-31May2010.jpg",
+      "license_name": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "attribution": "Son of Groucho from Scotland · Inverary Castle 4 Uploaded by Snowmanradio",
+      "kind": "representative_image",
+      "filename": "File:Inveraray Castle, Argyll and Bute, Scotland-31May2010.jpg",
+      "checked_at": "2026-11-23T11:26:21.967459+00:00",
+      "evidence_url": "https://www.wikidata.org/wiki/Q1004567"
+    },
+    "reason": "P18 links a related subject photograph; no verified poster, still, title-card or key-art role."
+  },
+  "wd:Q10060453": {
+    "image": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Gokusen_shrine.jpg/960px-Gokusen_shrine.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Gokusen_shrine.jpg",
+      "license_name": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "attribution": "撮影・編集：ITA-ATU 神社制作：NTV · 投稿者本人が2009年8月29日、日本テレビを来訪し撮影。後日、Arcsoft Photostudio5.5を使って編集。",
+      "kind": "representative_image",
+      "filename": "File:Gokusen shrine.jpg",
+      "checked_at": "2026-11-23T11:26:27.496807+00:00",
+      "evidence_url": "https://www.wikidata.org/wiki/Q10060453"
+    },
+    "reason": "P18 links a related subject photograph; no verified poster, still, title-card or key-art role."
+  },
+  "wd:Q101096725": {
+    "image": {
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Bell_Labs_Holmdel.jpg/960px-Bell_Labs_Holmdel.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Bell_Labs_Holmdel.jpg",
+      "license_name": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "attribution": "derivative work: MBisanz talk Bell_Labs_Holmdel,_The_Oval2.png: *derivative work: MBisanz talk Bell_Labs_Holmdel,_The_Oval.jpg: Lee Beaumont",
+      "kind": "representative_image",
+      "filename": "File:Bell Labs Holmdel.jpg",
+      "checked_at": "2026-11-23T11:26:38.651224+00:00",
+      "evidence_url": "https://www.wikidata.org/wiki/Q101096725"
+    },
+    "reason": "P18 links a related subject photograph; no verified poster, still, title-card or key-art role."
+  }
+}

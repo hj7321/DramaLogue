@@ -1,0 +1,10 @@
+fastapi>=0.115,<1
+uvicorn>=0.34,<1
+httpx>=0.28,<1
+lemminflect>=0.2.3,<0.3
+SudachiPy==0.6.11
+sudachidict_core==20260428
+kiwipiepy==0.24.1
+wordfreq==3.1.1
+pytest>=8.3,<10
+ruff>=0.9,<1

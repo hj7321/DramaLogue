@@ -1,0 +1,76 @@
+.dictionary-candidates{display:flex;flex-direction:column;align-items:stretch;max-height:260px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.dictionary-candidates button{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;white-space:normal;overflow-wrap:anywhere;line-height:1.65}
+.dictionary-candidates small{font-size:.7rem;opacity:.85}.dictionary-credit{font-size:.72rem;line-height:1.8;color:#526e92;overflow-wrap:anywhere;margin:8px 0}
+.dictionary-credit a{color:#305fa0;text-underline-offset:3px}.dictionary-provider{font-size:.8rem;line-height:1.8;margin:12px 0}.dictionary-provider p{margin:4px 0}
+
+.meaning-item .meaning-section-label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.8125rem;font-weight:700;color:#365b8d;margin:14px 0 9px}
+.meaning-section-label>span{font-size:.6875rem;font-weight:400;color:#627d9b}
+.meaning-item .dictionary-candidates{gap:12px;padding:3px 5px 11px;margin:0 -5px 8px}
+.meaning-item .dictionary-candidates button{padding:11px 12px;border-radius:10px;gap:6px;border-color:#d6e2f1;color:#365982;box-shadow:0 3px 10px #2c62831a}
+.meaning-item .dictionary-candidates button.active,
+.meaning-item .custom-meaning-editor{
+  background:#d5ebff;
+  color:#244f79;
+  box-shadow:none;
+}
+.meaning-item .dictionary-candidates button.active{padding:12px 13px;border:0}
+.dictionary-definition-row{display:flex;align-items:baseline;gap:8px;width:100%}
+.dictionary-definition-row .meaning-choice-state{flex-shrink:0;translate:0 -1px}
+.meaning-choice-state{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-size:.625rem;
+  font-weight:700;
+  line-height:1.2;
+  border-radius:5px;
+  padding:3px 6px;
+  background:#bbdcf8;
+  color:#244f79;
+  opacity:1;
+  margin-left:auto;
+  white-space:nowrap;
+}
+.custom-meaning-section{margin-top:14px;padding-top:13px;border-top:1px solid #e0e8f4}
+.custom-meaning-prompt{font-size:.75rem;color:#587493;margin:0 0 8px}
+.meaning-item .meaning-custom-toggle{width:100%;font-size:.8125rem;min-height:40px;padding:8px 12px;background:#fff}
+.custom-meaning-editor{padding:13px;border-radius:10px}
+.custom-meaning-editor input::placeholder{font-size:.75rem;font-weight:300;color:#66768d;opacity:1}
+.custom-meaning-heading{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.custom-meaning-heading label{font-size:.8125rem;font-weight:700;color:#345b8b}
+.custom-meaning-heading :is(.meaning-choice-state,.custom-meaning-cancel){font-size:.75rem;line-height:1.6}
+.custom-meaning-cancel{padding:3px 6px;border:0;background:transparent;border-radius:5px;color:#526e8e}
+.custom-meaning-help,.meaning-unavailable{font-size:.75rem;line-height:1.8;color:#587493;overflow-wrap:anywhere}
+.custom-meaning-help{margin-top:8px}
+.meaning-unavailable{padding:12px;background:#edf3fb;border-radius:9px;margin-top:14px}
+.meaning-unavailable p:first-child{font-weight:500;color:#355b89;margin-bottom:5px}
+.meaning-origin-note{font-size:.75rem;line-height:1.7;color:#567394;margin:8px 0}
+
+/* Match the middle sky tone of the page gradient. */
+.meaning-section .meaning-item{box-shadow:0 7px 18px -14px #274c8359}
+.meaning-section .meaning-item.meaning-confirmed{background:#b5f2ff;border-color:#8cd7ec;box-shadow:0 6px 16px #2c62831a}
+.meaning-confirmed .meaning-word strong{color:#244f79}
+.meaning-confirmed .meaning-word>span{padding:4px 8px;border:1px solid #91bfdf;border-radius:999px;background:#eaf7ff;color:#285d94;font-weight:700}
+.meaning-item.meaning-confirmed .meaning-section-label,
+.meaning-confirmed .dictionary-note,
+.meaning-confirmed .dictionary-credit,
+.meaning-confirmed .dictionary-credit a,
+.meaning-confirmed .custom-meaning-prompt{color:#245c79}
+.meaning-confirmed .meaning-section-label>span{color:#365f7d}
+.meaning-confirmed{
+  --confirmed-control-bg:#6597c5;
+  --confirmed-control-text:#fff;
+}
+.meaning-confirmed .meaning-choice-state{background:var(--confirmed-control-bg);color:var(--confirmed-control-text);font-weight:500}
+.meaning-confirmed .custom-meaning-heading label,
+.meaning-confirmed .custom-meaning-help,
+.meaning-confirmed .custom-meaning-cancel{color:#245c79}
+.meaning-confirmed .custom-meaning-editor input{background:#fff;color:#254d70}
+.meaning-confirmed .custom-meaning-section{border-top-color:#48bcd7}
+.meaning-item.meaning-confirmed .confirm-meaning:disabled{
+  opacity:1;
+  color:var(--confirmed-control-text);
+  background:var(--confirmed-control-bg);
+  border-color:var(--confirmed-control-bg);
+  box-shadow:none;
+}

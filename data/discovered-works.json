@@ -1,0 +1,112 @@
+[
+  {
+    "id": "wd:Q193462",
+    "title": "Gilmore Girls",
+    "original_title": "Gilmore Girls",
+    "aliases": [
+      "Gilmore Girls",
+      "길모어 걸스"
+    ],
+    "media_type": "tv_series",
+    "countries": [
+      "US"
+    ],
+    "original_language": "en",
+    "text_languages": [],
+    "year": 2000,
+    "source_id": "wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q193462",
+    "status": "metadata_only",
+    "verified_episode_count": null,
+    "declared_episode_count": null,
+    "is_demo": false,
+    "provenance": {
+      "original_title": "https://www.wikidata.org/wiki/Q193462",
+      "countries": "https://www.wikidata.org/wiki/Q193462",
+      "original_language": "https://www.wikidata.org/wiki/Q193462",
+      "media_type": "https://www.wikidata.org/wiki/Q193462",
+      "year": "https://www.wikidata.org/wiki/Q193462",
+      "title": "https://www.wikidata.org/wiki/Q193462",
+      "wikidata_instance_of": "Q5398426",
+      "year_property": "P580",
+      "metadata_checked_at": "2026-11-23T23:01:51.620945+00:00",
+      "discovery_scope": "2026-11-23 조사에서 확인한 공개 Wikidata 메타데이터 · API 제한 전 확인한 근거",
+      "aliases": "원제: Wikidata; 한국어 별칭: 사용자가 요청에 명시한 표기",
+      "research_date": "2026-11-23"
+    },
+    "assets": []
+  },
+  {
+    "id": "wd:Q199853",
+    "title": "Gossip Girl",
+    "original_title": "Gossip Girl",
+    "aliases": [
+      "Gossip Girl",
+      "가십걸"
+    ],
+    "media_type": "tv_series",
+    "countries": [
+      "US"
+    ],
+    "original_language": "en",
+    "text_languages": [],
+    "year": 2007,
+    "source_id": "wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q199853",
+    "status": "metadata_only",
+    "verified_episode_count": null,
+    "declared_episode_count": null,
+    "is_demo": false,
+    "provenance": {
+      "original_title": "https://www.wikidata.org/wiki/Q199853",
+      "countries": "https://www.wikidata.org/wiki/Q199853",
+      "original_language": "https://www.wikidata.org/wiki/Q199853",
+      "media_type": "https://www.wikidata.org/wiki/Q199853",
+      "year": "https://www.wikidata.org/wiki/Q199853",
+      "title": "https://www.wikidata.org/wiki/Q199853",
+      "wikidata_instance_of": "Q5398426",
+      "year_property": "P580",
+      "metadata_checked_at": "2026-11-23T23:01:51.620945+00:00",
+      "discovery_scope": "2026-11-23 조사에서 확인한 공개 Wikidata 메타데이터 · API 제한 전 확인한 근거",
+      "aliases": "원제: Wikidata; 한국어 별칭: 사용자가 요청에 명시한 표기",
+      "research_date": "2026-11-23"
+    },
+    "assets": []
+  },
+  {
+    "id": "wd:Q87346091",
+    "title": "Gossip Girl",
+    "original_title": "Gossip Girl",
+    "aliases": [
+      "Gossip Girl"
+    ],
+    "media_type": "tv_series",
+    "countries": [
+      "US"
+    ],
+    "original_language": "en",
+    "text_languages": [],
+    "year": 2021,
+    "source_id": "wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q87346091",
+    "status": "metadata_only",
+    "verified_episode_count": null,
+    "declared_episode_count": null,
+    "is_demo": false,
+    "provenance": {
+      "original_title": "https://www.wikidata.org/wiki/Q87346091",
+      "countries": "https://www.wikidata.org/wiki/Q87346091",
+      "original_language": "https://www.wikidata.org/wiki/Q87346091",
+      "media_type": "https://www.wikidata.org/wiki/Q87346091",
+      "year": "https://www.wikidata.org/wiki/Q87346091",
+      "title": "https://www.wikidata.org/wiki/Q87346091",
+      "wikidata_instance_of": "Q5398426",
+      "year_property": "P580",
+      "metadata_checked_at": "2026-11-23T23:01:51.620945+00:00",
+      "discovery_scope": "2026-11-23 조사에서 확인한 공개 Wikidata 메타데이터 · API 제한 전 확인한 근거",
+      "aliases": "https://www.wikidata.org/wiki/Q87346091",
+      "research_date": "2026-11-23"
+    },
+    "assets": []
+  }
+]
