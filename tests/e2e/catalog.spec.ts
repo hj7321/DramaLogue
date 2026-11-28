@@ -95,7 +95,8 @@ test('Search results open in a modal, continue after closing, reopen and save in
   await page.getByRole('button',{name:'이 뜻으로 확인',exact:true}).click();
   let release!:()=>void;
   const pending=new Promise<void>(resolve=>{release=resolve;});
-  await page.route('**/api/search',async route=>{await pending;await route.continue();});
+  let searchRequests = 0;
+  await page.route('**/api/search',async route=>{searchRequests++;await pending;await route.continue();});
   await page.getByRole('button',{name:'확정한 뜻으로 검색하기'}).click();
   const modal=page.getByRole('dialog',{name:'검색 결과',exact:true});
   await expect(modal).toBeVisible();await expect(modal).toContainText('단어별로 출처를 확인');
@@ -106,13 +107,30 @@ test('Search results open in a modal, continue after closing, reopen and save in
   release();await expect(page.getByRole('button',{name:'확정한 뜻으로 검색하기'})).toBeEnabled();
   await page.getByRole('button',{name:'검색 결과 다시 보기'}).click();
   await expect(modal.locator('.example-card')).toHaveCount(5);
+  const [first, second] = await modal.locator('.example-card').evaluateAll(cards =>
+    cards.slice(0, 2).map(card => card.getBoundingClientRect().toJSON()));
+  expect(second.left).toBe(first.left);
+  expect(second.top).toBeGreaterThanOrEqual(first.bottom);
+  const heading = modal.locator('.result-word-heading h3');
+  expect(await heading.locator('.result-meaning').evaluate(el => getComputedStyle(el).fontSize))
+    .toBe(await heading.locator('[lang]').evaluate(el => getComputedStyle(el).fontSize));
   await modal.getByRole('button',{name:'나만의 단어장에 저장',exact:true}).first().click();
   await expect(modal.getByRole('button',{name:'단어장에 저장됨'})).toHaveCount(1);
   await expect(modal).toContainText('나만의 단어장에 저장했어요.');
   await modal.screenshot({path:'.cache/test-results/search-modal-desktop.png'});
   await page.mouse.click(1,1);await expect(modal).toHaveCount(0);
   await expect(page.getByRole('button',{name:'검색 결과 다시 보기'})).toBeFocused();
-  await page.getByRole('button',{name:/^학습장/}).first().click();await expect(page.locator('.history-row')).toHaveCount(1);
+  const panel = page.locator('.learning-panel');
+  expect(await panel.evaluate(el => {
+    const scroll = el.querySelector('.learning-panel-scroll')!;
+    const box = el.getBoundingClientRect(), inner = scroll.getBoundingClientRect();
+    return scroll.scrollHeight > scroll.clientHeight && inner.top > box.top && inner.bottom < box.bottom && inner.right < box.right;
+  })).toBe(true);
+  await page.getByRole('button',{name:'확정한 뜻으로 검색하기'}).click();
+  await expect(modal.locator('.example-card')).toHaveCount(5);
+  expect(searchRequests).toBe(1);
+  await modal.getByRole('button',{name:'닫기',exact:true}).click();
+  await page.getByRole('button',{name:/^학습장/}).first().click();await expect(page.locator('.history-row')).toHaveCount(2);
   await page.getByRole('button',{name:/^나만의 단어장/}).first().click();
   await page.getByRole('button',{name:'상세 펼치기',exact:true}).click();
   await expect(page.locator('.vocabulary-entry .example-card')).toHaveCount(1);
@@ -130,6 +148,10 @@ test('Mobile result modal scrolls within the screen',async({page})=>{
   const pageScroll=await page.evaluate(()=>scrollY);
   const headingTop=await modal.locator('.modal-heading').evaluate(el=>el.getBoundingClientRect().top);
   await modal.locator('.modal-body').hover();await page.mouse.wheel(0,700);
+  expect(await modal.evaluate(el => {
+    const inner = el.querySelector('.modal-body')!.getBoundingClientRect(), box = el.getBoundingClientRect();
+    return inner.bottom < box.bottom - 6 && inner.right < box.right - 3;
+  })).toBe(true);
   await expect.poll(()=>modal.locator('.modal-body').evaluate(el=>el.scrollTop)).toBeGreaterThan(0);
   expect(await page.evaluate(()=>scrollY)).toBe(pageScroll);
   expect(await modal.locator('.modal-heading').evaluate(el=>el.getBoundingClientRect().top)).toBe(headingTop);

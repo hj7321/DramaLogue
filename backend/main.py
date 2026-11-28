@@ -3,12 +3,14 @@
 from pathlib import Path
 from typing import Literal
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from backend import catalog
+from backend.adapters import sita
+from backend.adapters.providers import ProviderUnavailable
 from backend.adapters.dictionaries import LocalDictionaryProvider, meanings
 from backend.domain.search import InvalidSelection, demo_source, search
 from backend.domain.recommendations import recommend
@@ -55,6 +57,7 @@ def sources():
         "search_enabled": False,
         "explanation_enabled": False,
         "catalog_discovery_enabled": not catalog.HOSTED,
+        "sita_configured": sita.configured(),
         "dictionaries": {language: LocalDictionaryProvider(language).status() for language in ("en", "ja", "ko")},
         "dictionary_details": {language: LocalDictionaryProvider(language).details() for language in ("en", "ja", "ko")},
     }
@@ -70,15 +73,27 @@ def list_assets(q: str = Query(default="", max_length=200),
 
 @app.post("/api/meanings")
 def find_meanings(request: MeaningRequest):
-    return meanings(request.language, request.words, request.mode)
+    return meanings(request.language, request.words, request.mode, request.explanation_language)
 
 
 @app.post("/api/search", response_model=SearchResult)
-def find_examples(request: SearchRequest):
+def find_examples(request: SearchRequest, response: Response):
     try:
-        return search(request, get_work=catalog.get_work, sources=catalog.sources_payload()["sources"])
+        result = search(request, get_work=catalog.get_work, sources=catalog.sources_payload()["sources"])
     except InvalidSelection as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
+    ttl = 0
+    if result.status in {"complete", "no_results"}:
+        if result.is_demo:
+            ttl = 60 * 60
+        elif result.searched_work_ids == [sita.WORK_ID]:
+            ttl = sita.transcript.remaining_cache_seconds()
+    examples = [*result.selected_examples, *result.supplement_examples]
+    if any(not (e.rights.persist_text and e.rights.retain_url and e.rights.display_excerpt)
+           or e.rights.expires_at is not None for e in examples) or any(not link.retain_url for link in result.links):
+        ttl = 0
+    response.headers["Cache-Control"] = f"private, max-age={ttl}" if ttl else "no-store"
+    return result
 
 
 @app.post("/api/recommendations", response_model=RecommendationResponse)
@@ -87,6 +102,8 @@ def recommend_expressions(request: RecommendationRequest):
         return recommend(request, get_work=catalog.get_work)
     except InvalidSelection as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
+    except ProviderUnavailable as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
 
 
 @app.get("/api/demo/{work_id}")

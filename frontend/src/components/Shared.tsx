@@ -1,4 +1,6 @@
+import { translator, useLocale } from '../i18n';
 import { useEffect, useId, useRef, type ReactNode } from 'react';
+import type {UiLanguage} from '../types';
 import { X } from 'lucide-react';
 
 export function SafeLink({ href, children, className }: { href?: string | null; children: ReactNode; className?: string }) {
@@ -19,6 +21,7 @@ export function EmptyState({ icon, title, children }: { icon: ReactNode; title: 
 }
 
 export function Modal({ title, children, onClose, compact = false, className = '' }: { title: string; children: ReactNode; onClose: () => void; compact?: boolean; className?: string }) {
+  const { t } = useLocale();
   const ref = useRef<HTMLDialogElement>(null);
   const id = useId();
   useEffect(() => {
@@ -38,7 +41,7 @@ export function Modal({ title, children, onClose, compact = false, className = '
     };
   }, []);
   return <dialog ref={ref} className={`modal ${compact ? 'modal-compact' : ''} ${className}`} aria-labelledby={id} onCancel={(event) => { event.preventDefault(); onClose(); }} onClick={(event) => { const rect = event.currentTarget.getBoundingClientRect(); if (event.target === event.currentTarget && (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)) onClose(); }}>
-    <div className="modal-heading"><h2 id={id} tabIndex={-1}>{title}</h2><button className="icon-button" onClick={onClose} aria-label="닫기"><X size={20} /></button></div>
+    <div className="modal-heading"><h2 id={id} tabIndex={-1}>{title}</h2><button className="icon-button" onClick={onClose} aria-label={t("닫기")}><X size={20} /></button></div>
     <div className="modal-body">{children}</div>
   </dialog>;
 }
@@ -47,8 +50,8 @@ export const languageNames: Record<string, string> = { en: '영어', ja: '일본
 export const mediaNames: Record<string, string> = { live_action_series: '실사 드라마', tv_series: 'TV 시리즈', anime_series: '애니메이션', film: '영화', other: '세부 유형 미확인' };
 export const statusNames: Record<string, string> = { metadata_only: '목록 정보만', text_listed: '대사 자료 목록 확인', original_verified: '원문 확인 · 권리 별도', rights_blocked: '권리 확인 전', demo: '가상 데모 작품' };
 export const countryNames: Record<string, string> = { US: '미국', GB: '영국', JP: '일본', KR: '한국', USA: '미국', UK: '영국', 'United States': '미국', 'United Kingdom': '영국', Japan: '일본', 'South Korea': '한국' };
-export function countriesLabel(countries: string[]) { return [...new Set(countries.map((country) => countryNames[country] ?? (/^Q\d+$/.test(country) ? '추가 제작 지역(출처 참조)' : country)))].join(' · ') || '제작 지역 미확인'; }
-export function formatDate(value: string) {
+export function countriesLabel(countries: string[], locale: UiLanguage = 'ko') { const t = translator(locale); return [...new Set(countries.map((country) => t(countryNames[country] ?? (/^Q\d+$/.test(country) ? '추가 제작 지역(출처 참조)' : country))))].join(' · ') || t('제작 지역 미확인'); }
+export function formatDate(value: string, locale: UiLanguage = 'ko') {
   const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? value : new Intl.DateTimeFormat('ko-KR', { month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' }).format(date);
+  return Number.isNaN(date.getTime()) ? value : new Intl.DateTimeFormat(locale, { month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' }).format(date);
 }

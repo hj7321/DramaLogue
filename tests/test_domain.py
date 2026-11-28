@@ -9,7 +9,7 @@ import pytest
 from fastapi.testclient import TestClient
 from pydantic import ValidationError
 
-from backend.adapters.dictionaries import LocalDictionaryProvider, meanings
+from backend.adapters.dictionaries import LocalDictionaryProvider, demo_sense_id, meanings
 from backend.adapters.providers import (
     DiscoveryQuery,
     OpenAIWebSearchProvider,
@@ -18,11 +18,28 @@ from backend.adapters.providers import (
     verify_passage,
 )
 from backend.domain.analyzers import match_word
-from backend.domain.demo import DEMO_RIGHTS, get_demo_works
+from backend.domain.demo import DEMO_RIGHTS, SENSES, get_demo_works
 from backend.domain.rights import approved_url, permitted, ro_particle, supplement_notice
 from backend.domain.search import InvalidSelection, search
 from backend.main import app
 from backend.models import Rights, SearchRequest
+
+
+@pytest.mark.parametrize("language", ["en", "ja", "ko"])
+def test_english_demo_definitions_resolve_to_their_original_senses(language):
+    for word, senses in SENSES[language].items():
+        candidates = meanings(language, [word], "demo", "en")["items"][0]["candidates"]
+        assert [item["id"] for item in candidates] == [sense[0] for sense in senses]
+        for item in candidates:
+            assert item["language"] == "en"
+            assert demo_sense_id(language, word, item["definition"]) == item["id"]
+
+
+def test_real_dictionary_refuses_unsupported_definition_language():
+    response = TestClient(app).post("/api/meanings", json={
+        "mode": "real", "language": "en", "explanation_language": "en", "words": ["light"],
+    })
+    assert response.status_code == 422
 
 
 def request(language="en", word="light", meaning="빛", work_ids=None, mode="demo"):
@@ -43,7 +60,7 @@ def test_five_matches_are_all_shown_and_have_real_spans(language, word, meaning)
         assert "".join(segment.text for segment in example.segments) == example.quote
         assert any(segment.match for segment in example.segments)
         assert example.verification == "demo"
-        assert example.timestamp is None
+        assert "timestamp" not in example.model_dump()
 
 
 @pytest.mark.parametrize("language,word,meaning", [("en", "run", "달리다"), ("ja", "走る", "달리다"), ("ko", "달리다", "뛰어서 가다")])

@@ -13,8 +13,10 @@ export function rightIsActive(rights:Rights,action:keyof Rights,now=Date.now()):
 }
 export function sanitizeExample(input:Example,forExport=false):Example{
   const example=clone(input);
+  // Older IndexedDB records may still carry a playback position.
+  if ('timestamp' in example) delete example.timestamp;
   const keepText=rightIsActive(example.rights,'persist_text')&&(!forExport||rightIsActive(example.rights,'export_text'));
-  if(!keepText){example.quote='';example.segments=[];example.meaning='';example.explanation='';example.context=null;example.timestamp=null;example.retention_notice=forExport?'이 자료의 텍스트 내보내기가 허용되지 않아 출처와 상태만 포함합니다.':'이 자료의 텍스트 보존이 허용되지 않아 출처와 상태만 저장했습니다.';}
+  if(!keepText){example.quote='';example.segments=[];example.meaning='';example.explanation='';example.context=null;example.retention_notice=forExport?'이 자료의 텍스트 내보내기가 허용되지 않아 출처와 상태만 포함합니다.':'이 자료의 텍스트 보존이 허용되지 않아 출처와 상태만 저장했습니다.';}
   if(!rightIsActive(example.rights,'retain_url')){example.source_url='';example.rights.evidence_url=null;}
   return example;
 }

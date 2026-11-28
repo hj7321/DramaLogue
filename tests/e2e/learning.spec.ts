@@ -24,6 +24,28 @@ async function lookup(page:Page,word:string){
 }
 function nav(page:Page,label:string){return page.getByRole('button',{name:new RegExp(`^${label}`)}).first();}
 
+for (const width of [1280, 390]) {
+  test(`Translation and scene context have consistent sizes in both dialogs at ${width}px`, async ({page}) => {
+    await page.setViewportSize({width, height: 844});
+    await demo(page);
+    await lookup(page, 'light');
+    for (const title of ['검색 결과', '학습장 검색 기록']) {
+      const dialog = page.getByRole('dialog', {name: title, exact: true});
+      const card = dialog.locator('.example-card').first();
+      await expect(card.locator('.example-explanation')).toHaveCSS('font-size', '16px');
+      await expect(card.locator('.example-context p')).toHaveCSS('font-size', '12px');
+      await expect(card.locator('.example-context strong')).toHaveCSS('font-size', '12px');
+      if (title === '검색 결과') {
+        await closeResults(page);
+        const menu = page.getByRole('button', {name: '메뉴 열기'});
+        if (await menu.isVisible()) await menu.click();
+        await nav(page, '학습장').click();
+        await page.locator('.history-open').first().click();
+      }
+    }
+  });
+}
+
 test('English: five examples, automatic history, independent manual vocabulary, reload and export',async({page})=>{
  const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
  await demo(page);await lookup(page,'light');
@@ -68,7 +90,7 @@ test('Per-word sense confirmation, inflection, zero-only supplement and language
 });
 
 for(const [language,word]of [['ja','光'],['ko','빛']]as const)test(`${language}: original-script matching and five results`,async({page})=>{
- await demo(page,language);await lookup(page,word);await expect(page.locator('.results-section .example-card')).toHaveCount(5);await expect(page.locator('.results-section mark').first()).toContainText(word);await expect(page.locator('.results-section')).toContainText('타임스탬프 정보 없음');
+ await demo(page,language);await lookup(page,word);await expect(page.locator('.results-section .example-card')).toHaveCount(5);await expect(page.locator('.results-section mark').first()).toContainText(word);await expect(page.locator('.results-section')).not.toContainText('타임스탬프');
 });
 
 test('Real metadata stays separate: selected works ordered, aliases searched, dialogue blocked',async({page})=>{

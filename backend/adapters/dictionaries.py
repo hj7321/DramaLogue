@@ -6,7 +6,7 @@ from pathlib import Path
 
 from backend.data_files import read_snapshot, snapshot_path
 from backend.domain.analyzers import _english_lemma, _japanese, _korean, match_word, normalize
-from backend.domain.demo import SENSES
+from backend.domain.demo import ENGLISH_DEMO_MEANINGS, SENSES
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -24,7 +24,7 @@ def demo_sense_id(language: str, word: str, meaning: str) -> str | None:
         return None
     normalized_meaning = normalize(meaning)
     for sense_id, definition, accepted in SENSES[language][key]:
-        if normalized_meaning in {normalize(item) for item in [definition, *accepted]}:
+        if normalized_meaning in {normalize(item) for item in [definition, ENGLISH_DEMO_MEANINGS[sense_id], *accepted]}:
             return sense_id
     return None
 
@@ -141,7 +141,7 @@ class LocalDictionaryProvider:
                 "total_candidates": total, "notice": f"뜻 후보 {total}개 중 앞의 20개를 표시합니다. 나머지는 사전 원문에서 확인하거나 직접 입력할 수 있습니다." if total > 20 else None}
 
 
-def meanings(language: str, words: list[str], mode: str) -> dict:
+def meanings(language: str, words: list[str], mode: str, explanation_language: str = "ko") -> dict:
     output = []
     for word in words:
         if mode == "real":
@@ -150,8 +150,8 @@ def meanings(language: str, words: list[str], mode: str) -> dict:
         key = demo_word_key(language, word)
         candidates = [{
             "id": identifier,
-            "definition": definition,
-            "language": "ko",
+            "definition": ENGLISH_DEMO_MEANINGS[identifier] if explanation_language == "en" else definition,
+            "language": explanation_language,
             "source": "DramaLogue 직접 작성한 데모 뜻 후보",
             "source_url": "/api/demo/rights",
         } for identifier, definition, _ in SENSES[language].get(key, [])]

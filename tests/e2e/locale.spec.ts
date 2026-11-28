@@ -1,0 +1,53 @@
+import {expect, test} from '@playwright/test';
+
+test('English demo link opens a lesson and saves an original example across languages', async ({page}) => {
+  await page.goto('/?ui=en&mode=demo');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.locator('.selected-list')).toContainText('The Imaginary Lighthouse');
+  await expect(page.getByLabel('Words to study')).toHaveValue('light');
+  await page.getByRole('button', {name: 'Look up meanings'}).click();
+  await page.getByRole('button', {name: /illumination/}).click();
+  await expect(page.getByRole('button', {name: 'Find examples'})).toBeDisabled();
+  await page.getByRole('button', {name: 'Confirm this meaning'}).click();
+  await page.getByRole('button', {name: 'Find examples'}).click();
+  const results = page.getByRole('dialog', {name: 'Search results'});
+  await expect(results.locator('.example-card')).toHaveCount(5);
+  const first = results.locator('.example-card').first();
+  await expect(first).toContainText('Demo example · Written by DramaLogue');
+  await expect(first).toContainText('Korean translation');
+  await expect(first).toContainText('friends use a light');
+  await first.getByRole('button', {name: 'Save to my vocabulary'}).click();
+  await expect(first.getByRole('button', {name: 'Saved to vocabulary'})).toBeDisabled();
+  await results.getByRole('button', {name: 'Close', exact: true}).click();
+  await page.getByRole('navigation').getByRole('button', {name: /History/}).click();
+  await expect(page.locator('.history-row')).toHaveCount(1);
+  await page.locator('.history-open').click();
+  await expect(page.getByRole('dialog').getByRole('button', {name:'Saved to vocabulary'})).toHaveCount(1);
+  await page.getByRole('dialog').getByRole('button', {name:'Close',exact:true}).click();
+  await page.getByRole('navigation').getByRole('button', {name: /Vocabulary/}).click();
+  await expect(page.locator('.vocabulary-entry')).toContainText('illumination');
+  await page.getByRole('combobox', {name: /Interface language/}).selectOption('ko');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ko');
+  await expect(page.locator('.vocabulary-entry')).toContainText('illumination');
+  await page.getByRole('button', {name:'학습하기',exact:true}).click();
+  await expect(page.locator('.selected-list li')).toHaveCount(1);
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ko');
+  await page.getByRole('navigation').getByRole('button', {name:/나만의 단어장/}).click();
+  await expect(page.locator('.vocabulary-entry')).toHaveCount(1);
+});
+
+test('mobile language switch preserves the real catalog and study language', async ({page}) => {
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('lang','ko');
+  await page.getByRole('group',{name:'학습 언어'}).getByRole('button',{name:/일본어/}).click();
+  await page.getByRole('button',{name:'메뉴 열기'}).click();
+  await page.getByRole('combobox',{name:/Interface language/}).selectOption('en');
+  await page.getByRole('button',{name:'Close menu'}).click();
+  await expect(page.getByRole('group',{name:'Study language'}).getByRole('button',{name:/Japanese/})).toHaveAttribute('aria-pressed','true');
+  await expect(page.getByRole('button',{name:'Real catalog',exact:true})).toHaveClass(/active/);
+  await expect(page.locator('body')).toHaveJSProperty('scrollWidth',390);
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('lang','en');
+});

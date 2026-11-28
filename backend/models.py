@@ -143,10 +143,19 @@ class ConfirmedTerm(ApiModel):
         return self
 
 
-class SearchRequest(ApiModel):
+class LearningRequest(ApiModel):
     mode: Mode = "real"
     language: Language
-    explanation_language: Literal["ko"] = "ko"
+    explanation_language: Literal["ko", "en"] = "ko"
+
+    @model_validator(mode="after")
+    def supported_explanation(self):
+        if self.mode == "real" and self.explanation_language != "ko":
+            raise ValueError("Real dictionary definitions are currently available in Korean.")
+        return self
+
+
+class SearchRequest(LearningRequest):
     work_ids: Annotated[list[str], Field(min_length=1, max_length=20)]
     term: ConfirmedTerm
 
@@ -159,19 +168,14 @@ class SearchRequest(ApiModel):
         return self
 
 
-class MeaningRequest(ApiModel):
-    mode: Mode = "real"
-    language: Language
-    explanation_language: Literal["ko"] = "ko"
+class MeaningRequest(LearningRequest):
     words: Annotated[list[Word], Field(min_length=1, max_length=10)]
 
 
 Difficulty = Literal["low", "medium", "high"]
 
 
-class RecommendationRequest(ApiModel):
-    mode: Mode = "real"
-    language: Language
+class RecommendationRequest(LearningRequest):
     work_ids: Annotated[list[Annotated[str, StringConstraints(min_length=1, max_length=100)]], Field(min_length=1, max_length=20)]
     difficulty: Difficulty = "low"
     kind: Literal["all", "word", "idiom"] = "all"
@@ -209,6 +213,7 @@ class ExpressionReference(ApiModel):
 
 class RecommendedExpression(ApiModel):
     id: str
+    dictionary_candidate_id: str | None = None
     word: str
     meaning: str
     kind: Literal["word", "idiom"]
@@ -266,7 +271,6 @@ class Example(ApiModel):
     meaning: str
     explanation: str
     context: str | None = None
-    timestamp: str | None = None
     source_id: str
     source_name: str
     source_url: str

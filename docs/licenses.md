@@ -10,6 +10,8 @@ DramaLogue에서 작성한 소스 코드에는 루트의 [MIT License](../LICENS
 
 ## 포함된 데이터
 
+《Sita Sings the Blues》의 공식 영어 전사 발췌와 DramaLogue의 한국어 번역(어댑터에 포함된 세 줄 포함)은 CC BY-SA 3.0으로 제공합니다. 작품 제작자는 Nina Paley입니다. 원본 TXT의 고지를 근거로 발췌와 번역에 출처·라이선스·번역자 표시를 유지합니다. 노래와 가사는 연결 범위에서 제외합니다. [공식 전사 TXT](https://www.sitasingstheblues.com/transcript/Sita_transcription.txt) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) · [영화 자체의 CC0 고지와 음악 예외](https://www.sitasingstheblues.com/license.html)
+
 | 자료 | 범위 | 근거 |
 |---|---|---|
 | Wikidata 구조화 데이터 | 작품 메타데이터·별칭·식별자·명시된 제작국가/언어 등 | [CC0](https://www.wikidata.org/wiki/Wikidata:Licensing). 이미지·연결된 외부 본문은 포함 안 함 |

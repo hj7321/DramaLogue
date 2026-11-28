@@ -15,6 +15,7 @@ import time
 import unicodedata
 from urllib.parse import urlsplit
 
+from backend.adapters import sita
 from backend.data_files import read_snapshot, snapshot_path
 from backend.models import SourceIndexLink, Work, WorkImage
 
@@ -64,6 +65,17 @@ def _overlay_work(work: dict, source_links: dict | None = None, images: dict | N
         except (ValueError, TypeError):
             continue
     work["source_links"] = valid_links
+    if work["id"] == sita.WORK_ID and any(
+        link["source_id"] == sita.SOURCE_ID and link["url"] == sita.URL for link in valid_links
+    ):
+        source = next((s for s in _read("sources.json", []) if s["id"] == sita.SOURCE_ID), None)
+        if source:
+            work.update(status="original_verified", text_languages=["en"], assets=[{
+                "id": "sita-official-en", "work_id": sita.WORK_ID, "source_id": sita.SOURCE_ID,
+                "language": "en", "kind": "transcript", "edition": "제작자 공식 TXT",
+                "has_timecodes": True, "accuracy": "전사 3줄 검토 · 상영본 재생 위치 미확인",
+                "source_url": sita.URL, "rights": source["rights"],
+            }])
     if valid_links and work.get("status") == "metadata_only":
         work["status"] = "text_listed"
     # A source index does not verify dialogue, its language, episode count or rights.

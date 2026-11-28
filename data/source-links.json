@@ -1,4 +1,13 @@
 {
+  "wd:Q739285": [
+    {
+      "source_id": "sita-official",
+      "title": "제작자 공식 영어 대사 전사",
+      "url": "https://www.sitasingstheblues.com/transcript/Sita_transcription.txt",
+      "note": "일반 대사 3줄 검토 · 전사와 한국어 번역 CC BY-SA 3.0",
+      "checked_at": "2026-11-27T09:14:10Z"
+    }
+  ],
   "wd:Q193462": [
     {
       "source_id": "forever-dreaming",
@@ -6,6 +15,13 @@
       "url": "https://transcripts.foreverdreaming.org/viewtopic.php?t=4411",
       "note": "시즌 1–7 회차 색인 확인. 개별 대사·회차 본문 및 텍스트 언어는 미검증이며 자동 접근·앱 재사용은 미승인입니다.",
       "checked_at": "2026-11-23T11:27:06.125376+00:00"
+    },
+    {
+      "source_id": "subslikescript",
+      "title": "SubsLikeScript · Gilmore Girls (2000) 회차 목록",
+      "url": "https://subslikescript.com/series/Gilmore_Girls-238784",
+      "note": "2000년판 시즌 1의 Pilot 항목을 확인했습니다. 개별 자막의 언어와 재사용 조건은 미확인입니다.",
+      "checked_at": "2026-11-28T06:42:19Z"
     }
   ],
   "wd:Q199853": [
@@ -15,6 +31,13 @@
       "url": "https://transcripts.foreverdreaming.org/viewtopic.php?t=9401",
       "note": "2007년 원작의 시즌 1–6 회차 색인 확인. 2021년 작품과 별개입니다. 개별 대사 본문은 미검증이며 자동 접근·앱 재사용은 미승인입니다.",
       "checked_at": "2026-11-23T11:27:06.125376+00:00"
+    },
+    {
+      "source_id": "subslikescript",
+      "title": "SubsLikeScript · Gossip Girl (2007) 회차 목록",
+      "url": "https://subslikescript.com/series/Gossip_Girl-397442",
+      "note": "2007년판 시즌 1의 Pilot 항목을 확인했습니다. 개별 자막의 언어와 재사용 조건은 미확인입니다.",
+      "checked_at": "2026-11-28T06:42:19Z"
     }
   ]
 }

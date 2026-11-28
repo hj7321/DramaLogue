@@ -3,8 +3,10 @@
 from datetime import datetime, timezone
 
 from backend.adapters.dictionaries import demo_sense_id
+from backend.adapters import sita
+from backend.adapters.providers import ProviderUnavailable
 from backend.domain.analyzers import analyzer_status, match_word
-from backend.domain.demo import DEMO_NOTE, DEMO_RIGHTS, get_demo_lines, get_demo_works
+from backend.domain.demo import DEMO_NOTE, DEMO_RIGHTS, ENGLISH_DEMO_CONTEXTS, get_demo_lines, get_demo_works
 from backend.domain.rights import permitted, supplement_notice
 from backend.models import Example, Rights, SearchRequest, SearchResult, SourceLink
 
@@ -13,7 +15,7 @@ class InvalidSelection(ValueError):
     pass
 
 
-def _example(line: dict, work: dict | None, term, matched) -> Example:
+def _example(line: dict, work: dict | None, term, matched, explanation_language: str) -> Example:
     return Example(
         id=line["id"],
         work_id=line["work_id"],
@@ -32,8 +34,7 @@ def _example(line: dict, work: dict | None, term, matched) -> Example:
         match_type=matched.match_type,
         meaning=term.meaning,
         explanation=line["explanation"],
-        context=line["context"],
-        timestamp=None,
+        context=ENGLISH_DEMO_CONTEXTS.get(line["context"]) if explanation_language == "en" else line["context"],
         source_id="dramalogue-demo",
         source_name="DramaLogue 직접 작성 · " + DEMO_NOTE,
         source_url=f"/api/demo/{line['work_id']}" if work else "/api/demo/supplements",
@@ -71,7 +72,31 @@ def search(request: SearchRequest, *, get_work, sources: list[dict] | None = Non
     if request.mode == "real":
         policies = {source["id"]: source.get("rights", {}) for source in (sources or [])}
         links = []
+        examples = []
+        searched = []
+        issues = []
+        source_error = False
         for work in works:
+            asset = sita.asset_for(work)
+            if asset and request.language == "en":
+                policy = policies.get(sita.SOURCE_ID, {})
+                links.append(SourceLink(title="Sita Sings the Blues · 공식 영어 전사", url=sita.URL,
+                                        reason=sita.SCOPE, retain_url=permitted(policy, "retain_url")))
+                if not all(permitted(policy, key) and permitted(asset["rights"], key)
+                           for key in ("auto_access", "display_excerpt", "translate")):
+                    issues.append("공식 전사의 접근·표시·번역 권한 확인이 필요합니다.")
+                    continue
+                if not sita.configured():
+                    issues.append("이 서버는 공식 사이트의 요청 간격을 조율하는 연결이 필요합니다. 전사 원문 링크를 이용해 주세요.")
+                    continue
+                try:
+                    examples.extend(sita.find_examples(work, request.term, Rights.model_validate(policy)))
+                    searched.append(work["id"])
+                    issues.append(sita.SCOPE)
+                except ProviderUnavailable as exc:
+                    source_error = True
+                    issues.append(str(exc))
+                continue
             # Curated index links establish where to visit, never that dialogue was
             # verified or that automated access/republication has been licensed.
             for source_link in work.get("source_links", []):
@@ -88,9 +113,19 @@ def search(request: SearchRequest, *, get_work, sources: list[dict] | None = Non
                     reason="작품 메타데이터 출처입니다. 대사 원문 접근·앱 재사용 권한은 확보되지 않았습니다.",
                     retain_url=permitted(policies.get(work["source_id"], {}), "retain_url"),
                 ))
-        return SearchResult(**base, status="blocked", links=links,
-                            issues=["허가된 대사 출처와 검색 제공자가 연결되지 않았습니다. 대사 존재 여부는 확인하지 못했으며 외부 보완 검색도 실행하지 않았습니다."],
-                            searched_work_ids=[])
+        if searched:
+            if len(searched) < len(works):
+                status = "partial"
+                issues.append("일부 선택 작품은 검색 가능한 대사 출처가 없어 출처 링크만 제공합니다.")
+            else:
+                status = "complete" if examples else "no_results"
+        elif source_error:
+            status = "error"
+        else:
+            status = "blocked"
+            issues.append("선택한 작품에 이용 가능한 대사 출처가 없습니다. 대사 존재 여부를 확인하지 못했습니다.")
+        return SearchResult(**base, status=status, links=links, issues=issues,
+                            selected_examples=examples[:5], searched_work_ids=searched)
 
     if request.language in {"ja", "ko"} and analyzer_status(request.language) != "ready":
         return SearchResult(**base, status="error", issues=["형태소 분석기가 준비되지 않아 정확한 단어 경계를 검증하지 못했습니다. 설치 상태를 확인해 주세요."], searched_work_ids=[])
@@ -110,7 +145,7 @@ def search(request: SearchRequest, *, get_work, sources: list[dict] | None = Non
             matched = match_word(line["quote"], request.term.word, request.language)
             if matched is None:
                 continue
-            example = _example(line, work, request.term, matched)
+            example = _example(line, work, request.term, matched, request.explanation_language)
             if example.id not in seen:
                 candidates.append(example)
                 seen.add(example.id)
@@ -126,7 +161,7 @@ def search(request: SearchRequest, *, get_work, sources: list[dict] | None = Non
                 continue
             matched = match_word(line["quote"], request.term.word, request.language)
             if matched:
-                supplements.append(_example(line, None, request.term, matched))
+                supplements.append(_example(line, None, request.term, matched, request.explanation_language))
             if len(supplements) == 3:
                 break
     issues = [DEMO_NOTE + ". 선택한 가상 작품의 직접 작성 문장만 검색했습니다."]

@@ -61,6 +61,12 @@
 
 [Forever Dreaming 정책](https://transcripts.foreverdreaming.org/copyright)은 링크 안내를 허용하면서 수집·색인을 제한하고, 사이트가 TV 작품 권리를 보유하지 않는다고 설명합니다. 자료 링크만 앱에 연결하며 자동 본문 접근·번역·저장·AI 전송은 차단합니다. [서면 허가 문의 초안](permissions.md)을 참고하세요. 가십걸 2021년 판본에 2007년 색인을 연결하지 않습니다.
 
+### SubsLikeScript (2026-11-28)
+
+사이트의 작품 검색에서 두 시리즈의 원작 방영 연도와 시즌 1 첫 회(Pilot) 목록을 확인했습니다. 앱에는 작품별 회차 색인 링크를 제공합니다. 개별 회차의 자막 언어와 대사 본문은 미검증 상태입니다. [길모어 걸스(2000) 회차 목록](https://subslikescript.com/series/Gilmore_Girls-238784) · [가십걸(2007) 회차 목록](https://subslikescript.com/series/Gossip_Girl-397442)
+
+운영자는 여러 웹사이트의 자막을 찾는 검색 서비스라고 설명합니다. 공개 안내에서 대사 재사용 허가를 확인하지 못했습니다. robots 정책은 일반 경로를 허용하고 TXT·SRT 다운로드 경로를 제외합니다. 앱에서 대사를 제공하려면 자동 조회 조건과 권리자의 발췌·번역·보존·내보내기 허용 범위를 각각 확인해야 합니다. 일반 문의 연락처는 홈페이지 하단에 있습니다. [운영자 안내](https://subslikescript.com/dmca) · [robots 정책](https://subslikescript.com/robots.txt) · [홈페이지](https://subslikescript.com/)
+
 ## 검색·사전 제공자
 
 - [OpenAI 웹 검색](https://developers.openai.com/api/docs/guides/tools-web-search): 후보 URL 발견용 선택 어댑터만 준비. 현재 앱의 실검색 경로는 비활성이고 키·계약·호출 한도를 설정하지 않았습니다. 출처 재사용 권리를 대체하지 않습니다.

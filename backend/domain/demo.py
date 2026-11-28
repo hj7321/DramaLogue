@@ -225,5 +225,33 @@ for _language, _expressions in DEMO_EXPRESSIONS.items():
             ))
 
 
+ENGLISH_DEMO_MEANINGS = {
+    "light-brightness": "illumination", "light-weight": "not heavy",
+    "run-move": "to move on foot at speed", "run-operate": "to manage a business",
+    "run-attach": "to hang from something", "hope-wish": "a wish for something good to happen",
+    "everyday-en-0": "a person you know and like", "everyday-en-1": "stay safe and well",
+    "everyday-en-2": "socially uncomfortable", "everyday-en-3": "to be understandable",
+    "everyday-en-4": "thoughtful about other people's needs", "everyday-en-5": "to have a shared understanding",
+    "everyday-ja-0": "a friend", "everyday-ja-1": "to be careful",
+    "everyday-ja-2": "availability or circumstances", "everyday-ja-3": "to worry about something",
+    "everyday-ja-4": "awkward or uneasy", "everyday-ja-5": "to enjoy talking with someone",
+    "everyday-ko-0": "a promise or an arrangement", "everyday-ko-1": "to be doing well",
+    "everyday-ko-2": "to feel disappointed that something fell short",
+    "everyday-ko-3": "to pay attention to something", "everyday-ko-4": "subtle or difficult to pin down",
+    "everyday-ko-5": "to watch how other people react",
+}
+
+ENGLISH_DEMO_CONTEXTS = {
+    "가상의 등대에서 친구들이 불빛을 길잡이로 삼는 연습 장면입니다.":
+        "In this fictional lighthouse scene, friends use a light to find their way home.",
+    "가상의 등대 불빛을 바라보는 일본어 연습 장면입니다.":
+        "The characters are watching the light from a fictional lighthouse.",
+    "가상의 등대 주변에서 빛을 바라보는 한국어 연습 장면입니다.":
+        "The characters look at a light near a fictional lighthouse.",
+    "DramaLogue가 직접 작성한 일상 대화 연습 장면입니다. 실제 작품 장면이 아닙니다.":
+        "An everyday conversation written by DramaLogue for this fictional setting.",
+}
+
+
 def get_demo_lines() -> list[dict]:
     return deepcopy(DEMO_LINES)

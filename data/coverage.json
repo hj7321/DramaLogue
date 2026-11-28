@@ -1,5 +1,21 @@
 [
   {
+    "source_id": "sita-official",
+    "scope": "Sita Sings the Blues · 영어 전사",
+    "status": "partial",
+    "imported_count": 1,
+    "checked_at": "2026-11-27T09:14:10Z",
+    "note": "공식 전사 한 판본의 일반 대사 3줄과 검토한 뜻만 연결합니다."
+  },
+  {
+    "source_id": "subslikescript",
+    "scope": "길모어 걸스(2000)·가십걸(2007) 회차 목록",
+    "status": "partial",
+    "imported_count": 2,
+    "checked_at": "2026-11-28T06:42:19Z",
+    "note": "두 작품의 시즌 1 첫 회가 색인에 있는 것을 확인했습니다. 건수는 작품별 색인 링크 수입니다. 개별 자막 언어와 대사 본문, 전체 회차 범위는 미확인입니다."
+  },
+  {
     "source_id": "wikidata",
     "scope": "us-film",
     "status": "partial",

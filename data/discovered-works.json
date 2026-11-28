@@ -1,5 +1,37 @@
 [
   {
+    "id": "wd:Q739285",
+    "title": "Sita Sings the Blues",
+    "original_title": "Sita Sings the Blues",
+    "aliases": [
+      "시타 싱즈 더 블루스",
+      "블루스를 부르는 시타"
+    ],
+    "media_type": "film",
+    "countries": [
+      "US"
+    ],
+    "original_language": "en",
+    "text_languages": [],
+    "year": 2008,
+    "source_id": "wikidata",
+    "source_url": "https://www.wikidata.org/wiki/Q739285",
+    "status": "metadata_only",
+    "is_demo": false,
+    "verified_episode_count": null,
+    "declared_episode_count": null,
+    "provenance": {
+      "title": "https://www.wikidata.org/wiki/Q739285",
+      "media_type": "https://www.wikidata.org/wiki/Q739285",
+      "countries": "https://www.wikidata.org/wiki/Q739285",
+      "year": "https://www.wikidata.org/wiki/Q739285",
+      "original_language": "https://www.wikidata.org/wiki/Q739285",
+      "aliases": "DramaLogue 한국어 검색용 표기",
+      "metadata_checked_at": "2026-11-27T09:14:10Z"
+    },
+    "assets": []
+  },
+  {
     "id": "wd:Q193462",
     "title": "Gilmore Girls",
     "original_title": "Gilmore Girls",

@@ -1,5 +1,28 @@
 [
   {
+    "id": "sita-official",
+    "name": "Sita Sings the Blues · 제작자 공식 영어 전사",
+    "url": "https://www.sitasingstheblues.com/press.html",
+    "terms_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "robots_status": "공식 robots.txt 확인 · 모든 에이전트 요청 간격 10초. 변경 시 중단",
+    "access_status": "공식 TXT에서 검토한 영어 일반 대사 3줄",
+    "reuse_status": "전사와 한국어 번역 CC BY-SA 3.0 · 노래 제외",
+    "note": "영화 자체의 CC0와 전사 파일의 CC BY-SA 3.0을 구분합니다. 가사·음악·포스터는 제공 범위에서 제외합니다.",
+    "checked_at": "2026-11-27T09:14:10Z",
+    "rights": {
+      "auto_access": true,
+      "display_excerpt": true,
+      "translate": true,
+      "send_to_llm": false,
+      "persist_text": true,
+      "retain_url": true,
+      "export_text": true,
+      "expires_at": null,
+      "evidence_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "note": "영화 Nina Paley · 공식 영어 전사에서 발췌 · 한국어 번역 DramaLogue · 전사 발췌 및 번역 CC BY-SA 3.0"
+    }
+  },
+  {
     "id": "wikidata",
     "name": "Wikidata · CC0 작품 메타데이터",
     "url": "https://www.wikidata.org/",
@@ -411,6 +434,29 @@
       "expires_at": null,
       "evidence_url": "/api/demo/rights",
       "note": "프로젝트에서 직접 작성한 데모에 한해 표시·번역·로컬 보존·내보내기 허용."
+    }
+  },
+  {
+    "id": "subslikescript",
+    "name": "SubsLikeScript · 자막·전사 회차 목록",
+    "url": "https://subslikescript.com/",
+    "terms_url": "https://subslikescript.com/dmca",
+    "robots_status": "User-agent: *에 Allow: / 및 TXT·SRT 다운로드 경로 Disallow 명시",
+    "access_status": "작품 제목 검색과 두 시리즈의 회차 목록 확인",
+    "reuse_status": "회차 목록 링크 제공 · 앱 내 대사 이용 허가 미확인",
+    "note": "운영자는 여러 웹사이트의 자막을 찾는 검색 서비스라고 설명합니다. 일반 이용 문의는 홈페이지 하단의 연락처를 이용하세요.",
+    "checked_at": "2026-11-28T06:42:19Z",
+    "rights": {
+      "auto_access": false,
+      "display_excerpt": false,
+      "translate": false,
+      "send_to_llm": false,
+      "persist_text": false,
+      "retain_url": true,
+      "export_text": false,
+      "expires_at": null,
+      "evidence_url": "https://subslikescript.com/dmca",
+      "note": "공개 DMCA 안내는 신고 절차를 설명합니다. 앱은 직접 확인한 색인 URL만 안내하며 자막 이용 범위는 별도로 확인해야 합니다."
     }
   },
   {
