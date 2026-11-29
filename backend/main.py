@@ -5,7 +5,7 @@ from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Query, Response
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
 
 from backend import catalog
@@ -127,6 +127,8 @@ def serve_frontend(path: str):
         raise HTTPException(status_code=404, detail="API 경로가 없습니다.")
     if path == "favicon.svg" and (DIST / "favicon.svg").is_file():
         return FileResponse(DIST / "favicon.svg", media_type="image/svg+xml")
-    if (DIST / "index.html").is_file():
-        return FileResponse(DIST / "index.html")
+    index = DIST / "index.html"
+    if index.is_file():
+        # Packaged files can share a timestamp and size across releases even when Vite's hashes change.
+        return HTMLResponse(index.read_bytes(), headers={"Cache-Control": "no-store"})
     raise HTTPException(status_code=404, detail="화면 빌드가 없습니다. 개발 서버를 실행하거나 npm run build를 먼저 실행해 주세요.")
