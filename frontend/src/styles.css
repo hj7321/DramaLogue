@@ -484,6 +484,11 @@ html{scroll-padding-top:120px}body{font-size:16px}h1,h2,h3,h4{font-family:inheri
     -webkit-text-fill-color: transparent;
     animation: dramalogue-headline-glint 5s cubic-bezier(.4, 0, .2, 1) 2s infinite;
   }
+  /* The font's English descenders extend below the headline's line box. */
+  .learn-intro h1:lang(en) {
+    padding-block-end: .2em;
+    margin-block-end: -.2em;
+  }
   .learn-intro h1 em { color: inherit; }
 }
 @keyframes dramalogue-headline-glint {
