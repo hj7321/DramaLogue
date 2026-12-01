@@ -15,6 +15,10 @@ import './styles.css';
 type VocabularyActions = { entries: VocabularyEntry[]; save: (term: VocabularyTerm, example?: Example) => Promise<void> };
 
 type Page = 'learn' | 'history' | 'vocabulary' | 'sources';
+function pageFromURL(): Page {
+  const page = new URLSearchParams(window.location.search).get('page');
+  return page === 'history' || page === 'vocabulary' || page === 'sources' ? page : 'learn';
+}
 type LearningPreferences = { mode: Mode; language: Language; selected: Work[] };
 const languages: { value: Language; label: string; native: string }[] = [{ value: 'en', label: '영어', native: 'English' }, { value: 'ja', label: '일본어', native: '日本語' }, { value: 'ko', label: '한국어', native: '한국어' }];
 const demoWords: Record<Language, string[]> = { en: ['light', 'run', 'hope'], ja: ['光', '走る', '希望'], ko: ['빛', '달리다', '희망'] };
@@ -25,7 +29,7 @@ function resultCount(result: SearchResult) { return result.selected_examples.len
 
 export default function App() {
   const { t, locale, setLocale } = useLocale();
-  const [page, setPage] = useState<Page>('learn');
+  const [page, setPage] = useState<Page>(pageFromURL);
   const [mobileMenu, setMobileMenu] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -172,7 +176,27 @@ export default function App() {
     const [history, words] = await Promise.all([listSessions(), listVocabulary()]);
     setSessions(history); setVocabulary(words);
   }, []);
-  const navigate = (next: Page) => { setPage(next); setMobileMenu(false); window.scrollTo({ top: 0, behavior: 'smooth' }); document.getElementById('main-content')?.focus({ preventScroll: true }); };
+  useEffect(() => {
+    const onPopState = () => {
+      setPage(pageFromURL());
+      setMobileMenu(false);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const navigate = (next: Page) => {
+    if (next !== pageFromURL()) {
+      const url = new URL(window.location.href);
+      if (next === 'learn') url.searchParams.delete('page');
+      else url.searchParams.set('page', next);
+      window.history.pushState(null, '', url);
+    }
+    setPage(next);
+    setMobileMenu(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.getElementById('main-content')?.focus({ preventScroll: true });
+  };
   const changeLanguage = (next: Language) => {
     if (next === language) return;
     startDemo.current = false;

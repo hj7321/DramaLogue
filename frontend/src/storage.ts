@@ -26,9 +26,39 @@ export function sanitizeSession(input:SearchSession,forExport=false):SearchSessi
   return session;
 }
 export async function saveSession(session:SearchSession){await(await db()).put('sessions',sanitizeSession(session));}
-export async function listSessions(){const store=await db();const sessions=await store.getAll('sessions');const result:SearchSession[]=[];for(const original of sessions){const clean=sanitizeSession(original);if(JSON.stringify(clean)!==JSON.stringify(original))await store.put('sessions',clean);result.push(clean)}return result.sort((a,b)=>b.created_at.localeCompare(a.created_at));}
+function sessionWordKey(session:SearchSession):string{
+  const words=[...new Set(session.terms.map(term=>norm(term.word)))].sort();
+  return JSON.stringify([session.language,session.mode,words.length?words:session.id]);
+}
+export async function listSessions(){
+  const store=await db();
+  const records=await store.getAll('sessions');
+  records.sort((a,b)=>b.created_at.localeCompare(a.created_at)||b.id.localeCompare(a.id));
+  const seen=new Set<string>();
+  const result:SearchSession[]=[];
+  for(const original of records){
+    const key=sessionWordKey(original);
+    if(seen.has(key))continue;
+    seen.add(key);
+    const clean=sanitizeSession(original);
+    if(JSON.stringify(clean)!==JSON.stringify(original))await store.put('sessions',clean);
+    result.push(clean);
+  }
+  return result;
+}
 export async function recoverInterruptedSessions(){const store=await db();const records=await store.getAll('sessions');for(const record of records){if(record.status==='running')await store.put('sessions',{...sanitizeSession(record),status:'interrupted'});}}
-export async function deleteSession(id:string){await(await db()).delete('sessions',id);}
+export async function deleteSession(id:string){
+  const transaction=(await db()).transaction('sessions','readwrite');
+  const records=await transaction.store.getAll();
+  const selected=records.find(record=>record.id===id);
+  if(selected){
+    const key=sessionWordKey(selected);
+    for(const record of records){
+      if(sessionWordKey(record)===key)await transaction.store.delete(record.id);
+    }
+  }
+  await transaction.done;
+}
 export async function clearSessions(){await(await db()).clear('sessions');}
 export async function listVocabulary(){const store=await db();const entries=await store.getAll('vocabulary');const result:VocabularyEntry[]=[];for(const original of entries){const clean={...original,examples:original.examples.map(e=>sanitizeExample(e))};if(JSON.stringify(clean)!==JSON.stringify(original))await store.put('vocabulary',clean);result.push(clean)}return result.sort((a,b)=>a.number-b.number);}
 const norm=(value:string)=>value.normalize('NFKC').trim().toLocaleLowerCase();

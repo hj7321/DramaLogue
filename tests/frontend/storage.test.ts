@@ -23,10 +23,27 @@ describe('Independent learning records',()=>{
     const entries=await listVocabulary();expect(entries[0].meaning_sources).toEqual([meaningSource]);
     expect(entries[0].examples[0].quote).toBe(example.quote);
   });
-  it('records repeated searches independently and never automatically adds vocabulary',async()=>{await saveSession(session('first'));await saveSession(session('second'));expect(await listSessions()).toHaveLength(2);expect(await listVocabulary()).toEqual([]);});
+  it('shows the latest search for the same normalized word and deletes the grouped history',async()=>{
+    const older=session('older');older.created_at='2026-11-01T01:00:00Z';
+    const latest=session('latest');latest.created_at='2026-11-02T01:00:00Z';
+    latest.terms[0].word=' LIGHT ';latest.terms[0].meaning='가벼운';
+    await saveSession(latest);await saveSession(older);
+    expect((await listSessions()).map(record=>record.id)).toEqual(['latest']);
+    expect(await listVocabulary()).toEqual([]);
+    await deleteSession(latest.id);
+    expect(await listSessions()).toEqual([]);
+  });
+  it('keeps different languages, demo modes and batches independent',async()=>{
+    const english=session('english');
+    const japanese=session('japanese');japanese.language='ja';
+    const real=session('real');real.mode='real';
+    const batch=session('batch');batch.terms.push({...batch.terms[0],id:'t2',word:'run'});
+    for(const record of [english,japanese,real,batch])await saveSession(record);
+    expect(await listSessions()).toHaveLength(4);
+  });
   it('does not delete explicitly selected examples when history is deleted',async()=>{await saveSession(session());const item=await saveVocabularyExample({language:'en',word:'light',meaning:'빛',example});await deleteSession('s1');expect(await listSessions()).toEqual([]);expect((await listVocabulary())[0].examples[0].quote).toBe(example.quote);await toggleReviewed(item.id);expect((await listVocabulary())[0].reviewed).toBe(true);});
   it('merges identical senses, deduplicates examples, separates senses, never recycles numbers',async()=>{const first=await saveVocabularyExample({language:'en',word:'light',meaning:'빛',example});await saveVocabularyExample({language:'en',word:'LIGHT',meaning:'빛',example});expect((await listVocabulary())[0].examples).toHaveLength(1);const second=await saveVocabularyExample({language:'en',word:'light',meaning:'가벼운',example:{...example,id:'e2'}});expect(second.number).toBe(first.number+1);await deleteVocabulary(second.id);const third=await saveVocabularyExample({language:'ja',word:'光',meaning:'빛',example:{...example,id:'e3',language:'ja'}});expect(third.number).toBe(second.number+1);});
-  it('retains no-result and interrupted searches',async()=>{const empty=session();empty.results[0].selected_examples=[];empty.results[0].status='no_results';await saveSession(empty);const pending=session('pending');pending.status='running';pending.results=[];await saveSession(pending);await recoverInterruptedSessions();const loaded=await listSessions();expect(loaded.find(s=>s.id==='pending')?.status).toBe('interrupted');expect(loaded.find(s=>s.id==='s1')?.results[0].status).toBe('no_results');});
+  it('retains no-result and interrupted searches',async()=>{const empty=session();empty.results[0].selected_examples=[];empty.results[0].status='no_results';await saveSession(empty);const pending=session('pending');pending.terms[0].word='run';pending.status='running';pending.results=[];await saveSession(pending);await recoverInterruptedSessions();const loaded=await listSessions();expect(loaded.find(s=>s.id==='pending')?.status).toBe('interrupted');expect(loaded.find(s=>s.id==='s1')?.results[0].status).toBe('no_results');});
 });
 describe('Persistence permissions',()=>{
   it('removes original and derived text before writing IndexedDB',async()=>{const value=session();value.results[0].selected_examples[0].rights={...rights,persist_text:false};await saveSession(value);const db=await openDB('dramalogue',1);const raw=await db.get('sessions','s1');expect(raw.results[0].selected_examples[0]).toMatchObject({quote:'',segments:[],explanation:'',meaning:'',context:null});expect(raw.terms[0].meaning).toBe('빛');expect(value.results[0].selected_examples[0].quote).toBe(example.quote);db.close();});
