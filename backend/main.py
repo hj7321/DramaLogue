@@ -119,6 +119,8 @@ if (DIST / "assets").is_dir():
     app.mount("/assets", StaticFiles(directory=DIST / "assets"), name="assets")
 if (DIST / "fonts").is_dir():
     app.mount("/fonts", StaticFiles(directory=DIST / "fonts"), name="fonts")
+if (DIST / "scenes").is_dir():
+    app.mount("/scenes", StaticFiles(directory=DIST / "scenes"), name="scenes")
 
 
 @app.get("/{path:path}", include_in_schema=False)

@@ -72,6 +72,65 @@ for (const width of [390, 320]) {
   });
 }
 
+test('Catalog filters keep full menu labels, keyboard navigation and compact captions', async ({ page }) => {
+  await page.setViewportSize({ width: 600, height: 760 });
+  await page.goto('/');
+  const type = page.getByRole('combobox', {name: '매체 유형'});
+  const caption = page.locator('.catalog-filter span').first();
+  await expect(caption).toHaveText('작품 유형');
+  await type.press('Space');
+  const series = type.locator('option[value="tv_series"]');
+  await expect(series).toBeVisible();
+  await expect(series).toHaveText('TV 시리즈 · 세부 유형 미확인');
+  for (const target of [type, series]) {
+    const padding = await target.evaluate(el => {
+      const style = getComputedStyle(el);
+      return Math.min(parseFloat(style.paddingLeft), parseFloat(style.paddingRight));
+    });
+    expect(padding).toBeGreaterThanOrEqual(10);
+  }
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Enter');
+  await expect(type).toHaveValue('tv_series');
+  await expect(caption).toHaveText('TV 시리즈');
+  await page.setViewportSize({ width: 320, height: 690 });
+  await type.click();
+  await expect(series).toBeInViewport({ratio: 1});
+  await page.keyboard.press('Escape');
+  await expect(type).toHaveValue('tv_series');
+  await expectNoHorizontalOverflow(page);
+  await page.getByRole('button', {name: '필터 초기화'}).click();
+  await expect(caption).toHaveText('작품 유형');
+});
+
+test('Narrow catalog view keeps the selection, filter and shortcuts in sync', async ({ page }) => {
+  await page.setViewportSize({ width: 600, height: 660 });
+  await page.goto('/');
+  const first = page.locator('.work-selection').first();
+  await first.click();
+  const title = await first.getByRole('heading').innerText();
+  await page.getByRole('button', { name: '목록 보기' }).click();
+  await expect(first).toHaveAttribute('aria-pressed', 'true');
+  const second = page.locator('.work-selection').nth(1);
+  const firstBox = await first.boundingBox();
+  const secondBox = await second.boundingBox();
+  expect(secondBox!.y).toBeGreaterThanOrEqual(firstBox!.y + firstBox!.height);
+  const jump = page.getByRole('button', { name: /학습하러 가기/ });
+  await expect(jump).toBeInViewport();
+  await jump.click();
+  await expect(page.locator('.selected-list')).toContainText(title);
+  await expect(page.getByLabel('학습할 단어', { exact: true })).toBeInViewport();
+  await page.getByRole('button', { name: '작품 더 고르기' }).click();
+  await expect(page.getByLabel('작품 검색', { exact: true })).toBeInViewport();
+  await page.getByRole('button', { name: '카드 보기' }).click();
+  await expect(first).toHaveAttribute('aria-pressed', 'true');
+  expect((await second.boundingBox())!.y).toBe((await first.boundingBox())!.y);
+  await page.getByLabel('매체 유형').selectOption('film');
+  await page.getByRole('button', { name: '필터 초기화' }).click();
+  await expect(page.getByLabel('매체 유형')).toHaveValue('');
+  await expectNoHorizontalOverflow(page);
+});
+
 test('Logo uses the supplied bold font while the page has a lighter downward sky gradient', async ({ page }) => {
   await page.goto('/');
   const logo = page.locator('.floating-header .brand-wordmark');

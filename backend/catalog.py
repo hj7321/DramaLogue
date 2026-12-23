@@ -8,6 +8,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import sqlite3
 import tempfile
 import threading
@@ -45,8 +46,20 @@ def _title_matches(work: dict, query: str) -> bool:
     return any(query in _norm(name) or compact in "".join(_norm(name).split()) for name in names)
 
 
-def _overlay_work(work: dict, source_links: dict | None = None, images: dict | None = None) -> dict:
+def _overlay_work(
+    work: dict, source_links: dict | None = None, images: dict | None = None, imdb_ids: dict | None = None,
+) -> dict:
     work = deepcopy(work)
+    # Prefer a newly discovered title ID. Never guess from a label shared by remakes.
+    current = work.pop("imdb_id", None)
+    if (not work.get("is_demo") and work.get("source_id") == "wikidata"
+            and re.fullmatch(r"wd:Q[1-9][0-9]*", work["id"])):
+        if imdb_ids is None:
+            imdb_ids = _read("work-imdb.json", {})
+        for identifier in (current, imdb_ids.get(work["id"])):
+            if isinstance(identifier, str) and re.fullmatch(r"tt[0-9]{7,10}", identifier):
+                work["imdb_id"] = identifier
+                break
     provenance = work.get("provenance", {})
     types = set(provenance.get("wikidata_instance_of", "").split(","))
     if work.get("media_type") == "other":
@@ -145,7 +158,9 @@ def discover_catalog(q: str, language: str) -> dict:
             added = save_discovered_works(result["items"])
         except (OSError, ValueError):
             return {"items": [], "status": "error", "issues": [*result["issues"], "확인한 작품을 로컬 카탈로그에 저장하지 못했습니다. 저장 공간과 파일 권한을 확인해 주세요."], "added_count": 0}
-        return {**result, "items": [_overlay_work(work) for work in result["items"]], "added_count": added}
+        imdb_ids = _read("work-imdb.json", {})
+        items = [_overlay_work(work, imdb_ids=imdb_ids) for work in result["items"]]
+        return {**result, "items": items, "added_count": added}
     finally:
         _discovery_lock.release()
 
@@ -162,7 +177,10 @@ def _connect() -> sqlite3.Connection:
     global _signature
     cache_dir = Path(tempfile.gettempdir()) / "dramalogue" if HOSTED else DATA
     cache_dir.mkdir(exist_ok=True)
-    paths = [DATA / name for name in ("catalog.json", "sources.json", "coverage.json", "discovered-works.json", "source-links.json", "work-images.json", "import-progress.json")]
+    paths = [DATA / name for name in (
+        "catalog.json", "sources.json", "coverage.json", "discovered-works.json",
+        "source-links.json", "work-images.json", "work-imdb.json", "import-progress.json",
+    )]
     signature = tuple((p.stat().st_mtime_ns, p.stat().st_size) if p.exists() else (0, 0) for p in paths)
     connection = sqlite3.connect(cache_dir / "catalog.sqlite3", timeout=15)
     with _lock:
@@ -184,7 +202,8 @@ def _connect() -> sqlite3.Connection:
                     merged["media_type"] = "anime_series"
                 works_by_id[work["id"]] = merged
             links, images = _read("source-links.json", {}), _read("work-images.json", {})
-            works = [_overlay_work(w, links, images) for w in works_by_id.values()]
+            imdb_ids = _read("work-imdb.json", {})
+            works = [_overlay_work(w, links, images, imdb_ids) for w in works_by_id.values()]
             with connection:
                 connection.execute("DELETE FROM works")
                 connection.executemany(

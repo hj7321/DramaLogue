@@ -112,7 +112,10 @@ def normalise_entity(entity, bucket):
         provenance["year_property"] = year_property
     provenance["wikidata_instance_of"] = ",".join(types)
     provenance["wikidata_original_languages"] = ",".join(ids(entity, "P364"))
+    imdb_ids = {value for value in claims(entity, "P345")
+                if isinstance(value, str) and re.fullmatch(r"tt[0-9]{7,10}", value)}
     return {"id": f"wd:{qid}", "title": title, "original_title": original_title, "aliases": aliases,
+            "imdb_id": next(iter(imdb_ids)) if len(imdb_ids) == 1 else None,
             "media_type": media_type, "countries": [COUNTRIES.get(v, v) for v in sorted(set(ids(entity, "P495")))],
             "original_language": original_language, "text_languages": [], "year": min(years) if years else None,
             "source_id": "wikidata", "source_url": evidence, "status": "metadata_only",
@@ -129,6 +132,7 @@ def query_page(bucket, cursor, limit):
       (GROUP_CONCAT(DISTINCT STR(?country);separator="|") AS ?countries)
       (GROUP_CONCAT(DISTINCT STR(?language);separator="|") AS ?languages)
       (GROUP_CONCAT(DISTINCT STR(?type);separator="|") AS ?types)
+      (GROUP_CONCAT(DISTINCT ?imdb;separator="|") AS ?imdb_ids)
       (MIN(?date) AS ?release_date) (SAMPLE(?episodes) AS ?episode_count)
     WHERE {{
       {{ SELECT DISTINCT ?item WHERE {{ ?item wdt:P495 wd:{country}; wdt:P364 wd:{lang}; wdt:P31/wdt:P279* wd:{kind}. {after} }} ORDER BY STR(?item) LIMIT {limit} }}
@@ -139,6 +143,7 @@ def query_page(bucket, cursor, limit):
       OPTIONAL {{ ?item wdt:P1476 ?original FILTER(LANG(?original)="{language}") }}
       OPTIONAL {{ ?item wdt:P495 ?country }} OPTIONAL {{ ?item wdt:P364 ?language }}
       OPTIONAL {{ ?item wdt:P31 ?type }} OPTIONAL {{ ?item wdt:P1113 ?episodes }}
+      OPTIONAL {{ ?item wdt:P345 ?imdb FILTER(REGEX(STR(?imdb), "^tt[0-9]{{7,10}}$")) }}
       OPTIONAL {{ ?item p:P577/psv:P577 ?d. ?d wikibase:timeValue ?date; wikibase:timePrecision ?precision. FILTER(?precision>=9) }}
     }} GROUP BY ?item ORDER BY STR(?item)'''
     result = request(ENDPOINT + "?" + urllib.parse.urlencode({"query": query, "format": "json"}))
@@ -157,6 +162,9 @@ def query_page(bucket, cursor, limit):
             for uri in val(field).split("|"):
                 if uri:
                     claim(prop, {"id": uri.rsplit("/", 1)[-1]})
+        for identifier in val("imdb_ids").split("|"):
+            if identifier:
+                claim("P345", identifier)
         if val("original_title"):
             claim("P1476", {"language": language, "text": val("original_title")})
         if val("release_date"):

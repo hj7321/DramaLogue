@@ -13,6 +13,25 @@ async function prepareDemo(page:Page,language:'en'|'ja'|'ko'='en'){
   await expect(explorer(page).locator('.expression-card').first()).toBeVisible({timeout:25000});
 }
 
+test('Opening a recommendation reason only grows its own card', async ({page}) => {
+  await page.setViewportSize({width:1280,height:900});
+  await prepareDemo(page);
+  const cards=explorer(page).locator('.expression-card');
+  await expect(cards.nth(1)).toBeVisible();
+  const heights=()=>cards.evaluateAll(items=>items.map(item=>item.getBoundingClientRect().height));
+  const initial=await heights();
+  expect((await cards.nth(0).boundingBox())!.y).toBe((await cards.nth(1).boundingBox())!.y);
+  for(const [active,neighbor] of [[0,1],[1,0]]){
+    const summary=cards.nth(active).getByText('추천·난이도 근거',{exact:true});
+    await summary.click();
+    const expanded=await heights();
+    expect(expanded[active]).toBeGreaterThan(initial[active]);
+    expect(expanded[neighbor]).toBe(initial[neighbor]);
+    await expect(cards.nth(neighbor).locator('.expression-reason')).toHaveJSProperty('open',false);
+    await summary.click();
+  }
+});
+
 test('Choose everyday words and idioms across levels, confirm meanings, then search and save',async({page})=>{
   await prepareDemo(page);
   const modal=explorer(page);

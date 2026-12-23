@@ -1,4 +1,4 @@
-import {test,expect,chromium,type Page} from '@playwright/test';
+import {test,expect,chromium,type Locator,type Page} from '@playwright/test';
 import {mkdir,readFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 
@@ -24,25 +24,37 @@ async function lookup(page:Page,word:string){
 }
 function nav(page:Page,label:string){return page.getByRole('button',{name:new RegExp(`^${label}`)}).first();}
 
+async function expectExampleSizes(card: Locator) {
+  await expect(card.locator('.example-explanation')).toHaveCSS('font-size', '16px');
+  await expect(card.locator('.example-context p')).toHaveCSS('font-size', '14px');
+  await expect(card.locator('.example-context strong')).toHaveCSS('font-size', '14px');
+  await expect(card.locator('.example-source')).toHaveCSS('font-size', '12px');
+}
+
 for (const width of [1280, 390]) {
-  test(`Translation and scene context have consistent sizes in both dialogs at ${width}px`, async ({page}) => {
+  test(`Translation and scene context have consistent sizes in both dialogs and vocabulary at ${width}px`, async ({page}) => {
     await page.setViewportSize({width, height: 844});
     await demo(page);
     await lookup(page, 'light');
-    for (const title of ['검색 결과', '학습장 검색 기록']) {
-      const dialog = page.getByRole('dialog', {name: title, exact: true});
-      const card = dialog.locator('.example-card').first();
-      await expect(card.locator('.example-explanation')).toHaveCSS('font-size', '16px');
-      await expect(card.locator('.example-context p')).toHaveCSS('font-size', '12px');
-      await expect(card.locator('.example-context strong')).toHaveCSS('font-size', '12px');
-      if (title === '검색 결과') {
-        await closeResults(page);
-        const menu = page.getByRole('button', {name: '메뉴 열기'});
-        if (await menu.isVisible()) await menu.click();
-        await nav(page, '학습장').click();
-        await page.locator('.history-open').first().click();
-      }
-    }
+    const result = page.getByRole('dialog', {name: '검색 결과', exact: true}).locator('.example-card').first();
+    await expectExampleSizes(result);
+    await result.getByRole('button', {name: '나만의 단어장에 저장', exact: true}).click();
+    await expect(result.getByRole('button', {name: '단어장에 저장됨', exact: true})).toBeVisible();
+    await closeResults(page);
+
+    const menu = page.getByRole('button', {name: '메뉴 열기'});
+    if (await menu.isVisible()) await menu.click();
+    await nav(page, '학습장').click();
+    await page.locator('.history-open').first().click();
+    const history = page.getByRole('dialog', {name: '학습장 검색 기록', exact: true});
+    await expectExampleSizes(history.locator('.example-card').first());
+    await history.getByRole('button', {name: '닫기', exact: true}).click();
+
+    if (await menu.isVisible()) await menu.click();
+    await nav(page, '나만의 단어장').click();
+    const vocabulary = page.locator('.vocabulary-entry').first();
+    await vocabulary.getByRole('button', {name: '상세 펼치기', exact: true}).click();
+    await expectExampleSizes(vocabulary.locator('.example-card').first());
   });
 }
 
@@ -55,8 +67,10 @@ test('English: five examples, automatic history, independent manual vocabulary, 
  await page.getByRole('button',{name:'나만의 단어장에 저장',exact:true}).nth(1).click();
  await expect(page.getByRole('button',{name:'단어장에 저장됨'})).toHaveCount(1);
  await lookup(page,'light');
- await closeResults(page);await nav(page,'학습장').click();await expect(page.locator('.history-row')).toHaveCount(2);
- await page.locator('.history-open').first().click();
+ await closeResults(page);await nav(page,'학습장').click();
+ await expect(page.locator('.history-row')).toHaveCount(1);
+ await expect(page.locator('.history-open')).toContainText('빛');
+ await page.locator('.history-open').click();
  const history=page.getByRole('dialog',{name:'학습장 검색 기록'});
  await expect(history.locator('.example-card')).toHaveCount(5);
  await history.getByRole('button',{name:'나만의 단어장에 저장',exact:true}).first().click();
