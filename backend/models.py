@@ -70,6 +70,7 @@ class WorkImage(ApiModel):
 
 class Work(ApiModel):
     id: str
+    imdb_id: str | None = Field(default=None, pattern=r"^tt[0-9]{7,10}$")
     title: str
     original_title: str | None = None
     aliases: list[str] = Field(default_factory=list)

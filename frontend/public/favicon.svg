@@ -1,9 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
   <title>DramaLogue</title>
-  <rect width="64" height="64" rx="14" fill="#abe8fa"/>
-  <path fill="#243761" fill-rule="evenodd" d="M11 24h22c13 0 21 6 21 16.5S46 57 33 57H13a2 2 0 0 1-2-2V24Zm11 9v15h10c7 0 11-2.5 11-7.5S39 33 32 33H22Z"/>
-  <g transform="rotate(-17 11 25)">
-    <rect x="11" y="15" width="44" height="10" rx="2" fill="#324b82"/>
-    <path d="M25 15h7l-7 10h-7zm15 0h7l-7 10h-7z" fill="#fff"/>
-  </g>
+  <path fill="#a29bff" d="M11 11q0-7 7-7h14q7 0 7 7v14q0 7-7 7H18q-7 0-7-7Z" transform="rotate(9 25 18)"/>
+  <path fill="#6254e8" d="M1 13q0-8 8-8h14q10 0 10 10v9q0 9-10 9H13l-7 5q-2 1-2-1v-6q-3-2-3-7Z"/>
+  <path fill="white" d="M13 13q0-2.5 2.2-1.2l9.2 5.7q2.2 1.4 0 2.8L15.2 26Q13 27.4 13 25Z"/>
 </svg>

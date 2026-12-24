@@ -1,6 +1,6 @@
 import { useLocale, workName } from './i18n';
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
-import { ChevronDown, ChevronUp, BookOpen, Bookmark, Check, ChevronRight, CircleHelp, Clock3, Compass, Copy, Download, FileText, Globe2, History, LoaderCircle, Menu, Plus, RefreshCw, Search, Settings2, ShieldCheck, Sparkles, Trash2, X } from 'lucide-react';
+import { ChevronDown, ChevronUp, BookOpen, Bookmark, Check, ChevronRight, CircleHelp, Clock3, Compass, Copy, Download, Info, LayoutGrid, List, ArrowDown, ArrowUp, Clapperboard, Play, Globe2, History, LoaderCircle, Menu, Plus, RefreshCw, Search, Settings2, ShieldCheck, Sparkles, Trash2, X } from 'lucide-react';
 import { discoverCatalog, getCatalog, getMeanings, getSources, searchTerm } from './api';
 import { clearSessions, deleteSession, deleteVocabulary, getPreference, listSessions, listVocabulary, recoverInterruptedSessions, saveSession, saveVocabularyTerm, setPreference, toggleReviewed, findVocabularyEntry, type VocabularyTerm } from './storage';
 import { copyText, downloadText, sessionsJSON, sessionsMarkdown, vocabularyCSV, vocabularyMarkdown } from './export';
@@ -9,8 +9,9 @@ import ExampleCard from './components/ExampleCard';
 import MeaningField, {candidateSource, MeaningCredit, type DraftTerm} from './components/MeaningField';
 import SourceAssets from './components/SourceAssets';
 import ExpressionExplorer from './components/ExpressionExplorer';
-import { Badge, EmptyState, Modal, SafeLink, countriesLabel, formatDate, languageNames, mediaNames, statusNames } from './components/Shared';
-import './styles.css';
+import { Badge, EmptyState, Modal, SafeLink, formatDate, languageNames } from './components/Shared';
+import SceneIntro from './components/SceneIntro';
+import WorkCard from './components/WorkCard';
 
 type VocabularyActions = { entries: VocabularyEntry[]; save: (term: VocabularyTerm, example?: Example) => Promise<void> };
 
@@ -20,9 +21,8 @@ function pageFromURL(): Page {
   return page === 'history' || page === 'vocabulary' || page === 'sources' ? page : 'learn';
 }
 type LearningPreferences = { mode: Mode; language: Language; selected: Work[] };
-const languages: { value: Language; label: string; native: string }[] = [{ value: 'en', label: '영어', native: 'English' }, { value: 'ja', label: '일본어', native: '日本語' }, { value: 'ko', label: '한국어', native: '한국어' }];
 const demoWords: Record<Language, string[]> = { en: ['light', 'run', 'hope'], ja: ['光', '走る', '希望'], ko: ['빛', '달리다', '희망'] };
-const pageTitles: Record<Page, string> = { learn: '새로운 표현을 만나는 시간', history: '차곡차곡 쌓이는 배움', vocabulary: '내가 고른 나의 표현', sources: '믿을 수 있는 학습을 위해' };
+const pageTitles = { history: '차곡차곡 쌓이는 배움', vocabulary: '내가 고른 나의 표현', sources: '믿을 수 있는 학습을 위해' };
 const resultLabels: Record<string, string> = { complete: '검색 완료', no_results: '확인된 예문 없음', blocked: '대사 제공 전 권리 확인 필요', partial: '일부 출처 확인 불가', error: '검색 오류', running: '검색 중', interrupted: '중단된 검색' };
 function errorMessage(error: unknown) { return error instanceof Error ? error.message : '요청을 처리하지 못했습니다. 잠시 후 다시 시도해 주세요.'; }
 function resultCount(result: SearchResult) { return result.selected_examples.length + result.supplement_examples.length; }
@@ -42,6 +42,8 @@ export default function App() {
   const [country, setCountry] = useState('');
   const [catalogStatus, setCatalogStatus] = useState('');
   const [textLanguage, setTextLanguage] = useState('');
+  const [listView, setListView] = useState(false);
+  const [showGuide, setShowGuide] = useState(false);
   const [catalog, setCatalog] = useState<Work[]>([]);
   const [catalogTotal, setCatalogTotal] = useState(0);
   const [cursor, setCursor] = useState<string | null>(null);
@@ -76,6 +78,11 @@ export default function App() {
   const meaningRequest = useRef(0);
   const catalogRequest = useRef(0);
   const [notice, setNotice] = useState('');
+  useEffect(() => {
+    if (!notice) return;
+    const timeout = window.setTimeout(() => setNotice(''), 6000);
+    return () => window.clearTimeout(timeout);
+  }, [notice]);
   const [error, setError] = useState('');
   const [unsaved, setUnsaved] = useState<SearchSession | null>(null);
   const [sources, setSources] = useState<SourcesResponse | null>(null);
@@ -215,7 +222,7 @@ export default function App() {
     }
     ++meaningRequest.current; setMeaningLoading(false);
     setCatalog([]); setMode(next); setSelected([]); setTerms([]); setRawWords(''); setActiveSession(null); setQuery(''); setCountry(''); setMedia(''); setCatalogStatus(''); setTextLanguage('');
-    notify(next === 'demo' ? t("데모 모드입니다. 모든 작품과 문장은 학습 흐름을 위해 직접 작성했어요.") : t("실제 작품 카탈로그입니다. 작품을 선택하면 확인된 자료 범위에서 검색해요."));
+    setNotice(''); setError('');
   };
   const toggleWork = (work: Work) => { if (selected.length >= 20 && !selected.some((item) => item.id === work.id)) { setError(t("작품은 한 번에 20개까지 선택할 수 있습니다.")); return; } setSelected((previous) => previous.some((item) => item.id === work.id) ? previous.filter((item) => item.id !== work.id) : [...previous, work]); };
   const moveWork = (index: number, direction: number) => setSelected((previous) => {
@@ -254,7 +261,7 @@ export default function App() {
         const candidates = [...(item?.candidates ?? [])].sort((left, right) => priority(right) - priority(left));
         return { id: crypto.randomUUID(), word, meaning: candidates[0]?.definition ?? '', confirmed: false, meaning_source: candidateSource(candidates[0]), candidates, dictionary_status: item?.status ?? 'unconnected', dictionary_notice: item?.notice };
       }));
-      if (recommended) requestAnimationFrame(() => document.querySelector<HTMLElement>('.meaning-section')?.scrollIntoView({block: 'start', behavior: 'smooth'}));
+      requestAnimationFrame(() => document.querySelector<HTMLElement>('.meaning-section')?.scrollIntoView({block: 'start', behavior: 'smooth'}));
     } catch (err) {
       if (requestId !== meaningRequest.current) return;
       setTerms(words.map((word) => ({ id: crypto.randomUUID(), word, meaning: '', confirmed: false, candidates: [], dictionary_status: 'unconnected' })));
@@ -300,51 +307,156 @@ export default function App() {
     catch (err) { setError(errorMessage(err)); }
   };
 
+  const jumpTo = (id: string) => {
+    const target = document.getElementById(id);
+    target?.focus({ preventScroll: true });
+    target?.scrollIntoView({ block: 'start' });
+  };
+  const onlineEnabled = mode === 'real' && sources?.providers.catalog_discovery_enabled !== false;
+  const filtersActive = media || country || catalogStatus || textLanguage;
+  const resetFilters = () => { setMedia(''); setCountry(''); setCatalogStatus(''); setTextLanguage(''); };
+
   return <div className="app-shell">
     <a className="skip-link" href="#main-content">{t("본문으로 이동")}</a>
     <header ref={headerRef} className={`floating-header ${mobileMenu ? 'menu-open' : ''}`}>
-      <button className="brand" aria-label={t("DramaLogue 학습 홈")} onClick={() => navigate('learn')}><span className="brand-wordmark">DramaLogue</span></button>
+      <button className="brand" aria-label={t("DramaLogue 학습 홈")} onClick={() => navigate('learn')}><img width="34" height="34" alt="" src="/favicon.svg"/><span className="brand-wordmark">DramaLogue</span></button>
       <button ref={menuButtonRef} className="mobile-menu icon-button" onClick={() => setMobileMenu(!mobileMenu)} aria-label={mobileMenu ? t("메뉴 닫기") : t("메뉴 열기")} aria-expanded={mobileMenu} aria-controls="primary-navigation">{mobileMenu ? <X size={23}/> : <Menu size={23}/>}</button>
       <nav id="primary-navigation" aria-label={t("주 메뉴")}>
         <NavItem icon={<Compass size={20}/>} label={t("학습하기")} active={page === 'learn'} onClick={() => navigate('learn')} />
         <NavItem icon={<History size={20}/>} label={t("학습장")} count={sessions.length} active={page === 'history'} onClick={() => navigate('history')} />
         <NavItem icon={<Bookmark size={20}/>} label={t("나만의 단어장")} count={vocabulary.length} active={page === 'vocabulary'} onClick={() => navigate('vocabulary')} />
         <NavItem icon={<Settings2 size={19}/>} label={t("출처 · 설정")} active={page === 'sources'} onClick={() => navigate('sources')} />
-        <label className="ui-language"><Globe2 size={16} aria-hidden="true"/>
+      </nav>
+      <label className="ui-language"><Globe2 size={16} aria-hidden="true"/>
           <select aria-label="화면 언어 / Interface language" value={locale} onChange={event => setLocale(event.target.value === 'en' ? 'en' : 'ko')}>
             <option value="ko" lang="ko">한국어</option><option value="en" lang="en">English</option>
           </select>
-        </label>
-      </nav>
+          <ChevronDown size={15} aria-hidden="true"/>
+      </label>
     </header>
     <div className="main-shell">
       <main id="main-content" className="main-content" tabIndex={-1}>
         {notice && <div role="status" className="toast toast-success"><Check size={16}/><span>{t(notice)}</span><button className="icon-button" onClick={() => setNotice('')} aria-label={t("알림 닫기")}><X size={15}/></button></div>}
         {error && <div role="alert" className="toast toast-error"><CircleHelp size={17}/><span>{t(error)}</span><button className="icon-button" onClick={() => setError('')} aria-label={t("오류 알림 닫기")}><X size={15}/></button></div>}
         {unsaved && <div className="unsaved-banner" role="alert"><span>{t("현재 검색 기록은 아직 기기에 보존되지 않았습니다.")}</span><button onClick={() => safeAction(async () => { await saveSession(unsaved); setUnsaved(null); await refreshStorage(); }, t("검색 기록을 다시 저장했어요."))}>{t("기록 다시 저장")}</button></div>}
-        {page === 'learn' && <div className="page-eyebrow">{t(pageTitles.learn)}</div>}
         {page === 'learn' && <>
-          <section className="learn-intro"><div><h1>{t("한 장면에서,")}<br className="mobile-break"/> <em>{t("나의 언어로.")}</em></h1><p>{t("작품을 고르고, 단어의 뜻을 정해 보세요.")}<br className="mobile-break"/>{t(" 기억하고 싶은 표현을 함께 찾아갑니다.")}</p></div><div className="mode-switch" role="group" aria-label={t("데이터 모드")}><button className={mode === 'real' ? 'active' : ''} disabled={searching} onClick={() => changeMode('real')}><Globe2 size={15}/>{t("실제 카탈로그")}</button><button className={mode === 'demo' ? 'active' : ''} disabled={searching} onClick={() => changeMode('demo')}><Sparkles size={15}/>{t("데모 체험")}</button></div></section>
-          <div className={`mode-banner ${mode === 'demo' ? 'demo-banner' : ''}`}><span className="banner-icon">{mode === 'demo' ? <Sparkles size={18}/> : <ShieldCheck size={18}/>}</span><div><strong>{mode === 'demo' ? t("데모 데이터 — 실제 드라마 대사 아님") : t("실제 작품 카탈로그")}</strong><p>{mode === 'demo' ? t("가상 작품과 직접 작성한 문장으로 검색·저장 흐름을 경험합니다. 실제 카탈로그와 분리되어 있어요.") : sources?.providers.sita_configured === false ? t("Sita Sings the Blues 공식 전사는 출처 링크로 볼 수 있어요. 이 서버는 자동 검색 연결을 기다리고 있어요.") : t("Sita Sings the Blues에서 hire(고용하다), where(어디), remember(기억하다)를 찾아보세요.")}</p></div><button className="text-button" onClick={() => mode === 'real' ? changeMode('demo') : navigate('sources')} disabled={searching}>{mode === 'real' ? t("데모 체험하기") : t("출처 안내")}</button></div>
-          <section className="language-section" aria-labelledby="language-heading"><div><span className="step-number">01</span><h2 id="language-heading">{t("어떤 언어를 배우고 싶나요?")}</h2></div><div className="language-options" role="group" aria-label={t("학습 언어")}>{languages.map((item) => <button key={item.value} disabled={searching} className={language === item.value ? 'selected' : ''} onClick={() => changeLanguage(item.value)} aria-pressed={language === item.value}><span className="language-code">{item.value.toUpperCase()}</span><strong>{t(item.label)}</strong><span className="language-native">{item.native === t(item.label) ? '' : item.native}</span>{language === item.value && <Check size={16}/>}</button>)}</div><span className="explanation-language">{t("풀이 언어: ")}<strong>{t(languageNames[explanationLanguage])}</strong></span></section>
+          <SceneIntro language={language} disabled={searching} onChange={changeLanguage}/>
           <div className="learning-grid">
-            <section className="catalog-section" aria-labelledby="catalog-heading"><div className="section-heading"><div><span className="step-number">02</span><h2 id="catalog-heading">{t("함께 배울 작품 고르기")}</h2></div><span className="subtle-count">{catalogTotal.toLocaleString()}{t("개 목록")}</span></div><p className="section-description">{t("여러 작품을 고를 수 있어요. 선택 순서가 검색에 반영됩니다.")}</p>
-              <div className="search-input"><Search size={18} aria-hidden="true"/><input value={query} onChange={(event) => setQuery(event.target.value)} aria-label={t("작품 검색")} placeholder={t("한국어 · 영어 · 원어 제목으로 검색")}/>{query && <button onClick={() => setQuery('')} aria-label={t("작품 검색어 지우기")}><X size={15}/></button>}</div>
-              <div className="catalog-filters"><select aria-label={t("매체 유형")} value={media} onChange={(event) => setMedia(event.target.value)}><option value="">{t("모든 작품 유형")}</option><option value="tv_series">{t("TV 시리즈 · 세부 유형 미확인")}</option><option value="live_action_series">{t("실사 드라마")}</option><option value="anime_series">{t("애니메이션")}</option><option value="film">{t("영화")}</option><option value="other">{t("세부 유형 미확인")}</option></select><select aria-label={t("제작 지역")} value={country} onChange={(event) => setCountry(event.target.value)}><option value="">{t("모든 제작 지역")}</option><option value="US">{t("미국")}</option><option value="GB">{t("영국")}</option><option value="JP">{t("일본")}</option><option value="KR">{t("한국")}</option></select><select aria-label={t("대사 자료 상태")} value={catalogStatus} onChange={(event) => setCatalogStatus(event.target.value)}><option value="">{t("모든 자료 상태")}</option><option value="metadata_only">{t("목록 정보만")}</option><option value="text_listed">{t("자료 목록 확인")}</option><option value="rights_blocked">{t("권리 확인 전")}</option><option value="original_verified">{t("원문 확인")}</option>{mode === 'demo' && <option value="demo">{t("데모 자료")}</option>}</select><select aria-label={t("자료 언어")} value={textLanguage} onChange={(event) => setTextLanguage(event.target.value)}><option value="">{t("모든 자료 언어")}</option><option value="en">{t("영어 자료")}</option><option value="ja">{t("일본어 자료")}</option><option value="ko">{t("한국어 자료")}</option></select></div>
-              <div className="catalog-coverage"><FileText size={13}/><span>{mode === 'demo' ? t("학습 흐름을 위한 가상 작품 목록입니다.") : t("일부 수입된 작품 목록입니다. 없는 제목은 온라인에서 더 찾아볼 수 있어요. 작품 등록과 대사 제공 권한은 별도입니다.")}</span></div>
+            <section className={`catalog-section ${listView ? 'list-view' : ''}`} aria-labelledby="catalog-heading">
+              <div className="catalog-heading">
+                <div className="catalog-title">
+                  <h2 id="catalog-heading" tabIndex={-1}>{t("작품 둘러보기")}</h2>
+                  <span>{catalogTotal.toLocaleString()}</span>
+                  <button className="icon-button" aria-label={t("카탈로그 안내")} aria-expanded={showGuide}
+                    aria-controls="catalog-guide" onClick={() => setShowGuide(!showGuide)}><Info size={16}/></button>
+                </div>
+                <div className="mode-switch" role="group" aria-label={t("데이터 모드")}>
+                  <button className={mode === 'real' ? 'active' : ''} aria-pressed={mode === 'real'}
+                    disabled={searching} onClick={() => changeMode('real')}><Clapperboard size={15}/>{t("실제 카탈로그")}</button>
+                  <button className={mode === 'demo' ? 'active' : ''} aria-pressed={mode === 'demo'}
+                    disabled={searching} onClick={() => changeMode('demo')}><Play size={14}/>{t("데모 체험")}</button>
+                </div>
+              </div>
+              <div id="catalog-guide" className="catalog-guide" hidden={!showGuide}>
+                <p>{t("여러 작품을 고를 수 있어요. 선택 순서가 검색에 반영됩니다.")}</p>
+                <p>{t("작품 포스터는 Wikimedia Commons 또는 Metahub에서 불러옵니다. 포스터를 찾을 수 없으면 창작 일러스트를 표시합니다.")}</p>
+                <p>{t("풀이 언어: ")}{t(languageNames[explanationLanguage])}</p>
+                {mode === 'real' && <>
+                  <p>{t("일부 수입된 작품 목록입니다. 없는 제목은 온라인에서 더 찾아볼 수 있어요. 작품 등록과 대사 제공 권한은 별도입니다.")}</p>
+                  <p>{sources?.providers.sita_configured === false ? t("Sita Sings the Blues 공식 전사는 출처 링크로 볼 수 있어요. 이 서버는 자동 검색 연결을 기다리고 있어요.") : t("Sita Sings the Blues에서 hire(고용하다), where(어디), remember(기억하다)를 찾아보세요.")}</p>
+                  <button className="text-button" disabled={searching} onClick={() => changeMode('demo')}>{t("데모 체험하기")}<ChevronRight size={14}/></button>
+                </>}
+              </div>
+              {mode === 'demo' && <div className="mode-banner">
+                <Sparkles size={17}/>
+                <div><strong>{t("데모 데이터 — 실제 드라마 대사 아님")}</strong>
+                  <p>{t("가상 작품과 직접 작성한 문장으로 검색·저장 흐름을 경험합니다. 실제 카탈로그와 분리되어 있어요.")}</p>
+                </div>
+                <button className="text-button" onClick={() => navigate('sources')}>{t("출처 안내")}</button>
+              </div>}
+              <div className="search-input">
+                <Search size={20} aria-hidden="true"/>
+                <input value={query} onChange={event => setQuery(event.target.value)}
+                  aria-label={t("작품 검색")} placeholder={t("작품명 또는 원제로 검색")} title={t("한국어 · 영어 · 원어 제목으로 검색")}/>
+                {query && <button className="icon-button" onClick={() => setQuery('')} aria-label={t("작품 검색어 지우기")}><X size={16}/></button>}
+                {onlineEnabled && <button className="online-search" aria-label={t("온라인 작품 검색")}
+                  title={t("Wikidata에서 제목·별칭을 검색합니다. 확인한 작품 정보만 기기 카탈로그에 추가합니다.")}
+                  onClick={findOnlineWorks} disabled={!query.trim() || query.trim().length > 120 || discovering || searching}>
+                  {discovering ? <LoaderCircle className="spinning" size={16}/> : <Globe2 size={16}/>}
+                  <span>{t("온라인 검색")}</span>
+                </button>}
+              </div>
+              {onlineEnabled && !!query.trim() && <p className="discovery-note">
+                {query.trim().length > 120 ? t("온라인 검색어는 120자 이내로 입력해 주세요.") : t("Wikidata에서 제목·별칭을 검색합니다. 확인한 작품 정보만 기기 카탈로그에 추가합니다.")}
+              </p>}
+              <div className="catalog-tools">
+                <div className="catalog-filters">
+                  <CatalogFilter label={t("매체 유형")} value={media} onChange={setMedia} options={[
+                    ['', t("모든 작품 유형"), t("작품 유형")],
+                    ['tv_series', t("TV 시리즈 · 세부 유형 미확인"), t("TV 시리즈")],
+                    ['live_action_series', t("실사 드라마")],
+                    ['anime_series', t("애니메이션")],
+                    ['film', t("영화")],
+                    ['other', t("세부 유형 미확인"), t("유형 미확인")],
+                  ]}/>
+                  <CatalogFilter label={t("제작 지역")} value={country} onChange={setCountry} options={[
+                    ['', t("모든 제작 지역"), locale === 'en' ? 'Region' : t("제작 지역")],
+                    ['US', t("미국")], ['GB', t("영국")], ['JP', t("일본")], ['KR', t("한국")],
+                  ]}/>
+                  <CatalogFilter label={t("대사 자료 상태")} value={catalogStatus} onChange={setCatalogStatus} options={[
+                    ['', t("모든 자료 상태"), t("자료 상태")],
+                    ['metadata_only', t("목록 정보만")],
+                    ['text_listed', t("자료 목록 확인"), t("목록 확인")],
+                    ['rights_blocked', t("권리 확인 전")],
+                    ['original_verified', t("원문 확인")],
+                    mode === 'demo' ? ['demo', t("데모 자료")] : null,
+                  ]}/>
+                  <CatalogFilter label={t("자료 언어")} value={textLanguage} onChange={setTextLanguage} options={[
+                    ['', t("모든 자료 언어"), locale === 'en' ? 'Language' : t("자료 언어")],
+                    ['en', t("영어 자료"), t("영어")], ['ja', t("일본어 자료"), t("일본어")], ['ko', t("한국어 자료"), t("한국어")],
+                  ]}/>
+                </div>
+                <div className="view-toggle" role="group" aria-label={t("작품 보기 방식")}>
+                  <button className="icon-button" aria-label={t("카드 보기")} aria-pressed={!listView} onClick={() => setListView(false)}><LayoutGrid size={18}/></button>
+                  <button className="icon-button" aria-label={t("목록 보기")} aria-pressed={listView} onClick={() => setListView(true)}><List size={20}/></button>
+                </div>
+              </div>
+              {filtersActive && <button className="text-button reset-filters" onClick={resetFilters}><RefreshCw size={14}/>{t("필터 초기화")}</button>}
               {!!textLanguage && <p className="catalog-filter-note">{t("자료 언어는 대본·자막의 확인된 언어입니다. 원어만 확인된 작품은 이 필터에서 제외됩니다.")}</p>}
-              {mode === 'real' && sources?.providers.catalog_discovery_enabled !== false && <div className="catalog-discovery-control"><div><strong>{t("목록에 없는 작품도 찾아보세요")}</strong><p>{t("Wikidata에서 제목·별칭을 검색합니다. 확인한 작품 정보만 기기 카탈로그에 추가합니다.")}</p></div><button className="secondary-button" onClick={findOnlineWorks} disabled={!query.trim() || query.trim().length > 120 || discovering || searching}>{discovering ? <LoaderCircle className="spinning" size={16}/> : <Globe2 size={16}/>}{t("온라인 작품 검색")}</button>{query.trim().length > 120 && <p>{t("온라인 검색어는 120자 이내로 입력해 주세요.")}</p>}</div>}
               {discovering && <p className="catalog-discovery-progress" role="status">{t("공개 작품 메타데이터를 확인하고 있어요.")}</p>}
-              {activeDiscovery && <section className="catalog-discovery-results" aria-label={t("온라인 작품 검색 결과")}><div className="discovery-summary" role={activeDiscovery.status === 'error' ? 'alert' : 'status'}><strong>{activeDiscovery.status === 'error' ? t("온라인 작품 검색을 완료하지 못했어요.") : activeDiscovery.items.length ? t("온라인에서 {0}개 작품을 확인했어요.", activeDiscovery.items.length) : t("온라인에서도 지원 범위에 맞는 작품을 확인하지 못했어요.")}</strong>{activeDiscovery.status === 'partial' && <p>{t("일부 확인만 완료했습니다. 제공자 오류·제한으로 빠진 결과가 있을 수 있어요.")}</p>}{activeDiscovery.issues.map((issue, index) => <p key={index}>{t(issue)}</p>)}{!!activeDiscovery.items.length && <p>{t("새로 추가 ")}{activeDiscovery.added_count}{t("개 · 현재 필터에 맞는 작품 ")}{discoveredWorks.length}{t("개. 대사 제공 가능 여부는 별도로 확인합니다.")}</p>}</div>{!!discoveredWorks.length && <div className="work-grid">{discoveredWorks.map((work, index) => <WorkCard key={work.id} work={work} index={index} selected={selected.some((item) => item.id === work.id)} disabled={searching} onSelect={() => toggleWork(work)}/>)}</div>}<button className="text-button" onClick={() => setDiscovery(null)}>{t("온라인 결과 접기")}</button></section>}
-              {catalogError ? <div className="inline-error" role="alert"><p>{t("작품 목록을 불러오지 못했어요.")}</p><span>{t(catalogError)}</span><button className="secondary-button" onClick={() => setCatalogReload((value) => value + 1)}><RefreshCw size={15}/>{t("다시 불러오기")}</button></div> : catalogLoading && !catalog.length ? <div className="catalog-skeleton" aria-label={t("작품 목록 불러오는 중")}>{Array.from({ length: 6 }, (_, index) => <div className="skeleton-card" key={index}/>)}</div> : visibleCatalog.length ? <div className="work-grid">{visibleCatalog.map((work, index) => <WorkCard key={work.id} work={work} index={index} selected={selected.some((item) => item.id === work.id)} disabled={searching} onSelect={() => toggleWork(work)}/>)}</div> : !discoveredWorks.length && <EmptyState icon={<Search size={26}/>} title={t("조건에 맞는 작품이 없어요")}>{t("검색어나 필터를 바꿔 보세요. 아직 연결되지 않은 범위일 수 있습니다.")}</EmptyState>}
+              {activeDiscovery && <section className="catalog-discovery-results" aria-label={t("온라인 작품 검색 결과")}><div className="discovery-summary" role={activeDiscovery.status === 'error' ? 'alert' : 'status'}><strong>{activeDiscovery.status === 'error' ? t("온라인 작품 검색을 완료하지 못했어요.") : activeDiscovery.items.length ? t("온라인에서 {0}개 작품을 확인했어요.", activeDiscovery.items.length) : t("온라인에서도 지원 범위에 맞는 작품을 확인하지 못했어요.")}</strong>{activeDiscovery.status === 'partial' && <p>{t("일부 확인만 완료했습니다. 제공자 오류·제한으로 빠진 결과가 있을 수 있어요.")}</p>}{activeDiscovery.issues.map((issue, index) => <p key={index}>{t(issue)}</p>)}{!!activeDiscovery.items.length && <p>{t("새로 추가 ")}{activeDiscovery.added_count}{t("개 · 현재 필터에 맞는 작품 ")}{discoveredWorks.length}{t("개. 대사 제공 가능 여부는 별도로 확인합니다.")}</p>}</div>{!!discoveredWorks.length && <div className="work-grid">{discoveredWorks.map(work => <WorkCard key={work.id} work={work} selected={selected.some((item) => item.id === work.id)} disabled={searching} onSelect={() => toggleWork(work)}/>)}</div>}<button className="text-button" onClick={() => setDiscovery(null)}>{t("온라인 결과 접기")}</button></section>}
+              {catalogError ? <div className="inline-error" role="alert"><p>{t("작품 목록을 불러오지 못했어요.")}</p><span>{t(catalogError)}</span><button className="secondary-button" onClick={() => setCatalogReload((value) => value + 1)}><RefreshCw size={15}/>{t("다시 불러오기")}</button></div> : catalogLoading && !catalog.length ? <div className="catalog-skeleton" aria-label={t("작품 목록 불러오는 중")}>{Array.from({ length: 6 }, (_, index) => <div className="skeleton-card" key={index}/>)}</div> : visibleCatalog.length ? <div className="work-grid">{visibleCatalog.map(work => <WorkCard key={work.id} work={work} selected={selected.some((item) => item.id === work.id)} disabled={searching} onSelect={() => toggleWork(work)}/>)}</div> : !discoveredWorks.length && <EmptyState icon={<Search size={26}/>} title={t("조건에 맞는 작품이 없어요")}>{t("검색어나 필터를 바꿔 보세요. 아직 연결되지 않은 범위일 수 있습니다.")}</EmptyState>}
               {cursor && <button className="load-more secondary-button" disabled={catalogLoading} onClick={loadMore}>{catalogLoading ? <LoaderCircle className="spinning" size={16}/> : <Plus size={16}/>}{t("작품 더 보기")}</button>}
               {!!coverage.length && <details className="coverage-details"><summary>{t("카탈로그 확인 범위 ")}<ChevronRight size={13}/></summary>{coverage.map((item, i) => <p key={`${item.source_id}-${i}`}><strong>{t(item.scope)}</strong> · {item.imported_count.toLocaleString()}{t("개 레코드 · ")}{item.status === 'complete_for_scope' ? t("해당 범위 확인") : item.status === 'demo' ? t("데모") : t("부분 확인 / 미연결")}<span>{t(item.note)}</span></p>)}</details>}
+              {!!selected.length && <button className="primary-button study-jump" onClick={() => jumpTo('study')}>
+                <BookOpen size={18}/>{t("학습하러 가기")}<span>{selected.length}</span><ArrowDown size={16}/>
+              </button>}
             </section>
-            <aside className="learning-panel" aria-label={t("단어 학습 설정")}>
+            <aside id="study" tabIndex={-1} className="learning-panel" aria-label={t("단어 학습 설정")}>
               <div className="learning-panel-scroll">
-              <div className="panel-heading"><span className="step-number">03</span><h2>{t("오늘의 학습 만들기")}</h2><BookOpen size={21}/></div><div className="selected-section"><div className="field-heading"><label>{t("선택한 작품")}</label><span>{selected.length}{t("개")}</span></div>{selected.length ? <ol className="selected-list">{selected.map((work, index) => <li key={work.id}><span className="selection-number">{index + 1}</span><span className="selected-title">{workName(work, locale)}</span><div className="selection-actions"><button className="icon-button" disabled={index === 0 || searching} onClick={() => moveWork(index, -1)} aria-label={t("{0} 순서 위로", workName(work, locale))}><ChevronUp size={13}/></button><button className="icon-button" disabled={index === selected.length - 1 || searching} onClick={() => moveWork(index, 1)} aria-label={t("{0} 순서 아래로", workName(work, locale))}><ChevronDown size={13}/></button><button className="icon-button" disabled={searching} onClick={() => toggleWork(work)} aria-label={t("{0} 선택 해제", workName(work, locale))}><X size={14}/></button></div></li>)}</ol> : <div className="selection-empty"><Plus size={19}/><p>{t("작품 목록에서 골라 주세요.")}<br/><span>{t("먼저 작품을 선택하면 학습을 시작할 수 있어요.")}</span></p></div>}</div>
-              <div className="expression-entry"><button className="expression-entry-button" disabled={!selected.length || searching || meaningLoading} onClick={() => setExpressionsOpen(true)}><Sparkles size={17}/>{t("작품 속 표현 둘러보기")}<ChevronRight size={16}/></button><p>{selected.length ? t("무엇부터 배울지 고민된다면, 난이도별 일상 단어·숙어를 골라 보세요.") : t("작품을 먼저 고르면 추천 표현을 살펴볼 수 있어요.")}</p></div>
-              <div className="word-entry"><label htmlFor="word-input">{t("학습할 단어")}</label><textarea id="word-input" rows={3} value={rawWords} disabled={searching || !selected.length} placeholder={language === 'en' ? t("예: light, run") : language === 'ja' ? t("예: 光, 走る") : t("예: 빛, 달리다")} onChange={(event) => { ++meaningRequest.current; setMeaningLoading(false); setRawWords(event.target.value); setTerms([]); setActiveSession(null); }}/><p className="field-help">{t("여러 단어는 쉼표나 줄바꿈으로 구분해 주세요.")}</p>{mode === 'demo' && <div className="demo-word-chips"><span>{t("체험 단어")}</span>{demoWords[language].map((word) => <button key={word} disabled={searching || !selected.length} onClick={() => { ++meaningRequest.current; setMeaningLoading(false); setRawWords(word); setTerms([]); setActiveSession(null); }}>{word}<Plus size={11}/></button>)}</div>}<button className="secondary-button full-width" disabled={!rawWords.trim() || !selected.length || meaningLoading || searching} onClick={() => prepareMeanings()}>{meaningLoading ? <LoaderCircle className="spinning" size={16}/> : <Search size={15}/>}{t("단어별 뜻 확인하기")}</button></div>
+              <div className="panel-heading">
+                <BookOpen size={22}/><h2>{t("오늘의 학습")}</h2>
+                <button className="text-button more-titles" onClick={() => jumpTo('catalog-heading')}>
+                  {t("작품 더 고르기")}<ArrowUp size={14}/>
+                </button>
+              </div>
+              <div className="selected-section">
+                <div className="field-heading"><h3>{t("선택한 작품")}</h3><span>{selected.length} / 20</span></div>
+                {selected.length ? <ol className="selected-list">{selected.map((work, index) => <li key={work.id}><span className="selection-number">{index + 1}</span><span className="selected-title">{workName(work, locale)}</span><div className="selection-actions"><button className="icon-button" disabled={index === 0 || searching} onClick={() => moveWork(index, -1)} aria-label={t("{0} 순서 위로", workName(work, locale))}><ChevronUp size={13}/></button><button className="icon-button" disabled={index === selected.length - 1 || searching} onClick={() => moveWork(index, 1)} aria-label={t("{0} 순서 아래로", workName(work, locale))}><ChevronDown size={13}/></button><button className="icon-button" disabled={searching} onClick={() => toggleWork(work)} aria-label={t("{0} 선택 해제", workName(work, locale))}><X size={14}/></button></div></li>)}</ol> : <div className="selection-empty">
+                  <Clapperboard size={34} strokeWidth={1.6}/>
+                  <strong>{t("작품을 선택해 주세요")}</strong>
+                  <p>{t("작품을 20개까지 고를 수 있어요.")}</p>
+                </div>}
+                {!!selected.length && <p className="field-help">
+                  {selected.every(work => work.status === 'metadata_only')
+                    ? t("선택한 작품은 목록 정보만 있어요. 단어 뜻을 찾거나 데모에서 예문을 확인해 보세요.")
+                    : t("선택한 순서대로 예문을 찾아요.")}
+                </p>}
+              </div>
+              <div className="expression-entry"><button className="expression-entry-button" disabled={!selected.length || searching || meaningLoading} onClick={() => setExpressionsOpen(true)}><Sparkles size={17}/>{t("작품 속 표현 둘러보기")}<ChevronRight size={16}/></button>{!!selected.length && <p className="field-help">{t("무엇부터 배울지 고민된다면, 난이도별 일상 단어·숙어를 골라 보세요.")}</p>}</div>
+              <div className="word-entry"><div className="field-heading"><label htmlFor="word-input">{t("학습할 단어")}</label>
+                <span>{t("풀이 언어: ")}{t(languageNames[explanationLanguage])}</span>
+              </div><textarea id="word-input" rows={3} value={rawWords} disabled={searching || !selected.length} placeholder={language === 'en' ? t("예: light, run") : language === 'ja' ? t("예: 光, 走る") : t("예: 빛, 달리다")} onChange={(event) => { ++meaningRequest.current; setMeaningLoading(false); setRawWords(event.target.value); setTerms([]); setActiveSession(null); }}/><p className="field-help">{t("여러 단어는 쉼표나 줄바꿈으로 구분해 주세요.")}</p>{mode === 'demo' && <div className="demo-word-chips"><span>{t("체험 단어")}</span>{demoWords[language].map((word) => <button key={word} disabled={searching || !selected.length} onClick={() => { ++meaningRequest.current; setMeaningLoading(false); setRawWords(word); setTerms([]); setActiveSession(null); }}>{word}<Plus size={11}/></button>)}</div>}<button className="secondary-button full-width" disabled={!rawWords.trim() || !selected.length || meaningLoading || searching} onClick={() => prepareMeanings()}>{meaningLoading ? <LoaderCircle className="spinning" size={16}/> : <Search size={15}/>}{t("단어별 뜻 확인하기")}</button></div>
               {terms.length > 0 && <div className="meaning-section"><div className="field-heading"><h3>{t("찾으려는 뜻을 확인해 주세요")}</h3><span>{terms.filter((term) => term.confirmed).length}/{terms.length}</span></div>{terms.map((term) => <MeaningField key={term.id} term={term} language={language} disabled={searching} onUpdate={(changes) => updateTerm(term.id, changes)}/>)}</div>}
               <button className="primary-button search-submit" disabled={!selected.length || !terms.length || terms.some((term) => !term.confirmed || !term.meaning.trim()) || searching || !storageLoaded} onClick={executeSearch}>{searching ? <LoaderCircle className="spinning" size={18}/> : <Sparkles size={17}/>}<span>{searching ? t("출처와 예문을 확인하고 있어요") : t("확정한 뜻으로 검색하기")}</span></button><p className="auto-save-note">{t("검색은 학습장에 자동 기록돼요.")}<br/>{t("단어장에는 직접 저장한 단어와 예문이 담깁니다.")}</p>
               </div>
@@ -352,7 +464,7 @@ export default function App() {
           </div>
           {activeSession && <section className="results-reopen"><div><strong>{searching ? t("검색을 진행하고 있어요.") : t("검색 결과가 준비되었어요.")}</strong><p>{activeSession.terms.map((term) => term.word).join(' · ')} · {activeSession.results.reduce((sum, result) => sum + resultCount(result), 0)}{t("개 예문")}{unsaved?.id === activeSession.id ? t(" · 기기 저장을 다시 시도해 주세요.") : t(" · 학습장 자동 기록")}</p></div><button className="secondary-button" onClick={() => setResultsOpen(true)}><BookOpen size={17}/>{t("검색 결과 다시 보기")}</button></section>}
         </>}
-        {page === 'history' && <HistoryPage sessions={sessions} onDelete={(session) => setConfirm({ title: t("이 검색 기록을 삭제할까요?"), detail: t("학습장 기록만 삭제합니다. 나만의 단어장에 따로 저장한 항목은 유지됩니다."), action: async () => { await deleteSession(session.id); await refreshStorage(); notify(t("검색 기록을 삭제했어요.")); } })} onDeleteAll={() => setConfirm({ title: t("학습장 기록을 모두 삭제할까요?"), detail: t("이 기기에 보관한 모든 검색 기록을 삭제합니다. 나만의 단어장은 유지됩니다."), action: async () => { await clearSessions(); await refreshStorage(); notify(t("학습장 기록을 모두 삭제했어요.")); } })} vocabularyActions={vocabularyActions} onLearn={() => navigate('learn')}/>}
+        {page === 'history' && <HistoryPage sessions={sessions} onDelete={(session) => setConfirm({ title: t("이 검색 기록을 삭제할까요?"), detail: t("같은 언어와 모드에서 이 단어 조합으로 검색한 기록을 모두 삭제합니다. 단어장에 저장한 항목은 유지됩니다."), action: async () => { await deleteSession(session.id); await refreshStorage(); notify(t("검색 기록을 삭제했어요.")); } })} onDeleteAll={() => setConfirm({ title: t("학습장 기록을 모두 삭제할까요?"), detail: t("이 기기에 보관한 모든 검색 기록을 삭제합니다. 나만의 단어장은 유지됩니다."), action: async () => { await clearSessions(); await refreshStorage(); notify(t("학습장 기록을 모두 삭제했어요.")); } })} vocabularyActions={vocabularyActions} onLearn={() => navigate('learn')}/>}
         {page === 'vocabulary' && <VocabularyPage entries={vocabulary} onDelete={(entry) => setConfirm({ title: t("이 단어장 항목을 삭제할까요?"), detail: t("이 단어와 저장한 예문을 단어장에서 삭제합니다. 학습장 검색 기록은 유지됩니다."), action: async () => { await deleteVocabulary(entry.id); await refreshStorage(); notify(t("단어장 항목을 삭제했어요.")); } })} onReview={(entry) => safeAction(async () => { await toggleReviewed(entry.id); await refreshStorage(); })} onCopy={(entries) => safeAction(() => copyText(vocabularyMarkdown(entries, locale)), t("단어장 내용을 복사했어요."))} onLearn={() => navigate('learn')}/>}
         {page === 'sources' && <><SourcesPage data={sources} error={sourcesError} onRetry={loadSources}/><SourceAssets/></>}
         <footer className="page-footer"><div><strong>{t("한 단어, 한 장면.")}</strong><p>{t("조금씩 넓어지는 나의 언어.")}</p></div><span className="footer-local"><ShieldCheck size={15}/>{t("내 기록은 이 기기에 로컬로 보관됩니다.")}</span><button onClick={() => navigate('sources')}>{t("출처와 데이터 안내")}</button></footer>
@@ -364,32 +476,23 @@ export default function App() {
   </div>;
 }
 
-function NavItem({ icon, label, count, active, onClick }: { icon: React.ReactNode; label: string; count?: number; active: boolean; onClick: () => void }) {
-  return <button className={`nav-item ${active ? 'nav-active' : ''}`} onClick={onClick} aria-current={active ? 'page' : undefined}>{icon}<span>{label}</span>{count != null && <small>{count}</small>}</button>;
+type FilterOption = [value: string, label: string, compactLabel?: string];
+
+function CatalogFilter({ label, value, onChange, options }: {
+  label: string; value: string; onChange: (value: string) => void; options: (FilterOption | null)[];
+}) {
+  const selected = options.find(option => option?.[0] === value);
+  return <label className="catalog-filter" data-active={!!value}>
+    <select aria-label={label} value={value} title={selected?.[1]} onChange={event => onChange(event.target.value)}>
+      {options.map(option => option && <option key={option[0]} value={option[0]}>{option[1]}</option>)}
+    </select>
+    <span aria-hidden="true">{selected?.[2] ?? selected?.[1]}</span>
+    <ChevronDown aria-hidden="true" size={16}/>
+  </label>;
 }
 
-function WorkCard({ work, selected, onSelect, disabled, index }: { work: Work; selected: boolean; onSelect: () => void; disabled: boolean; index: number }) {
-  const { t, locale } = useLocale();
-  const [failedImage, setFailedImage] = useState<string | null>(null);
-  let imageUrl: string | null = null;
-  if (work.image?.url && !work.is_demo && work.image.url !== failedImage) {
-    try {
-      const parsed = new URL(work.image.url);
-      if (parsed.protocol === 'https:' && ['upload.wikimedia.org', 'thumb.wikimedia.org'].includes(parsed.hostname) && !parsed.username && !parsed.password && !parsed.port) imageUrl = parsed.href;
-    } catch { /* Keep the existing card artwork for unsupported URLs. */ }
-  }
-  return <article className={`work-card ${selected ? 'work-selected' : ''}`}>
-    <button className="work-selection" onClick={onSelect} disabled={disabled} aria-pressed={selected} aria-label={`${workName(work, locale)} ${selected ? t("선택 해제") : t("선택")}`}>
-      <div className={`work-art work-art-${index % 5} ${imageUrl ? 'work-art-with-image' : ''}`}>
-        {imageUrl ? <img className="work-poster" src={imageUrl} alt={t("{0} 대표 이미지", workName(work, locale))} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setFailedImage(work.image?.url ?? null)}/> : <><span className="work-art-genre">{work.media_type === 'film' ? 'CINEMA' : work.media_type === 'anime_series' ? 'ANIMATION' : ['live_action_series', 'tv_series'].includes(work.media_type) ? 'SERIES' : 'CATALOG'}</span><div className="work-art-shape"/><span className="work-art-letter" aria-hidden="true">{work.original_language?.toUpperCase() || '—'}</span><span className="work-art-foot">{work.is_demo ? 'FICTIONAL WORK' : 'CATALOG RECORD'}</span></>}
-        <span className={`work-check ${selected ? 'checked' : ''}`}>{selected ? <Check size={15}/> : <Plus size={15}/>}</span>
-      </div>
-      <div className="work-body"><div className="work-meta"><span title={work.media_type === 'tv_series' ? t("TV 시리즈로 확인됐으며 실사·애니메이션 세부 유형은 미확인입니다.") : undefined}>{t(mediaNames[work.media_type] ?? work.media_type)}</span><span>{work.year ?? t("연도 미확인")}</span></div><h3>{workName(work, locale)}</h3><p className="original-title" lang={work.original_language ?? undefined}>{work.original_title && work.original_title !== workName(work, locale) ? work.original_title : countriesLabel(work.countries, locale)}</p><Badge tone={work.is_demo ? 'amber' : work.status === 'original_verified' ? 'green' : 'neutral'}>{work.assets?.some(asset => asset.kind === 'transcript' && asset.rights.display_excerpt) ? t("영어 전사 · 일부 대사 확인") : t(statusNames[work.status] ?? work.status)}</Badge></div>
-    </button>
-    <div className="work-source-row"><span>{t("자료 언어: ")}{work.text_languages.length ? work.text_languages.map((lang) => t(languageNames[lang] ?? lang)).join(' · ') : t("미확인")}</span><SafeLink href={work.source_url}>{t("출처")}</SafeLink></div>
-    {!!work.source_links?.length && <details className="work-source-links"><summary>{work.status === 'original_verified' ? t("검토한 원문 출처") : t("대사 출처 목록 · 앱 이용 권한 별도")}</summary>{work.source_links.map((link) => <div key={link.url}><SafeLink href={link.url}>{t(link.title)}</SafeLink><p>{t(link.note)}</p></div>)}</details>}
-    {imageUrl && work.image && <details className="work-image-credit"><summary>{t("대표 이미지 출처·이용 조건")}</summary><p>{work.image.attribution}</p><div><SafeLink href={work.image.source_url}>Wikimedia Commons</SafeLink><SafeLink href={work.image.license_url}>{work.image.license_name}</SafeLink></div><p>{t("비율 유지 · 크기 조정")}</p></details>}
-  </article>;
+function NavItem({ icon, label, count, active, onClick }: { icon: React.ReactNode; label: string; count?: number; active: boolean; onClick: () => void }) {
+  return <button className={`nav-item ${active ? 'nav-active' : ''}`} onClick={onClick} aria-current={active ? 'page' : undefined}>{icon}<span>{label}</span>{!!count && <small>{count}</small>}</button>;
 }
 
 function TermSaveButton({term, hasExamples = false, vocabularyActions}: {term: VocabularyTerm; hasExamples?: boolean; vocabularyActions: VocabularyActions}) {
@@ -432,7 +535,7 @@ function HistoryPage({ sessions, onDelete, onDeleteAll, vocabularyActions, onLea
   const { t, locale } = useLocale();
   const [query, setQuery] = useState(''); const [lang, setLang] = useState(''); const [date, setDate] = useState(''); const [detail, setDetail] = useState<SearchSession | null>(null);
   const visible = useMemo(() => sessions.filter((session) => (!lang || session.language === lang) && (!date || new Date(session.created_at).toLocaleDateString('sv-SE') === date) && `${session.terms.map((term) => `${term.word} ${term.meaning}`).join(' ')} ${session.works.map((work) => `${workName(work, locale)} ${work.original_title}`).join(' ')}`.toLocaleLowerCase().includes(query.toLocaleLowerCase())).sort((a, b) => b.created_at.localeCompare(a.created_at)), [sessions, query, lang, date, locale]);
-  return <section className="library-page"><div className="library-heading"><div><div className="page-eyebrow">{t(pageTitles.history)}</div><h1>{t("나의 ")}<em>{t("학습장")}</em></h1><p>{t("찾아본 단어와 검색 결과가 시간 순서대로 쌓이는 곳입니다.")}</p></div><Badge tone="green"><History size={13}/>{t("검색할 때 자동 기록")}</Badge></div><div className="storage-banner"><ShieldCheck size={17}/><p>{t("이 브라우저·기기에 저장됩니다. 브라우저 데이터를 삭제하면 기록도 삭제됩니다.")}<span>{t("단어장에 직접 저장한 항목과는 별도로 관리해요.")}</span></p></div><div className="library-toolbar"><div className="search-input"><Search size={17}/><input aria-label={t("학습장 검색")} placeholder={t("단어, 뜻, 작품으로 검색")} value={query} onChange={(event) => setQuery(event.target.value)}/></div><select aria-label={t("학습장 언어")} value={lang} onChange={(event) => setLang(event.target.value)}><option value="">{t("모든 언어")}</option><option value="en">{t("영어")}</option><option value="ja">{t("일본어")}</option><option value="ko">{t("한국어")}</option></select><input type="date" aria-label={t("검색 날짜")} value={date} onChange={(event) => setDate(event.target.value)}/></div><div className="library-actions"><span>{visible.length}{t("개의 검색 기록")}</span><div><button className="text-button latin-label" disabled={!visible.length} onClick={() => downloadText(t("DramaLogue-학습장.json"), sessionsJSON(visible), 'application/json')}><Download size={14}/>JSON</button><button className="text-button latin-label" disabled={!visible.length} onClick={() => downloadText(t("DramaLogue-학습장.md"), sessionsMarkdown(visible, locale), 'text/markdown')}><Download size={14}/>Markdown</button><button className="text-button danger-text" disabled={!sessions.length} onClick={onDeleteAll}><Trash2 size={14}/>{t("전체 삭제")}</button></div></div>{visible.length ? <div className="history-list">{visible.map((session) => <article className="history-row" key={session.id}><div className="history-date"><Clock3 size={17}/><time dateTime={session.created_at}>{formatDate(session.created_at, locale)}</time></div><button className="history-open" onClick={() => setDetail(session)}><div className="history-row-title"><h3>{session.terms.map((term) => term.word).join(' · ')}</h3><Badge>{t(languageNames[session.language])}</Badge>{session.mode === 'demo' && <Badge tone="amber">{t("데모")}</Badge>}</div><p>{session.terms.map((term) => term.meaning).join(' · ')}</p><span>{session.works.map((work) => workName(work, locale)).join(' · ')}</span></button><div className="history-row-end"><span>{session.results.reduce((sum, result) => sum + resultCount(result), 0)}{t("개 예문")}</span><small>{t(resultLabels[session.status] ?? session.status)}</small><button className="icon-button" aria-label={t("{0} 검색 기록 삭제", session.terms.map((term) => term.word).join(', '))} onClick={() => onDelete(session)}><Trash2 size={16}/></button></div></article>)}</div> : <EmptyState icon={<History size={30}/>} title={sessions.length ? t("조건에 맞는 기록이 없어요") : t("첫 번째 학습을 기다리고 있어요")}>{sessions.length ? t("검색 조건을 바꿔 다시 찾아보세요.") : <><span>{t("단어를 검색하면 예문을 따로 고르지 않아도 여기에 기록됩니다.")}</span><button className="primary-button" onClick={onLearn}>{t("첫 단어 찾아보기")}</button></>}</EmptyState>}{detail && <Modal title={t("학습장 검색 기록")} onClose={() => setDetail(null)}><div className="detail-meta"><time>{formatDate(detail.created_at, locale)}</time><Badge>{t(languageNames[detail.language])}</Badge>{detail.mode === 'demo' && <Badge tone="amber">{t("데모 데이터")}</Badge>}</div><p className="detail-works">{detail.works.map((work) => workName(work, locale)).join(' · ')}</p>{detail.results.length ? detail.results.map((result) => <ResultBlock key={result.term_id} result={result} language={detail.language} vocabularyActions={vocabularyActions}/>) : <p className="result-empty">{t("검색 결과가 없습니다. 입력한 단어·뜻과 작품 선택은 보존되어 있습니다.")}</p>}{detail.terms.filter((term) => term.confirmed && !detail.results.some((result) => result.term_id === term.id)).map((term) => <div className="result-block" key={term.id}>
+  return <section className="library-page"><div className="library-heading"><div><div className="page-eyebrow">{t(pageTitles.history)}</div><h1>{t("나의 ")}<em>{t("학습장")}</em></h1><p>{t("같은 언어와 모드에서 같은 단어를 다시 찾으면 최신 결과가 표시됩니다.")}</p></div><Badge tone="green"><History size={13}/>{t("검색할 때 자동 기록")}</Badge></div><div className="storage-banner"><ShieldCheck size={17}/><p>{t("이 브라우저·기기에 저장됩니다. 브라우저 데이터를 삭제하면 기록도 삭제됩니다.")}<span>{t("단어장에 직접 저장한 항목과는 별도로 관리해요.")}</span></p></div><div className="library-toolbar"><div className="search-input"><Search size={17}/><input aria-label={t("학습장 검색")} placeholder={t("단어, 뜻, 작품으로 검색")} value={query} onChange={(event) => setQuery(event.target.value)}/></div><select aria-label={t("학습장 언어")} value={lang} onChange={(event) => setLang(event.target.value)}><option value="">{t("모든 언어")}</option><option value="en">{t("영어")}</option><option value="ja">{t("일본어")}</option><option value="ko">{t("한국어")}</option></select><input type="date" aria-label={t("검색 날짜")} value={date} onChange={(event) => setDate(event.target.value)}/></div><div className="library-actions"><span>{visible.length}{t("개의 검색 기록")}</span><div><button className="text-button latin-label" disabled={!visible.length} onClick={() => downloadText(t("DramaLogue-학습장.json"), sessionsJSON(visible), 'application/json')}><Download size={14}/>JSON</button><button className="text-button latin-label" disabled={!visible.length} onClick={() => downloadText(t("DramaLogue-학습장.md"), sessionsMarkdown(visible, locale), 'text/markdown')}><Download size={14}/>Markdown</button><button className="text-button danger-text" disabled={!sessions.length} onClick={onDeleteAll}><Trash2 size={14}/>{t("전체 삭제")}</button></div></div>{visible.length ? <div className="history-list">{visible.map((session) => <article className="history-row" key={session.id}><div className="history-date"><Clock3 size={17}/><time dateTime={session.created_at}>{formatDate(session.created_at, locale)}</time></div><button className="history-open" onClick={() => setDetail(session)}><div className="history-row-title"><h3>{session.terms.map((term) => term.word).join(' · ')}</h3><Badge>{t(languageNames[session.language])}</Badge>{session.mode === 'demo' && <Badge tone="amber">{t("데모")}</Badge>}</div><p>{session.terms.map((term) => term.meaning).join(' · ')}</p><span>{session.works.map((work) => workName(work, locale)).join(' · ')}</span></button><div className="history-row-end"><span>{session.results.reduce((sum, result) => sum + resultCount(result), 0)}{t("개 예문")}</span><small>{t(resultLabels[session.status] ?? session.status)}</small><button className="icon-button" aria-label={t("{0} 검색 기록 삭제", session.terms.map((term) => term.word).join(', '))} onClick={() => onDelete(session)}><Trash2 size={16}/></button></div></article>)}</div> : <EmptyState icon={<History size={30}/>} title={sessions.length ? t("조건에 맞는 기록이 없어요") : t("첫 번째 학습을 기다리고 있어요")}>{sessions.length ? t("검색 조건을 바꿔 다시 찾아보세요.") : <><span>{t("단어를 검색하면 예문을 따로 고르지 않아도 여기에 기록됩니다.")}</span><button className="primary-button" onClick={onLearn}>{t("첫 단어 찾아보기")}</button></>}</EmptyState>}{detail && <Modal title={t("학습장 검색 기록")} onClose={() => setDetail(null)}><div className="detail-meta"><time>{formatDate(detail.created_at, locale)}</time><Badge>{t(languageNames[detail.language])}</Badge>{detail.mode === 'demo' && <Badge tone="amber">{t("데모 데이터")}</Badge>}</div><p className="detail-works">{detail.works.map((work) => workName(work, locale)).join(' · ')}</p>{detail.results.length ? detail.results.map((result) => <ResultBlock key={result.term_id} result={result} language={detail.language} vocabularyActions={vocabularyActions}/>) : <p className="result-empty">{t("검색 결과가 없습니다. 입력한 단어·뜻과 작품 선택은 보존되어 있습니다.")}</p>}{detail.terms.filter((term) => term.confirmed && !detail.results.some((result) => result.term_id === term.id)).map((term) => <div className="result-block" key={term.id}>
       <h3><span lang={detail.language}>{term.word}</span> — {term.meaning}</h3>
       <MeaningCredit source={term.meaning_source}/>
       <TermSaveButton term={{...term, language: detail.language}} vocabularyActions={vocabularyActions}/>
