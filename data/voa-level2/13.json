@@ -1,0 +1,14 @@
+{
+  "episode": 13,
+  "heading": "Lesson 13: Save the Bees!",
+  "digest": "96496a104c919127c4907b47923ca45abc32b86901f78583b466f22b3d3ece67",
+  "cues": [
+    {"row":3,"digest":"d5ba3f9228e7380917f61f24bd74c4953d76e89a0152646db7431fbfe58702e0","translation":"연기를 피워요… 아주 많이요.","context":"애나가 벌을 다루려면 연기를 많이 피우자고 해요.","terms":[["smoke","연기","low"],["lots of","많은","low","아주 많은"]]},
+    {"row":6,"digest":"1fb0dc00407121359eb9c5d9021d80f8941534f687618707ee7f2cdf5de45634","translation":"좋아요, 이제 보호복을 입어요.","context":"캐럴라인이 애나에게 함께 보호복을 입자고 해요.","terms":[["put on","입다","low"],["protective clothing","보호복","medium"]]},
+    {"row":10,"digest":"4db8636d0994ff586a9201d3b8a324570a64acc3fada8398c052509c53886e1d","translation":"캐럴라인, 벌은 아름답고 소중한 존재네요. 제가 벌을 돕고 싶다면 뭘 하면 될까요?","context":"애나가 벌을 위해 직접 할 수 있는 일을 물어요.","terms":[["beautiful","아름다운","low"],["if i wanted to","내가 ~하고 싶다면","medium"]]},
+    {"row":12,"digest":"caadcf80e4bf4342f9fd68e8fe47258a3c47b9a3f6ce15b03138475819e2eb74","translation":"참 예쁜 책이네요. 여기 보세요. 어떤 벌이 어떤 종류의 꽃을 좋아하는지도 나와 있어요.","context":"애나가 책에서 벌마다 좋아하는 꽃이 다르다는 걸 발견해요.","terms":[["book","책","low"],["types of","~의 종류","medium","~의 유형"],["flowers","꽃","low","꽃들"]]},
+    {"row":13,"digest":"ba6972e55f062f2a8c2fc71f571faafcd2bff6c677fdc3e6a05e0624edbb6e0e","translation":"꽃이 꿀맛에 어떤 영향을 주는지도 나와 있어요.","context":"캐럴라인이 꽃에 따라 꿀맛이 달라진다는 내용도 책에 있다고 알려 줘요.","terms":[["affect","영향을 주다","medium","영향을 미치다"],["flavor","맛","medium","풍미"],["honey","꿀","low"]]},
+    {"row":15,"digest":"dcb7a739c535294f4e9c917b7261c045c66789b70ac432c388697610d5322af9","translation":"이 지역에서 생산한 꿀을 사는 것도 벌에게 도움이 돼요. 벌을 돕고 싶다면 그 두 가지를 실천해 보세요.","context":"캐럴라인이 벌을 돕는 또 다른 방법으로 지역에서 생산한 꿀을 사 보라고 권해요.","terms":[["local","지역의","medium","현지의"],["helps","돕다","low","도움이 되다"]]},
+    {"row":19,"digest":"f53978a3fa27c416f31aecd63a44b424eec6f4ca4149c8a80480ac171065f692","translation":"고마워요! 안녕히 계세요! 꽃을 엄청 많이 심을게요!","context":"애나가 헤어지면서 꽃을 잔뜩 심겠다고 약속해요.","terms":[["plant","심다","low"],["tons of","엄청나게 많은","high","아주 많은"]]}
+  ]
+}

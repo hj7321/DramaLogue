@@ -65,8 +65,8 @@ export default function App() {
     (!catalogStatus || work.status === catalogStatus) && (!textLanguage || work.text_languages.includes(textLanguage)));
   const visibleCatalog = catalog.filter((work) => !discoveredWorks.some((found) => found.id === work.id));
   const [selected, setSelected] = useState<Work[]>([]);
-  const voaSelected = selected.find(isVoa);
-  const [voaSeries, setVoaSeries] = useState<Work>();
+  const voaSelected = useMemo(() => selected.filter(isVoa), [selected]);
+  const [voaSeries, setVoaSeries] = useState<Record<string, Work>>({});
   const [lessonLoadFailed, setLessonLoadFailed] = useState(false);
   const [rawWords, setRawWords] = useState('');
   const explanationLanguage = mode === 'demo' ? locale : 'ko';
@@ -157,18 +157,24 @@ export default function App() {
     setPreference('learning', { mode, language, selected }).catch((err: unknown) => setError(errorMessage(err)));
   }, [mode, language, selected, preferencesLoaded, sharedDemo]);
 
-  // On reload we have a one-lesson snapshot. Restore the picker independently
-  // of the current catalog page and filters, using only local catalog metadata.
+  // Preferences store one lesson per level. Rebuild both pickers in one
+  // catalog request, independently of the current page and filters.
   useEffect(() => {
-    if (!voaSelected || voaSeries || lessonLoadFailed) return;
+    const missing = voaSelected.filter(work => !voaSeries[work.id]);
+    if (!missing.length || lessonLoadFailed) return;
     const abort = new AbortController();
     getCatalog({mode: 'real', language: 'en', media_type: 'educational_series', q: 'VOA'}, abort.signal).then(data => {
       if (abort.signal.aborted) return;
-      const series = data.items.find(work => work.id === voaSelected.id);
-      const episode = voaSelected.assets?.[0]?.episode ?? 1;
-      if (!series?.assets?.some(asset => asset.episode === episode)) { setLessonLoadFailed(true); return; }
-      setVoaSeries(series);
-      setSelected(works => works.map(work => isVoa(work) ? selectLesson(series, episode) : work));
+      const restored: Record<string, Work> = {};
+      for (const work of missing) {
+        const series = data.items.find(item => item.id === work.id);
+        const episode = work.assets?.[0]?.episode ?? 1;
+        if (series?.assets?.some(asset => asset.episode === episode)) restored[work.id] = series;
+        else setLessonLoadFailed(true);
+      }
+      setVoaSeries(previous => ({...previous, ...restored}));
+      setSelected(works => works.map(work => restored[work.id]
+        ? selectLesson(restored[work.id], work.assets?.[0]?.episode ?? 1) : work));
     }).catch(() => { if (!abort.signal.aborted) setLessonLoadFailed(true); });
     return () => abort.abort();
   }, [voaSelected, voaSeries, lessonLoadFailed]);
@@ -250,7 +256,7 @@ export default function App() {
     const removing = selected.some((item) => item.id === work.id);
     if (selected.length >= 20 && !removing) { setError(t("작품은 한 번에 20개까지 선택할 수 있습니다.")); return; }
     if (isVoa(work)) {
-      setVoaSeries(removing ? undefined : work);
+      if (!removing) setVoaSeries(previous => ({...previous, [work.id]: work}));
       setLessonLoadFailed(false);
       setActiveSession(null);
     }
@@ -270,12 +276,13 @@ export default function App() {
     }
     setSelected(next);
   };
-  const changeEpisode = (episode: number) => {
-    if (!voaSeries || searching || episode === voaSelected?.assets?.[0]?.episode) return;
+  const changeEpisode = (selectedWork: Work, episode: number) => {
+    const series = voaSeries[selectedWork.id];
+    if (!series || searching || episode === selectedWork.assets?.[0]?.episode) return;
     ++meaningRequest.current;
     setMeaningLoading(false); setTerms([]); setActiveSession(null);
     setError(''); setNotice('');
-    setSelected(works => works.map(work => isVoa(work) ? selectLesson(voaSeries, episode) : work));
+    setSelected(works => works.map(work => work.id === selectedWork.id ? selectLesson(series, episode) : work));
   };
   const moveWork = (index: number, direction: number) => setSelected((previous) => {
     const copy = [...previous]; const target = index + direction;
@@ -417,14 +424,14 @@ export default function App() {
                 {mode === 'real' && <>
                   <p>{t("일부 수입된 작품 목록입니다. 없는 제목은 온라인에서 더 찾아볼 수 있어요. 작품 등록과 대사 제공 권한은 별도입니다.")}</p>
                   <p>{sources?.providers.sita_configured === false ? t("Sita Sings the Blues 공식 전사는 출처 링크로 볼 수 있어요. 이 서버는 자동 검색 연결을 기다리고 있어요.") : t("Sita Sings the Blues에서 hire(고용하다), by the way(그런데), right away(즉시)를 찾아보세요.")}</p>
-                  {voaAvailable && <p>{t("VOA 작품을 선택한 뒤 ‘오늘의 학습’에서 회차를 고르세요. 회차를 바꾸면 단어의 뜻을 다시 확인해야 해요.")}</p>}
+                  {voaAvailable && <p>{t("VOA 레벨을 하나 또는 둘 다 선택하고 ‘오늘의 학습’에서 레벨별로 회차를 고르세요. 회차를 바꾸면 단어의 뜻을 다시 확인해야 해요.")}</p>}
                   <button className="text-button" disabled={searching} onClick={() => changeMode('demo')}>{t("데모 체험하기")}<ChevronRight size={14}/></button>
                 </>}
               </div>
               {voaAvailable && <div className="mode-banner">
                 <BookOpen size={17} aria-hidden="true"/>
-                <div><strong>VOA · Let's Learn English – Level 1</strong>
-                  <p>{t("전체 52화 중 원하는 회차를 골라 일상 표현을 배워 보세요.")}</p>
+                <div><strong>VOA · Let's Learn English</strong>
+                  <p>{t("Level 1 전 52화와 Level 2 전 30화에서 일상 표현을 배워 보세요.")}</p>
                 </div>
                 <button className="text-button" disabled={searching} onClick={() => { resetFilters(); setQuery('VOA'); }}>
                   {t("VOA 작품 찾기")}<ChevronRight size={14} aria-hidden="true"/>
@@ -511,13 +518,14 @@ export default function App() {
                   <strong>{t("작품을 선택해 주세요")}</strong>
                   <p>{t("작품을 20개까지 고를 수 있어요.")}</p>
                 </div>}
-                {voaSelected && <LessonPicker series={voaSeries ?? voaSelected} episode={voaSelected.assets?.[0]?.episode ?? 1}
-                  disabled={searching || !voaSeries} onChange={changeEpisode}/>}
-                {voaSelected && lessonLoadFailed && <p className="field-help" role="alert">
+                {voaSelected.map(work => <LessonPicker key={work.id} series={voaSeries[work.id] ?? work}
+                  episode={work.assets?.[0]?.episode ?? 1} disabled={searching || !voaSeries[work.id]}
+                  onChange={episode => changeEpisode(work, episode)}/>)}
+                {!!voaSelected.length && lessonLoadFailed && <p className="field-help" role="alert">
                   {t("VOA 회차 목록을 불러오지 못했어요.")}{' '}
                   <button className="text-button" onClick={() => setLessonLoadFailed(false)}>{t("다시 불러오기")}</button>
                 </p>}
-                {!!selected.length && (!voaSelected || selected.length > 1) && <p className="field-help">
+                {!!selected.length && (!voaSelected.length || selected.length > 1) && <p className="field-help">
                   {selected.every(work => work.status === 'metadata_only')
                     ? t("선택한 작품은 목록 정보만 있어요. 단어 뜻을 찾거나 데모에서 예문을 확인해 보세요.")
                     : t("선택한 순서대로 예문을 찾아요.")}
@@ -528,7 +536,7 @@ export default function App() {
                 <span>{t("풀이 언어: ")}{t(languageNames[explanationLanguage])}</span>
               </div><textarea id="word-input" rows={3} value={rawWords} disabled={searching || !selected.length} placeholder={language === 'en' ? t("예: light, run") : language === 'ja' ? t("예: 光, 走る") : t("예: 빛, 달리다")} onChange={(event) => { ++meaningRequest.current; setMeaningLoading(false); setRawWords(event.target.value); setTerms([]); setActiveSession(null); }}/><p className="field-help">{t("여러 단어는 쉼표나 줄바꿈으로 구분해 주세요.")}</p>{mode === 'demo' && <div className="demo-word-chips"><span>{t("체험 단어")}</span>{demoWords[language].map((word) => <button key={word} disabled={searching || !selected.length} onClick={() => { ++meaningRequest.current; setMeaningLoading(false); setRawWords(word); setTerms([]); setActiveSession(null); }}>{word}<Plus size={11}/></button>)}</div>}<button className="secondary-button full-width" disabled={!rawWords.trim() || !selected.length || meaningLoading || searching} onClick={() => prepareMeanings()}>{meaningLoading ? <LoaderCircle className="spinning" size={16}/> : <Search size={15}/>}{t("단어별 뜻 확인하기")}</button></div>
               {terms.length > 0 && <div className="meaning-section"><div className="field-heading"><h3>{t("찾으려는 뜻을 확인해 주세요")}</h3><span>{terms.filter((term) => term.confirmed).length}/{terms.length}</span></div>{terms.map((term) => <MeaningField key={term.id} term={term} language={language} disabled={searching} onUpdate={(changes) => updateTerm(term.id, changes)}/>)}</div>}
-              <button className="primary-button search-submit" disabled={!selected.length || !terms.length || terms.some((term) => !term.confirmed || !term.meaning.trim()) || searching || !storageLoaded} onClick={executeSearch}>{searching ? <LoaderCircle className="spinning" size={18}/> : <Sparkles size={17}/>}<span>{searching ? t("출처와 예문을 확인하고 있어요") : t("확정한 뜻으로 검색하기")}</span></button><p className="auto-save-note">{t("검색은 학습장에 자동 기록돼요.")}<br/>{voaSelected ? t(voaStorageNotice) : t("단어장에는 직접 저장한 단어와 예문이 담깁니다.")}</p>
+              <button className="primary-button search-submit" disabled={!selected.length || !terms.length || terms.some((term) => !term.confirmed || !term.meaning.trim()) || searching || !storageLoaded} onClick={executeSearch}>{searching ? <LoaderCircle className="spinning" size={18}/> : <Sparkles size={17}/>}<span>{searching ? t("출처와 예문을 확인하고 있어요") : t("확정한 뜻으로 검색하기")}</span></button><p className="auto-save-note">{t("검색은 학습장에 자동 기록돼요.")}<br/>{voaSelected.length ? t(voaStorageNotice) : t("단어장에는 직접 저장한 단어와 예문이 담깁니다.")}</p>
               </div>
             </aside>
           </div>
@@ -682,5 +690,6 @@ function SourcesPage({ data, error, onRetry }: { data: SourcesResponse | null; e
   return <section className="sources-page"><div className="library-heading"><div><div className="page-eyebrow">{t(pageTitles.sources)}</div><h1>{t("출처와 ")}<em>{t("데이터 안내")}</em></h1><p>{t("무엇을 확인했고, 어디까지 사용할 수 있는지 투명하게 보여줍니다.")}</p></div><ShieldCheck size={36} strokeWidth={1.2}/></div><div className="source-principles"><article><div className="source-principle-heading"><span className="source-principle-icon"><Globe2 size={22}/></span><h2>{t("실제 카탈로그")}</h2></div><p>{t("허용된 작품 메타데이터와 자료 위치를 제공합니다. 목록에 있다는 이유로 대사가 확보되었다고 표시하지 않습니다.")}</p></article><article><div className="source-principle-heading"><span className="source-principle-icon"><Sparkles size={22}/></span><h2>{t("분리된 데모 체험")}</h2></div><p>{t("가상 작품과 직접 작성한 문장을 사용합니다. 실제 작품이나 인물의 대사·명언으로 소개하지 않습니다.")}</p></article><article><div className="source-principle-heading"><span className="source-principle-icon"><ShieldCheck size={22}/></span><h2>{t("권한 확인 후 대사 제공")}</h2></div><p>{t("공개 페이지의 접근 가능성과 표시·번역·저장 권리를 각각 확인합니다. 허가되지 않은 대사는 가져오지 않습니다.")}</p></article></div>{error && <div className="inline-error" role="alert"><p>{t(error)}</p><button className="secondary-button" onClick={onRetry}><RefreshCw size={15}/>{t("다시 불러오기")}</button></div>}{!data && !error && <p className="search-progress" role="status"><LoaderCircle size={18} className="spinning"/>{t("출처 상태를 불러오고 있습니다.")}</p>}{data && <><section className="settings-card"><h2>{t("현재 연결 상태")}</h2>
     <TranscriptStatus name={t("Sita Sings the Blues 공식 전사")} connected={data.providers.sita_configured} scope={data.providers.sita_scope}/>
     <TranscriptStatus name={t("VOA Learning English · Level 1 전 52화")} connected={data.providers.voa_configured} scope={data.providers.voa_scope}/>
+    <TranscriptStatus name={t("VOA Learning English · Level 2 전 30화")} connected={data.providers.voa_configured} scope={data.providers.voa_level2_scope}/>
     <div className="connection-row"><span>{t("유료 웹 검색")}</span><Badge tone={data.providers.search_enabled ? 'green' : 'neutral'}>{data.providers.search_enabled ? t("활성화") : t("비활성화 · 호출 없음")}</Badge></div><div className="connection-row"><span>{t("외부 해설 API")}</span><Badge tone={data.providers.explanation_enabled ? 'green' : 'neutral'}>{data.providers.explanation_enabled ? t("활성화") : t("비활성화 · 호출 없음")}</Badge></div>{Object.entries(data.providers.dictionaries).map(([lang, state]) => <div className="connection-row" key={lang}><span>{t(languageNames[lang] ?? lang)}{t(" 사전")}</span><span>{t(state)}</span></div>)}{Object.entries(data.providers.dictionary_details??{}).filter(([,details])=>details.connected).map(([lang,details])=><div className="dictionary-provider" key={lang}><strong>{t(languageNames[lang])}{t(" 사전 · 기본 풀이: 한국어")}</strong><p>{details.coverage?.scope && t(details.coverage.scope)}</p><p><SafeLink href={details.source_url}>{details.source && t(details.source)}</SafeLink>{" · "}<SafeLink href={details.license_url}>{details.license}</SafeLink></p><p>{details.source_version}{t(" · 내려받은 부분 사전 · 검색 중 외부 전송 없음")}</p></div>)}<p className="settings-note">{t("유료 검색·해설 API는 키·이용 조건·사용 한도를 설정하기 전에는 호출하지 않습니다. ")}{data.providers.catalog_discovery_enabled === false ? t("온라인 작품 추가는 로컬 앱에서 사용할 수 있습니다.") : t("온라인 작품 검색은 키가 필요 없는 Wikidata 공개 메타데이터 API를 사용합니다.")}{t(" 비밀키를 브라우저에 저장하지 않습니다.")}</p></section><section className="coverage-section"><h2>{t("카탈로그 범위와 확인 현황")}</h2><div className="coverage-grid">{data.coverage.map((item, index) => <article key={`${item.source_id}-${index}`}><div><Badge tone={item.status === 'complete_for_scope' ? 'green' : 'neutral'}>{coverageLabels[item.status] ?? item.status}</Badge><span>{item.imported_count.toLocaleString()}{t("개 레코드")}</span></div><h3>{t(item.scope)}</h3><p>{t(item.note)}</p><small>{item.checked_at ? t("확인: {0}", formatDate(item.checked_at, locale)) : t("아직 확인되지 않았습니다.")}</small></article>)}</div></section><section className="source-registry"><h2>{t("출처별 접근과 이용 권한")}</h2><p className="section-description">{t("기술적으로 열리는 페이지도 대사 표시·저장을 허용하지 않을 수 있습니다.")}</p>{data.sources.map((source) => <details className="source-row" key={source.id}><summary><div><strong>{t(source.name)}</strong><span>{t(source.reuse_status)}</span></div><div><Badge tone={source.rights.display_excerpt ? 'green' : 'amber'}>{source.rights.display_excerpt ? t("표시 허용 범위 확인") : t("대사 제공 불가 / 확인 필요")}</Badge><ChevronRight size={16}/></div></summary><div className="source-detail"><p>{t(source.note)}</p><dl><div><dt>{t("기술적 접근")}</dt><dd>{t(source.access_status)}</dd></div><div><dt>{t("robots 확인")}</dt><dd>{t(source.robots_status)}</dd></div><div><dt>{t("확인 시각")}</dt><dd>{formatDate(source.checked_at, locale)}</dd></div></dl><div className="rights-grid">{[[t("자동 접근"), source.rights.auto_access], [t("발췌 표시"), source.rights.display_excerpt], [t("번역"), source.rights.translate], [t("기기 저장"), source.rights.persist_text], [t("내보내기"), source.rights.export_text], [t("외부 LLM 전송"), source.rights.send_to_llm]].map(([label, allowed]) => <span key={String(label)}><span>{label}</span><strong className={allowed ? 'allowed' : ''}>{allowed ? t("허용 범위 있음") : t("허용 안 됨 / 미확인")}</strong></span>)}</div><p className="settings-note">{t(source.rights.note)}</p><div className="source-actions"><SafeLink href={source.url}>{t("출처 방문")}</SafeLink><SafeLink href={source.terms_url}>{t("이용 조건")}</SafeLink></div></div></details>)}</section></>}<section className="settings-card"><h2>{t("내 기록의 저장 범위")}</h2><p>{t("학습장은 검색 결과를 자동 기록하고, 나만의 단어장은 직접 저장한 단어와 뜻, 고른 예문을 보관합니다. 둘은 독립되어 있어 한쪽을 삭제해도 다른 쪽은 유지됩니다.")}</p><p>{t("로그인이나 클라우드 동기화가 없는 로컬 앱입니다. 같은 브라우저와 실행 주소에서 기록을 다시 열 수 있습니다. 보존 권한이 없는 텍스트는 저장하지 않으며, 내보내기에도 같은 제한을 적용합니다.")}</p><p className="settings-note">{t("Google Docs 저장과 기기 간 동기화는 현재 제공하지 않습니다.")}</p></section></section>;
 }

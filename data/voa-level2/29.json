@@ -1,0 +1,13 @@
+{
+  "episode": 29,
+  "heading": "Lesson 29: Where There's Smoke...",
+  "digest": "fe59bea2ac10b3a0aca71d7d8b96161f44bae4c4fe5a4b10e1f06113143be6d5",
+  "cues": [
+    {"row":1,"digest":"f94aee4df73e111451e3adc164926d6e5e8131b25077ae9f7e798f14d1ac385e","translation":"안녕, 애나. 뭐 읽고 있어?","context":"페넬로피가 애나에게 읽고 있는 내용을 물어요.","terms":[["reading","읽는 중","low","읽고 있는"],["hey","안녕","low"]]},
+    {"row":2,"digest":"832f5e2a93b2edfe6fcd1c1a3c8d13ef3027617537df3e5146c464f7fa5d02cf","translation":"화재 안전에 대해 읽고 있어요. 위버 씨가 저를 화재 안전 담당자로 임명하셨거든요.","context":"애나가 안전 수칙을 공부하는 이유를 설명해요.","terms":[["fire","불","low","화재"],["safety","안전","low"],["fire safety","화재 안전","medium"],["named","임명했다","medium","지명했다"]]},
+    {"row":3,"digest":"f6fd447e6598902a5f305e8bd1bef8833c08251f132dbf26135a074c14dde57b","translation":"그런데 여기서 불 때문에 비상이 걸리는 건 누가 토스트 한 장을 태웠을 때뿐이잖아.","context":"페넬로피가 직장에서 화재가 드문 일이라고 농담해요.","terms":[["emergency","비상 상황","medium","응급 상황"],["toast","토스트","low"],["a piece of","한 조각의","low","한 장의"]]},
+    {"row":5,"digest":"2b8bed45868c3c12d837e606b5ce257ff25ef2a0b257f01195405a3924c96407","translation":"그렇다면 내가 너라면 최대한 많이 배워 두겠어.","context":"페넬로피가 애나에게 미리 공부해 두라고 조언해요.","terms":[["if i were you","내가 너라면","medium"],["as much as possible","가능한 한 많이","medium","최대한 많이"]]},
+    {"row":6,"digest":"0d4b217983a91122183365153aaf1d4fd76946d70138ac1350714f379035157b","translation":"맞아요. 누구에게 전화해야 할지 딱 알겠어요!","context":"애나가 조언을 듣고 도움을 청할 사람을 떠올려요.","terms":[["you're right","맞아요","low","네 말이 맞아"],["call","전화하다","low"],["who to call","누구에게 전화할지","medium"]]},
+    {"row":22,"digest":"b85a28e1f6e986ba7ed643f08d2f7375ad43710f0a4f9f4ad6b83abe572a7941","translation":"존스 소방관님, 해처 소방관님, 화재 비상 상황에 대비하는 방법을 좀 알려 주시겠어요?","context":"애나가 소방관 두 명에게 화재 대비 방법을 물어요.","terms":[["prepare for","~에 대비하다","medium","~을 준비하다"],["firefighter","소방관","low"],["can you tell me","알려 주시겠어요","medium"]]}
+  ]
+}

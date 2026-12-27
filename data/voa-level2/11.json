@@ -1,0 +1,14 @@
+{
+  "episode": 11,
+  "heading": "Lesson 11: The Big Snow",
+  "digest": "2ed1347eb74cbceaf17a444f8b63981c02ba363158603cdaab02c714a4415636",
+  "cues": [
+    {"row":1,"digest":"91c690db9a50f41dd89da8bcb4ebfbadd049918d902387d8cc70ec8ac64047ce","translation":"안녕, 애나. 날씨 관련 물건이 왜 이렇게 많아?","context":"켈리가 애나에게 날씨 관련 물건을 잔뜩 갖고 있는 이유를 물어요.","terms":[["weather","날씨","low"],["stuff","물건들","medium","물건"]]},
+    {"row":3,"digest":"199c951f7ea654e599c8d867be0cb436794db9d5141cd1935411b075924502a8","translation":"나도 그래! 날씨는 정말 중요하잖아.","context":"켈리도 애나처럼 날씨에 관심이 많아요.","terms":[["me too","나도 그래","low","나도"],["important","중요한","low"]]},
+    {"row":4,"digest":"53d7220f7a2e9a48be636dbae43034e69efbf2800f95d560d162161b3cbfe1c3","translation":"맞아. 날씨는 사람들의 삶에 영향을 주잖아!","context":"애나가 날씨가 중요한 이유를 설명해요.","terms":[["affects","영향을 미치다","medium","영향을 주다"],["lives","삶","medium","생활"]]},
+    {"row":5,"digest":"4b7bcfba6e8cf6309919f393360ef01302490a212c9f1f643ad93d47b3adb502","translation":"규모가 큰 기상 현상을 보도해 본 적 있어?","context":"켈리가 애나에게 큰 기상 현상을 취재한 경험이 있는지 물어요.","terms":[["have you ever","~해 본 적 있어","medium"],["reported on","~에 대해 보도하다","medium","~을 취재하다"]]},
+    {"row":6,"digest":"14c8be1287a3558af5630cb6b5d18821b781fbfb4b4b627b84e177fddd58d782","translation":"응, 있어. 눈보라를 취재한 적이 있어.","context":"애나가 직접 취재한 기상 현상을 예로 들어요.","terms":[["blizzard","눈보라","medium","눈폭풍"],["reported on","~에 대해 보도하다","medium"]]},
+    {"row":8,"digest":"76f0c75775d49e0e5ee63f0307393319d3a383dec4ebeab5596e631a7ae56da4","translation":"응! 그 눈보라를 몇 년이나 기다려 왔거든. 막상 눈보라가 몰아쳤을 땐 이미 준비가 다 돼 있었지.","context":"애나가 눈보라가 오기 전부터 얼마나 오래 기다렸는지 말해요.","terms":[["had been waiting for","~을 계속 기다려 오고 있었다","high"],["for years","몇 년 동안","medium","수년간"],["ready","준비된","low"]]},
+    {"row":13,"digest":"55b99d8cc2aed69b13178d5618df8405cf9c54d470bf04977404cbea8c6baf18","translation":"누군들 안 그랬겠어? 주말 내내… 너 혼자 보도한 거야?","context":"켈리가 애나의 말에 공감하며 혼자 일했는지 물어요.","terms":[["who hasn't","누군들 안 그랬겠어","high"],["all weekend","주말 내내","low"],["by yourself","혼자서","medium","혼자"]]}
+  ]
+}

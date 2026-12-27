@@ -24,7 +24,7 @@ METHOD = {
 
 
 def _real_recommendations(request, works):
-    providers = reviewed_sources(request.voa_episode)
+    providers = reviewed_sources(request.voa_episode, request.voa_level2_episode)
     urls, scopes, checked, issues = [], [], [], []
     grouped = {}
     for work in works:

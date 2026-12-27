@@ -1,0 +1,13 @@
+{
+  "episode": 28,
+  "heading": "Lesson 28: For the Birds",
+  "digest": "c0c7573b7198e5ac111cd3c766ee5a7f7d56669f5fba6b6733dcdf99dc7c1311",
+  "cues": [
+    {"row":1,"digest":"1451727dce6ad3b425a4dc9754401fea5b89c36c17c93a6ae6a4fe4036de57c4","translation":"아, 애나, 여기 있었네! 도시 새 개체 수 조사에 참여하길 정말 잘했어! 너도 그렇지?","context":"켈리가 애나를 발견하고 행사에 참가한 소감을 물어요.","terms":[["there you are","여기 있었네","medium","거기 있었구나"],["glad","기쁜","low","좋은"]]},
+    {"row":2,"digest":"1e4e1fc1b8cfec901a5ae423694c29b2c1224b7fe836ecace3f8760a3e94945b","translation":"아니. 오늘은 완전 실패야… 허탕이야… 정말 실망이야!","context":"애나가 켈리와 달리 오늘 활동이 실망스러웠다고 해요.","terms":[["a bust","완전한 실패","high","허탕"],["flop","실패","medium"],["bummer","실망스러운 일","high"]]},
+    {"row":3,"digest":"bb7f268f001f905617c606a17eb188d4d85a4da4845b0a91f7a38e73738d21cf","translation":"조금 실망한 것 같은데.","context":"켈리가 애나의 말투에서 실망감을 느껴요.","terms":[["disappointment","실망","medium","실망감"],["a little","조금","low"]]},
+    {"row":7,"digest":"8e6c3cff769635b27bb33a2139933647eeb33581ca7c06f551efa51027ea07c0","translation":"새 둥지를 찾았어?!","context":"켈리가 애나에게 새 둥지를 발견했는지 물어요.","terms":[["bird's nest","새 둥지","low","새집"],["nest","둥지","low"],["find","찾다","low"]]},
+    {"row":10,"digest":"e9eba14abd5f6c9928c89a9da9924bffb8d87345e7377518846feb8dfa151aa4","translation":"우리가 세어야 하는 건 아이스크림 트럭이 아니라 새잖아. 이건 중요한 과학 조사야!","context":"켈리가 애나에게 새를 세는 게 과제라고 상기시켜요.","terms":[["supposed to","~하기로 되어 있는","medium","~해야 하는"],["important","중요한","low"],["ice cream","아이스크림","low"]]},
+    {"row":18,"digest":"f373f37a17901005e1cc378ed08deac1a13a20fd34608df52e46f53d691adc04","translation":"저 남자가 앞을 가리고 있어. 가격이 안 보여. 무슨 맛을 사는 걸까?","context":"애나가 가격을 보려다 앞에 서 있는 손님에게 관심을 보여요.","terms":[["price","가격","low"],["flavor","맛","medium"],["in the way","앞을 가로막고","medium","방해가 되는"],["i wonder","~인지 궁금하다","medium"]]}
+  ]
+}

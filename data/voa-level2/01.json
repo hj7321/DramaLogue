@@ -1,0 +1,14 @@
+{
+  "episode": 1,
+  "heading": "Lesson 1: Budget Cuts",
+  "digest": "34aba17945af8ccd1e1d6b0b73825347a0aae5e23274d01ea01c0effc18bab83",
+  "cues": [
+    {"row":3,"digest":"de8bd4de135be2ff920dbc23721604fa5adcd395ecf1abcde5decb543d2bf0e2","translation":"그런데 조너선, 오늘 회의에서 무슨 얘기를 할 것 같아요? 이메일을 보니 중요한 일 같던데요.","context":"애나가 이메일을 읽고 오늘 회의의 안건을 궁금해해요.","terms":[["meeting","회의","low","모임"],["important","중요한","low"],["what do you think","어떻게 생각해요","medium"]]},
+    {"row":4,"digest":"721bfdc400378a179e18c1cafc4c30e217228c60162ea6c5770f62a955d98856","translation":"글쎄요, 이 건물에서 사람들이 예산 삭감 얘기를 하는 걸 들었어요.","context":"조너선이 건물 안에서 들은 이야기를 전해요.","terms":[["building","건물","low"],["budget cuts","예산 삭감","medium","예산 감축"]]},
+    {"row":5,"digest":"196af8445bb73c1efff3259e6f0595a3074f6da6ec95a74fd3312e143b5f2eab","translation":"어머! 예산 삭감이요? 잠깐만요, 누가 예산 삭감 얘기를 하고 다녔는데요?","context":"애나가 놀라서 그 말을 한 사람이 누구인지 되물어요.","terms":[["wait","잠깐만요","low","잠깐"],["talking about","~에 대해 이야기하는","medium","~을 화제로 삼는"]]},
+    {"row":7,"digest":"5a7a6acf9da737f14727409334fc6bd043888c60e2073627a5738851b974e065","translation":"회계팀 마크요? 한 사람이잖아요. 그걸 두고 ‘사람들’이라고 할 순 없죠.","context":"애나가 한 사람의 말을 여러 사람이 한 것처럼 전한 점을 지적해요.","terms":[["accounting","회계","medium","회계팀"],["one person","한 사람","low","한 명"]]},
+    {"row":8,"digest":"47f091c270c5d645950dd97f94c5366fd8499d74e8df2b0b129f903a9e7c3d1d","translation":"알아요. 그래도 마크는 스튜디오에서 일어나는 일을 다 안다고요.","context":"조너선이 마크 한 사람의 말에도 귀를 기울이는 이유를 설명해요.","terms":[["everything","모든 것","low","전부"],["goes on","일어나다","medium","벌어지다"]]},
+    {"row":10,"digest":"fbcc5ba35aafff7c3d865e1313d0d10e9603a0a604fcd2d9abceb428e425c8f3","translation":"맞아요. 예산 삭감 얘기는 이제 그만하죠.","context":"조너선이 애나의 말에 동의하고 화제를 마무리해요.","terms":[["you're right","맞아요","low","당신 말이 맞아요"],["no more","이제 그만","medium","더 이상은 안 됨"]]},
+    {"row":16,"digest":"52a1520535b2e2344a18380502e974d9b4e12234c265108d79b6fcca9535b613","translation":"다시 탐정으로 돌아갈 순 없어요. 전 범죄자들이 무섭거든요!","context":"아멜리아가 예전 일을 다시 하고 싶지 않은 이유를 털어놓아요.","terms":[["go back to","~로 돌아가다","medium","~을 다시 하다"],["detective","탐정","medium"],["scare","겁주다","low","무섭게 하다"]]}
+  ]
+}

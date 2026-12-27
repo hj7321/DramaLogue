@@ -1,0 +1,14 @@
+{
+  "episode": 14,
+  "heading": "Lesson 14: Made for Each Other",
+  "digest": "4e781b1601a05afe8600ec6461225f88f197c2b87b51dfbc373403744f1c1a20",
+  "cues": [
+    {"row":1,"digest":"5cd482e26d8ae7f227dde53a8c391b8a1594b7f661fbc77d9d08d3e0854c129a","translation":"안녕! 너희 뭐 보고 있어?","context":"애나가 친구들이 보고 있는 게 뭔지 물어요.","terms":[["you guys","너희","low","너희들"],["looking at","~을 보고 있는","low"]]},
+    {"row":8,"digest":"5ce7479c9ab29961ed8a07e7ccecf0ebbe1274bfe3c9c60a910572246522b3e0","translation":"애나, 만나는 사람이 생겼어? 잘됐다! 이름이 뭐야?","context":"애슐리가 반가워하며 애나가 만나는 사람의 이름을 물어요.","terms":[["that's great","잘됐다","low","잘됐네"]]},
+    {"row":12,"digest":"f17e92332449170b5d68d3ab5b5d808e1d4f022f96c840b971b514d083ee65f2","translation":"얘들아, 오늘 저녁에 다 같이 밥 먹자. 버스터도 데려와도 돼.","context":"애슐리가 저녁 식사에 버스터도 초대해요.","terms":[["tonight","오늘 밤","low","오늘 저녁"],["get dinner","저녁을 먹다","medium"],["bring","데려오다","low"]]},
+    {"row":20,"digest":"1ef10a79c4f83d4baf5f806a09d2cae893b7af25cc9a37bd8bc7e46c4990899e","translation":"실례합니다. 혹시 여기 자리 있나요?","context":"한 남자가 앉기 전에 자리가 비어 있는지 확인해요.","terms":[["excuse me","실례합니다","low","실례지만"],["seat","자리","low","좌석"],["is this seat taken","여기 자리 있나요","medium","누가 앉는 자리인가요"]]},
+    {"row":21,"digest":"22389723d7a72a6ce018fe8560eb0a05e48940bcc9130786cb840945edc1c208","translation":"애슐리, 피트, 너희한테 할 말이 있어. 오늘 아침에 내가 거짓말을 했어.","context":"애나가 두 친구에게 아침에 한 말이 거짓말이었다고 털어놔요.","terms":[["i need to talk to you","너한테 할 말이 있어","medium","할 말이 있어"],["this morning","오늘 아침","low"],["lied","거짓말하다","medium"]]},
+    {"row":22,"digest":"ee8ca4a6858a415f80a89c450bc16acd7bb1f583c868cd5e301efb7b040abb34","translation":"내가 맞혀 볼게. 버스터 카터라는 사람은 없지? 참 놀랍기도 하네!","context":"피트가 이미 짐작했다는 듯이 놀란 척해요.","terms":[["let me guess","내가 맞혀 볼게","medium"],["what a surprise","참 놀랍기도 하네","high","이거 놀라운데"]]},
+    {"row":23,"digest":"95011b1f0d029c02636bf5f3422742e06a556881150aff295689e63f4aae9f01","translation":"미안해. 그런데 그 뒤에 정말로 누군가를 만났어. 우리 둘은 공통점도 많아!","context":"애나가 나중에 만난 사람과 잘 통한다고 말해요.","terms":[["later","나중에","low","그 뒤에"],["have a lot in common","공통점이 많다","medium"]]}
+  ]
+}

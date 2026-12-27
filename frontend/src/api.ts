@@ -18,7 +18,7 @@ const recentSearches = new Map<string, {expiresAt: number; result: SearchResult}
 
 export async function searchTerm(input: SearchRequest): Promise<SearchResult> {
   const {mode, language, explanation_language, work_ids, term} = input;
-  const key = JSON.stringify([mode, language, explanation_language, work_ids, input.voa_episode,
+  const key = JSON.stringify([mode, language, explanation_language, work_ids, input.voa_episode, input.voa_level2_episode,
     term.word, term.meaning, term.meaning_source ?? null, term.confirmed]);
   const now = Date.now();
   for (const [entryKey, entry] of recentSearches) {

@@ -1,0 +1,14 @@
+{
+  "episode": 12,
+  "heading": "Lesson 12: Run! Bees!",
+  "digest": "cac03657d67492dec3a0742c33f8b034941f2b3c4ee56f525d502315c5c6c2b5",
+  "cues": [
+    {"row":1,"digest":"a89bc75a8c923bb509b76dd62ec2d0d908fcf768f26413817b39d50e66845593","translation":"세상에. 벌들이 죽어 가고 있다는 거 알았어?","context":"애나가 벌들이 죽어 간다는 소식을 카베에게 전해요.","terms":[["bees","벌","low","벌들"],["did you know","~라는 거 알았어","medium"]]},
+    {"row":2,"digest":"38405cde1a8e3a454afdd778dcfd548411d5c629af1f447289cb96d569380cb2","translation":"안 좋은 소식이네. 벌이 다 죽으면 먹을 게 없어질 거야. 벌은 정말 중요해.","context":"카베가 벌이 모두 사라지면 어떤 일이 생길지 이야기해요.","terms":[["bad news","안 좋은 소식","low","나쁜 소식"],["food","음식","low","먹을 것"],["there would be no","~이 하나도 없을 것이다","medium"]]},
+    {"row":3,"digest":"e9c83c5b9848d7a3de2c506cfd29f6255985160d2a69326a3e59dcbf6835abcf","translation":"맞아. 벌 얘기가 나와서 말인데, 우리 작은 친구 하나가 지금 여기 있네.","context":"애나가 벌 이야기를 하다가 근처에 있는 벌 한 마리를 가리켜요.","terms":[["speaking of","~ 얘기가 나와서 말인데","medium"],["one of","~ 중 하나","low"]]},
+    {"row":4,"digest":"f8a4f4af362aa91ece2efdd3cad06ea0e6ad300862924b0b2179058735015841","translation":"있잖아, 애나. 그냥 내버려 두면 날아갈 거야. 하지만 손으로 치면 널 쏠지도 몰라.","context":"카베가 벌을 가만히 뒀을 때와 손으로 쳤을 때의 차이를 설명해요.","terms":[["ignore","신경 쓰지 않다","medium","무시하다"],["fly away","날아가다","low"],["swat","손으로 홱 치다","high","찰싹 때리다"],["sting","쏘다","medium"]]},
+    {"row":6,"digest":"5f43392ba08ef68e846fc890a94b982e86cd1ea113c9e6c380b7346103be7bb0","translation":"애나, 너 벌이 무서워?","context":"카베가 애나에게 벌을 무서워하는지 물어요.","terms":[["afraid of","~을 무서워하는","medium","~을 두려워하는"]]},
+    {"row":7,"digest":"30cf8200bee6b162882837e8a9cb76d166f7b19ef5dda45b2d1af13f3bad74fb","translation":"왜 그렇게 생각해?","context":"애나가 카베에게 그렇게 물은 이유를 되물어요.","terms":[["what makes you say that","왜 그렇게 생각해","high","왜 그런 말을 해"]]},
+    {"row":19,"digest":"288e51f66277ab28dc9d6c3558d08377b6c9d48dcfd9ed97effad888d7c8bd0c","translation":"네? 벌이랑 같이 사세요? 정말 놀랍네요! 그러면서도 정말 무서워요.","context":"애나가 집에서 벌을 키운다는 말에 감탄하면서도 겁을 내요.","terms":[["amazing","놀라운","low","굉장한"],["at the same time","동시에","medium","그러면서도"],["scary","무서운","low"]]}
+  ]
+}

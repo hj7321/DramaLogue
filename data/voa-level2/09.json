@@ -1,0 +1,14 @@
+{
+  "episode": 9,
+  "heading": "Lesson 9: Pets Are Family, Too!",
+  "digest": "147021a0afa0a1e982d597570cba337533703bc63db306774aac2c08c0f6ee4f",
+  "cues": [
+    {"row":2,"digest":"8204c3489e620987a4a72d81251f0e18c72c8b4f3201bc0980e02710d3089226","translation":"안녕, 애나! 주말 잘 보냈어?","context":"애슐리가 애나에게 인사를 건네며 주말 안부를 물어요.","terms":[["weekend","주말","low"],["how was your weekend","주말 잘 보냈어","low","주말 어땠어요"]]},
+    {"row":3,"digest":"bd652fbb2b61b7585d703abbc2e04f868dab23da45e4217555c4757c38b3fb30","translation":"아주 좋았어! 워싱턴 D.C. 지역 축제에 갔다 왔어.","context":"애나가 주말에 지역 축제에 다녀왔다고 해요.","terms":[["went to","~에 갔다","low","~에 다녀왔다"],["state fair","지역 박람회","medium","지역 축제"]]},
+    {"row":4,"digest":"888b446f0dba0393daeccfbeb9deb54a0f0fcf1ee440fefb6ecfc70778803b0a","translation":"나도 갔을 텐데, 바빴거든. 어땠어?","context":"애슐리가 바빠서 가지 못한 아쉬움을 나타내며 축제가 어땠는지 물어요.","terms":[["would have gone","갔을 텐데","high","갔을 거야"],["busy","바쁜","low"],["how was it","어땠어","low","어땠어요"]]},
+    {"row":5,"digest":"18a520ce8b6cdf683f759a6b0b9bd78cb6e890e7674aba52338b125cf3e3bd3b","translation":"정말 신났어! 반려동물 대회에서 내가 1등을 했거든!","context":"애나가 축제에서 참가한 대회의 결과를 자랑해요.","terms":[["awesome","굉장한","low","멋진"],["won first place","1등을 했다","medium","우승했다"],["contest","대회","low","경연"]]},
+    {"row":6,"digest":"d06df8ca87bf2d357ed5e3ce643645015d6cfb20a0e4fd2bdab4c82ac759a021","translation":"그런데 넌 반려동물을 안 키우잖아, 그렇지?","context":"애슐리가 애나에게 반려동물이 없다고 알고 있는 게 맞는지 확인해요.","terms":[["pet","반려동물","low","애완동물"],["have a pet","반려동물을 키우다","low","반려동물이 있다"]]},
+    {"row":7,"digest":"1a69b922e80798abc67f2a0899da882b85f7b5db522d0bf9792b82d54d44157b","translation":"맞기도 하고 아니기도 해. 네가 말하는 ‘반려동물’이란 게 뭔데?","context":"애나가 대답을 망설이며 반려동물의 범위를 되물어요.","terms":[["yes and no","맞기도 하고 아니기도 해","medium","그렇기도 하고 아니기도 해요"],["what do you mean by","~은 무슨 뜻이야","medium","~은 무슨 뜻이에요"]]},
+    {"row":16,"digest":"f3fc66f52851cbde081f6b12d1cfed32fe5ab87551477cf2b451b21bab11cbf5","translation":"음, 내가 가진 것 중에 반려동물에 제일 가까운 건 내 반려 돌이야.","context":"애나가 동물 대신 돌을 반려동물처럼 여긴다고 밝혀요.","terms":[["the closest thing","가장 비슷한 것","medium","가장 가까운 것"],["pet rock","반려 돌","medium","애완 돌"]]}
+  ]
+}

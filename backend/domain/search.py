@@ -76,7 +76,7 @@ def search(request: SearchRequest, *, get_work, sources: list[dict] | None = Non
         searched = []
         issues = []
         source_error = False
-        providers = reviewed_sources(request.voa_episode)
+        providers = reviewed_sources(request.voa_episode, request.voa_level2_episode)
         for work in works:
             source = providers.get(work["id"])
             asset = source.asset_for(work) if source else None

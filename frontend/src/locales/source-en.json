@@ -1,4 +1,8 @@
 {
+  "VOA Level 2에서 선택한 회차의 검토된 표현만 검색합니다. 시범 연동 중에는 단어와 뜻, 출처만 저장합니다.": "Search covers reviewed expressions from the selected VOA Level 2 episode. This pilot saves only the word, meaning and source.",
+  "30개 회차를 연결했습니다. 각 회차의 검토된 표현만 제공합니다.": "All 30 episodes are connected. Each episode covers a selection of reviewed expressions.",
+  "82개 회차 공개 페이지 접근 정책 확인 · 정책 변경 시 중단": "Access rules checked for all 82 episodes · Suspended if the rules change",
+  "Level 1 전 52화와 Level 2 전 30화의 대화 구역 확인": "Checked the conversations for 52 Level 1 episodes and 30 Level 2 episodes",
   "VOA Level 1에서 선택한 회차의 검토된 표현만 검색합니다. 시범 연동 중에는 단어와 뜻, 출처만 저장합니다.": "Only reviewed expressions from your chosen VOA Level 1 episode are searched. This pilot saves the word, meaning and source.",
   "52개 회차 공개 페이지 접근 정책 확인 · 정책 변경 시 중단": "Access rules checked for all 52 episodes · Suspended if the rules change",
   "Level 1 전체 52화의 대화 구역 확인": "Dialogue sections checked for all 52 Level 1 episodes",

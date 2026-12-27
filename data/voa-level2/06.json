@@ -1,0 +1,14 @@
+{
+  "episode": 6,
+  "heading": "Lesson 6: Will It Float?",
+  "digest": "2b651e7c9553a099019e269b3f5d24d4001b9aae43a46338b368a450cae979e9",
+  "cues": [
+    {"row":1,"digest":"392e7e75da39a0766f0f0507686939b36674666e3464530ce9df432bb0e4512b","translation":"애나, 오늘 저한테 워싱턴 D.C.를 구경시켜 줘서 고마워요.","context":"페넬로페가 자신을 데리고 도시를 둘러보는 애나에게 고마움을 전해요.","terms":[["tour","관광","low","견학"],["taking me on a tour","나를 데리고 구경시켜 주는 것","medium","나를 안내해 주는 것"]]},
+    {"row":2,"digest":"bf0560797a334ca58f17a7fbfa66c579102dd681356eb73e4ad384c0fec2a6b6","translation":"뭘요, 페넬로페. 이 동네에 온 지 얼마 안 됐잖아요. 도시 곳곳을 더 둘러보려면 투어가 제일 좋아요!","context":"애나가 새로 온 사람에게 투어를 추천하는 이유를 설명해요.","terms":[["sure thing","뭘요","low","별말씀을요"],["new to town","이 동네에 온 지 얼마 안 된","medium","이곳에 처음 온"],["the best way","가장 좋은 방법","low","최선의 방법"]]},
+    {"row":6,"digest":"89aaa16df03d80082bb66e16c2b2af118055370b951dfe1992362a99b33bda66","translation":"아니에요. 따라오세요.","context":"애나가 페넬로페를 안심시키고 앞장서요.","terms":[["follow","따라가다","low","따라오다"],["follow me","따라오세요","low","저를 따라오세요"]]},
+    {"row":8,"digest":"d1edb9f7c90be9db8498a851856b6c512e9f25eae2d0da67f8e20b3fe7d9f24f","translation":"자, 페넬로페, 저기 우리가 탈 게 왔네요!","context":"애나가 두 사람이 이용할 교통편을 가리켜요.","terms":[["our ride","우리가 탈 것","medium","우리가 타고 갈 차"]]},
+    {"row":10,"digest":"02f88c8810979ce35d71e74660d629dae7816fb430acbffe03afae91c53fef07","translation":"그 유명한 디시 덕스예요. 바퀴 달린 배죠! 도로를 달리다가 물 위로 나아갈 거예요!","context":"애나가 같은 배로 육지와 물 위를 모두 다닐 수 있다고 설명해요.","terms":[["boat","배","low","보트"],["wheels","바퀴","low"],["on the road","도로에서","medium","길 위에서"],["sail","배로 가다","medium","항해하다"]]},
+    {"row":18,"digest":"869b69620eac6d1eb80b2d614cf7055b5f95afccde7ea32c7a2ac037fa746b75","translation":"저한테 이번 투어에서 들려드릴 재미있는 이야기가 엄청 많아요!","context":"소년이 관광 중에 들려줄 이야기가 많다고 자신 있게 말해요.","terms":[["tons of","아주 많은","medium","엄청나게 많은"],["fun facts","재미있는 상식","medium","흥미로운 사실들"]]},
+    {"row":20,"digest":"d550732ccc93eed77071441083f7529667aeb897fa71f01683b0af66af3d7272","translation":"페넬로페, 저 아이 부모님은 어디 계세요?","context":"애나가 소년의 부모님이 어디 계신지 물어요.","terms":[["parents","부모님","low","부모"]]}
+  ]
+}

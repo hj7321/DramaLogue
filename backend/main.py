@@ -63,6 +63,7 @@ def sources():
         "sita_scope": sita.source().scope_counts(),
         "voa_configured": voa.source().configured,
         "voa_scope": voa.scope_counts(),
+        "voa_level2_scope": voa.scope_counts(2),
         "dictionaries": {language: LocalDictionaryProvider(language).status() for language in ("en", "ja", "ko")},
         "dictionary_details": {language: LocalDictionaryProvider(language).details() for language in ("en", "ja", "ko")},
     }
@@ -80,7 +81,7 @@ def list_assets(q: str = Query(default="", max_length=200),
 def find_meanings(request: MeaningRequest):
     result = meanings(request.language, request.words, request.mode, request.explanation_language)
     if request.mode == "real" and request.language == "en":
-        providers = reviewed_sources(request.voa_episode)
+        providers = reviewed_sources(request.voa_episode, request.voa_level2_episode)
         # Insert the first selected work's sense at the top last.
         for work_id in reversed(dict.fromkeys(request.work_ids)):
             source = providers.get(work_id)

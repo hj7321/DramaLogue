@@ -1,0 +1,14 @@
+{
+  "episode": 20,
+  "heading": "Lesson 20: The Test Drive",
+  "digest": "f46929c8e1f39c0fce235050da4be2a18bb09f9100c69b56a4cde0e11b87b99a",
+  "cues": [
+    {"row":2,"digest":"8fc1fcf5e49a9f309cca2766f2d8172288fadae5f39ebb53accc06d25f093c6c","translation":"애나, 위버 씨가 자동차 전시회를 어떻게 취재하라고 지시한 게 있어?","context":"페넬로페가 애나에게 취재 지침을 받았는지 물어요.","terms":[["instructions","지시 사항","medium","지침"],["covering","취재하다","high","보도하다"],["car show","자동차 전시회","low","모터쇼"]]},
+    {"row":4,"digest":"847a42cf49df490a2380e4bafb9505b8ab7458c0cd9f38c95c327d30b1ce6bd9","translation":"위버 씨가 정말 그렇게 말했어?","context":"페넬로페가 위버 씨의 말을 그대로 옮긴 게 맞는지 확인해요.","terms":[["exact words","실제로 한 말 그대로","medium","정확한 표현"]]},
+    {"row":11,"digest":"317f46a3a9471d62e003f15432d443244618a271cbce0d5743007a776dc17b80","translation":"좋아, 인터뷰는 잘한 것 같아.","context":"페넬로페가 인터뷰 결과에 만족해요.","terms":[["interviews","인터뷰","low"],["i think","~인 것 같아","low","~라고 생각해"]]},
+    {"row":12,"digest":"bf5960404e7ab051203af2f0ad422d03bf00c6c06d6523bc4516788b1a7290d6","translation":"나도 그렇게 생각해! 사람들 의견이 정말 제각각이었어. 그래도 다들 차를 좋아한다고 했어.","context":"애나가 인터뷰한 사람들이 공통으로 한 말을 짚어 줘요.","terms":[["me too","나도 그래","low","나도"],["different","서로 다른","low","다른"],["opinions","의견","medium","견해"]]},
+    {"row":16,"digest":"a5e73ab3486c94f2aa37162429ed2c02b910106fa813aa345fe222ec2467f2f8","translation":"릭, 우리 방송에 저 로봇을 꼭 출연시켜야 해요!","context":"애나가 릭에게 방송에 로봇을 등장시키자고 해요.","terms":[["have to","~해야 한다","medium"],["robot","로봇","low"],["show","방송 프로그램","low","프로그램"]]},
+    {"row":26,"digest":"06c5ae3bef6ff687a71c80b1420b0acec9ca15cebb33f3f355cfbc977ca47f73","translation":"이 코스는 노면이 매끄러워. 그래서 더 빨리 달릴 수 있어.","context":"애나가 도로 상태를 보고 속도를 더 낼 수 있다고 해요.","terms":[["smooth","매끄러운","medium","평탄한"],["drive","운전하다","low"],["faster","더 빨리","low"]]},
+    {"row":27,"digest":"926be721cf55c0d23416b10ef292539d7095018ce88221d1080d1280b70ef300","translation":"그 사람 말로는… 아쉽게도 난 운전할 수 없대.","context":"애나가 자신은 운전할 수 없다는 말을 듣고 아쉬워해요.","terms":[["unfortunately","아쉽게도","medium","안타깝게도"]]}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "episode": 10,
+  "heading": "Lesson 10: Visit to Peru",
+  "digest": "1f550dd913338a43b6e544f845c9255262fcfdd09061918d50534c4256237b0b",
+  "cues": [
+    {"row":2,"digest":"391ca075160fdcd99acdf7d07ecc33774c7d655b566a353711d4e18b07763557","translation":"안녕하세요, 브루나! 무슨 일이에요?","context":"애나가 브루나에게 인사를 건네고 용건을 물어요.","terms":[["what's up","무슨 일이에요","low","무슨 일이야"]]},
+    {"row":3,"digest":"569edfca26e4275b25c8d5ed2cddf5f5f83598136f671f4e9cfea36ffef48ea1","translation":"오늘 만나서 같이 점심을 먹으면 어떨까 해서요.","context":"브루나가 애나에게 조심스럽게 점심 약속을 제안해요.","terms":[["i thought we could","우리 같이 ~하면 어떨까 했어요","medium","같이 ~할 수 있을까 해서요"],["meet for lunch","만나서 점심을 먹다","low","점심을 같이 먹다"],["lunch","점심","low","점심 식사"]]},
+    {"row":4,"digest":"aedd951bfc112065ed7f301cb79d4d0a76910af2fe496a1447e3cc7ede71bf83","translation":"저도 그러고 싶은데 못 가요. 기사 때문에 페루에 대해 조사해야 하거든요.","context":"애나가 취재 때문에 함께 점심을 먹기 어렵다고 설명해요.","terms":[["i wish i could","저도 그러고 싶어요","medium","그럴 수 있으면 좋겠어요"],["research","조사하다","medium","연구하다"],["story","기사","medium","보도"]]},
+    {"row":5,"digest":"ff813c3f76d92fd5e53e14a91ff19de161503b3d5b7ffd9989645d08b289122f","translation":"어떻게 돼 가요?","context":"브루나가 페루에 대한 조사가 잘되고 있는지 물어요.","terms":[["how's it going","어떻게 돼 가요","low","잘돼 가요"]]},
+    {"row":10,"digest":"c4074f0247baeeb8ef1ab859fa1fdd95b0015a9d7b8e713e17a8550c6573cd02","translation":"브루나, 전 페루에 갈 돈도 시간도 없어요. 마감이 내일이라고요!","context":"애나가 페루를 직접 방문하기에는 일정이 너무 촉박하다고 해요.","terms":[["money","돈","low"],["deadline","마감","medium","마감 기한"],["tomorrow","내일","low"]]},
+    {"row":14,"digest":"8c91e17f04f50153c47b73ab7288b4aa01be12c234136be3ff6e4c75684eb240","translation":"안녕하세요, 브루나! 이 행사에 대해 알려 줘서 고마워요.","context":"애나가 행사 소식을 전해 준 브루나에게 감사해요.","terms":[["event","행사","low","이벤트"],["thanks for telling me","알려 줘서 고마워요","medium","말해 줘서 고마워요"]]},
+    {"row":15,"digest":"9c416527ba3fd17e4f5e34c8efe09ace4c7b597453be6501e4582fb6fd2ee46f","translation":"뭘요! 컴퓨터만 빤히 보는 것보다 훨씬 낫잖아요. 기사 쓰는 데 도움이 되면 좋겠어요.","context":"브루나가 이번 행사가 애나의 취재에 도움이 되기를 바라요.","terms":[["much better than","~보다 훨씬 나은","medium"],["staring at","~을 빤히 쳐다보는","medium","~을 응시하는"],["i hope","~하면 좋겠어요","low","~하기를 바라요"]]}
+  ]
+}

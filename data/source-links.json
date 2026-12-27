@@ -1,4 +1,13 @@
 {
+  "voa:lets-learn-english-level-2": [
+    {
+      "source_id": "voa-learning-english",
+      "title": "VOA Learning English · Let's Learn English - Level 2",
+      "url": "https://learningenglish.voanews.com/p/6765.html",
+      "note": "VOA Level 2에서 선택한 회차의 검토된 표현만 검색합니다. 시범 연동 중에는 단어와 뜻, 출처만 저장합니다.",
+      "checked_at": "2026-12-27T01:31:34Z"
+    }
+  ],
   "voa:lets-learn-english-level-1": [
     {
       "source_id": "voa-learning-english",

@@ -1,0 +1,13 @@
+{
+  "episode": 23,
+  "heading": "Lesson 23: Rock Star",
+  "digest": "90f10524415f4d1514e0862471328a80162d23338a01833d840a40589a0fc383",
+  "cues": [
+    {"row":4,"digest":"f7488144ce367b7183457f684038f6e43f6c667527d3153d395b65af47cfbe30","translation":"내일 뮤지션 에마 지를 인터뷰하게 될 거예요.","context":"위버 씨가 애나에게 다음 날 인터뷰 일정을 알려 줘요.","terms":[["tomorrow","내일","low"],["musician","음악가","medium","뮤지션"],["interviewing","인터뷰하는","medium","인터뷰하다"]]},
+    {"row":6,"digest":"61e87c5ed3caacf6a563ab3e2c7d38d300eb97a000483231e4c854d6fe342758","translation":"애나? 애나, 듣고 있어요?","context":"위버 씨가 애나의 반응을 확인해요.","terms":[["are you there","듣고 있어요","medium","거기 있어요"]]},
+    {"row":14,"digest":"2feff3000977fd24c623afb0117145765f9c0c37ec1bc4066199702fe4ff4a7a","translation":"안녕하세요. 방송에 나와 주셔서 고마워요, 에마 지.","context":"애나가 출연자에게 환영 인사를 건네요.","terms":[["show","방송","low","프로그램"],["thank you for","~해 주셔서 감사합니다","low"]]},
+    {"row":15,"digest":"7a537735da695ff684a98af1a5706ef63238e19f3bc4eaf09af66a025e73932a","translation":"물론이죠. 여기 오게 돼서 정말 좋아요.","context":"에마 지가 초대에 기쁘게 화답해요.","terms":[["of course","물론이죠","low","물론"],["great to be here","여기 오게 돼서 기뻐요","medium"]]},
+    {"row":17,"digest":"1a4798551cc809618e6b88ff4d010ad1d437f45bbc5e75d5d311fedb2fd546be","translation":"애나, 음악을 듣는 건 아주 개인적인 경험일 수 있어요. 그러니 이상한 게 아니에요.","context":"에마 지가 음악을 느끼는 방식은 사람마다 다르다고 말해요.","terms":[["music","음악","low"],["personal","개인적인","medium"],["experience","경험","medium"],["strange","이상한","low"]]},
+    {"row":19,"digest":"2e07089c9b0c73ec55ae14985628df710f40871ccb5741d29336b78e480e4c17","translation":"당신 사진에 제 모습을 넣었어요. 주말 내내 작업했죠.","context":"애나가 사진을 어떻게 편집했는지 설명해요.","terms":[["photos","사진들","low","사진"],["all weekend","주말 내내","medium"],["worked on","~을 작업했다","medium","~에 힘썼다"]]}
+  ]
+}

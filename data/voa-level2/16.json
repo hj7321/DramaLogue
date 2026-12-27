@@ -1,0 +1,14 @@
+{
+  "episode": 16,
+  "heading": "Lesson 16: Find Your Joy!",
+  "digest": "e19a60215165c38cce80eadf724d82a221b591c823f0d4594894ad6967ab121c",
+  "cues": [
+    {"row":1,"digest":"e074536b8a51f3093e350fa70f128f1ecddf86a70b4e14376e16051cad76b9f0","translation":"안녕, 카베! 점심 먹으러 가자!","context":"애나가 카베에게 함께 점심을 먹자고 해요.","terms":[["lunch","점심","low","점심 식사"],["let's go","가자","low","같이 가자"]]},
+    {"row":2,"digest":"eb3a7dde517e42a6099b3748c88e2e4bf4a72ca1a2d3608d0f23bd66e23592a0","translation":"아, 내가 좋은 데를 알아. 여기서 처음 일하기 시작했을 땐 매일 가곤 했어!","context":"카베가 예전에 점심을 먹으러 자주 가던 곳을 떠올려요.","terms":[["place","장소","low","곳"],["would go","가곤 했다","medium"],["every day","매일","low","날마다"]]},
+    {"row":4,"digest":"aea378ae74aedbfeba90ad26328a7530c53403a5bf645d0face522b050248dd5","translation":"무슨 일이야?","context":"카베가 애나에게 무슨 문제가 있는지 물어요.","terms":[["what's wrong","무슨 일이야","low","왜 그래"]]},
+    {"row":5,"digest":"42eeda64be5a258eae61d4f2ae54766055fb3587148f8898ac51fe66c9e9c92d","translation":"열쇠를 잃어버렸어! 오늘 아침까지만 해도 있었는데.","context":"애나가 마지막으로 열쇠를 가지고 있던 때를 떠올려요.","terms":[["lost","잃어버리다","low","분실하다"],["key","열쇠","low"],["this morning","오늘 아침","low"]]},
+    {"row":6,"digest":"a6295d8375bb7ac27b3057146541cfe6aeb69b6bb42df62ffbe69e88f5e252f9","translation":"분실물 보관소에 한번 알아봐.","context":"카베가 열쇠를 찾으려면 어디에 문의하면 좋을지 알려 줘요.","terms":[["check","확인하다","low","알아보다"],["you should","~하는 게 좋겠어","medium"],["lost & found","분실물 보관소","medium","유실물 센터"]]},
+    {"row":9,"digest":"30b1daaf69be262087e7016c7165dc3f6de434d7bf8b32b886db8973483ff0ea","translation":"분실물 보관소를 찾기가 이렇게 어렵다니. 그거 참 웃기네.","context":"애나는 잃어버린 물건을 찾으러 가는 곳이 정작 찾기 어렵다는 게 우스워요.","terms":[["hard to find","찾기 어려운","medium"],["that's funny","그거 참 웃기네","medium","그거 참 재밌네"]]},
+    {"row":16,"digest":"44af55791715199005bb5f1006747b3ec51917c6893c9bb2b427ede29d22ed29","translation":"앉으세요. 무엇을 도와드릴까요?","context":"세레니티가 애나에게 자리를 권하고 무슨 일로 왔는지 물어요.","terms":[["sit down","앉다","low"],["how can i help you","무엇을 도와드릴까요","medium","어떻게 도와드릴까요"]]}
+  ]
+}

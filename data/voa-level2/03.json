@@ -1,0 +1,14 @@
+{
+  "episode": 3,
+  "heading": "Lesson 3: He Said - She Said",
+  "digest": "236d19b257fb0c7a4609ba40392081fe3f20774671f5630d992cdde7af22eb17",
+  "cues": [
+    {"row":3,"digest":"3df15ad2ed2f6c12690b109377a5070b2fa6284e94ed86c0ce9744921fa3eac1","translation":"두 사람 다 늦었어요. 정확히 43분이나요! 무슨 일 있었어요?","context":"켈리가 두 사람이 얼마나 늦었는지 짚고 이유를 물어요.","terms":[["late","늦은","low","늦다"],["exactly","정확히","medium","딱"],["what happened","무슨 일 있었어요","low","무슨 일이에요"]]},
+    {"row":4,"digest":"a307c629912c984b6163ee53ac33213d83ec7cb852c43c968a790a0c8e36b3b7","translation":"피트가 꼭 그 ‘특별한’ 커피를 사야 했거든요. 특별한 커피요!","context":"애나가 피트의 커피 주문 때문에 늦었다며 ‘특별한’이라는 말을 강조해요.","terms":[["had to","~해야 했다","medium","~할 수밖에 없었다"],["special","특별한","low"],["coffee","커피","low"]]},
+    {"row":5,"digest":"81fd901abb29ac7792277114b41506649c1078af2cd3872436f8bd372bdd5be6","translation":"애나가 꼭 자기 새들한테 모이를 줘야 했거든요. 자기 새들한테요!","context":"피트는 애나가 새들을 챙기느라 늦었다고 맞받아쳐요.","terms":[["feed","먹이를 주다","medium","모이를 주다"],["birds","새들","low","새"]]},
+    {"row":8,"digest":"10743ea5eaaf9c34bb9c1b673a9f25d0517fd7360578bc0640b3e9ec6ff3b58b","translation":"피트가 커피를 기다리느라 시간을 허비해서 늦었어요. 제가 메시지를 남겼는데요.","context":"애나가 지각한 경위를 설명하고 미리 연락했다고 말해요.","terms":[["wasted time","시간을 허비했다","medium","시간을 낭비했다"],["waiting for","~을 기다리는","medium"],["left you a message","당신에게 메시지를 남겼어요","medium","메시지를 남겼어요"]]},
+    {"row":9,"digest":"488ffccb12b09279ef2378eaba6f1914a744ff1d6726737b3ca13d815fbbbde4","translation":"음, 전 그 메시지를 못 받았어요.","context":"켈리가 애나가 남겼다는 메시지를 받지 못했다고 해요.","terms":[["message","메시지","low","전갈"]]},
+    {"row":15,"digest":"c82da3ad86948f8e09a2be371bc60235950e506542a1c7544ac7d4a4d36f0c9a","translation":"제 생각은 이래요. 두 사람은 똑같은 일을 아주 다르게 보네요. 둘이 이런 일이 자주 있나요?","context":"켈리가 서로 다른 설명을 듣고 평소에도 의견이 엇갈리는지 물어요.","terms":[["same","같은","low","똑같은"],["differently","다르게","medium","달리"],["often","자주","low","흔히"]]},
+    {"row":23,"digest":"38bf6dfd1dc124024bce4faf22d1b3572d3e9c7ca4f06fe51c46742dfde0df91","translation":"자, 일 시작하죠!","context":"애나가 이제 일을 시작하자고 제안해요.","terms":[["get to work","일을 시작하다","medium","일에 착수하다"]]}
+  ]
+}

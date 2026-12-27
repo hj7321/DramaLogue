@@ -1,5 +1,6 @@
 import {ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight} from 'lucide-react';
 import {episodeLabel, useLocale} from '../i18n';
+import {voaLevel} from '../selection';
 import type {Work} from '../types';
 import {SafeLink} from './Shared';
 
@@ -18,9 +19,11 @@ export default function LessonPicker({series, episode, disabled, onChange}: Prop
   if (!lesson) return null;
   const previous = lessons[index - 1]?.episode;
   const next = lessons[index + 1]?.episode;
-  return <div className="lesson-picker">
+  const level = voaLevel(series);
+  const id = `voa-level-${level}-episode`;
+  return <div className="lesson-picker" role="group" aria-label={series.title}>
     <div className="lesson-heading">
-      <label htmlFor="voa-episode">{t("VOA 회차 선택")}</label>
+      <label htmlFor={id}>{t("VOA Level {0} 회차 선택", level)}</label>
       <SafeLink href={lesson.source_url}>{t("공식 원문")}<ArrowUpRight size={14} aria-hidden="true"/></SafeLink>
     </div>
     <div className="lesson-controls">
@@ -29,7 +32,7 @@ export default function LessonPicker({series, episode, disabled, onChange}: Prop
         <ChevronLeft size={18} aria-hidden="true"/>
       </button>
       <div className="lesson-select">
-        <select id="voa-episode" disabled={disabled} value={episode} onChange={event => onChange(Number(event.target.value))}>
+        <select id={id} disabled={disabled} value={episode} onChange={event => onChange(Number(event.target.value))}>
           {lessons.map(asset => <option key={asset.id} value={asset.episode ?? ''}>{episodeLabel(asset, t)}</option>)}
         </select>
         <span aria-live="polite" aria-atomic="true">{episodeLabel(lesson, t)}</span>

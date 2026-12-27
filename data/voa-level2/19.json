@@ -1,0 +1,14 @@
+{
+  "episode": 19,
+  "heading": "Lesson 19: Movie Night",
+  "digest": "b638ae74cf28e2d920701bda262c1a9dacc4b90096c32d8a2fa4726dfd8e9fff",
+  "cues": [
+    {"row":1,"digest":"6357b530e292f12d9da2d1ee056b21c365da6e7234196427f5a4789e76c785e5","translation":"안녕하세요. 그쪽 영화관에 어떻게 가는지 알려 주시겠어요?","context":"애나가 영화관까지 가는 길을 정중하게 물어요.","terms":[["movie theater","영화관","low","극장"],["can you tell me","알려 주시겠어요","medium"],["how to get to","~에 가는 방법","medium"]]},
+    {"row":3,"digest":"6e6a8415c42510ef49921f718519fd5a6fcf5c2109dd459b2909ed5cdf3b7644","translation":"안녕, 피트! 영화 보자고 초대해 줘서 고마워.","context":"애나가 영화에 초대해 준 피트에게 인사해요.","terms":[["thanks for","~해 줘서 고마워","low","~에 대해 고마워"],["invitation","초대","medium","초청"]]},
+    {"row":6,"digest":"16daafb6ed6460ab67db6d9ab8123633cbc560c8e69d969e820198cd346cc3ce","translation":"애나, 난 영화를 아주 진지하게 봐. 너 설마 영화 보는 도중에 말하는 사람은 아니지?","context":"피트가 상영 중에 애나가 말을 걸까 봐 미리 확인해요.","terms":[["seriously","진지하게","medium"],["during","~하는 동안","low","~ 중에"]]},
+    {"row":12,"digest":"a2f4b73ddfa4bc6c6f47f5505dcb5b097838227a21db4b6e28ee02b300f0a2a7","translation":"난 팝콘 냄새가 참 좋아. 앞뒤로 흔들리는 좌석도 좋아해.","context":"애나가 영화관에서 좋아하는 냄새와 좌석을 이야기해요.","terms":[["smell","냄새","low","향"],["seats","좌석","low","자리"],["rock","앞뒤로 흔들리다","high","흔들리다"]]},
+    {"row":13,"digest":"33fd9779afd9a201838b2fc51c17e50efe951722f6f01a333998df26f72b7efc","translation":"난 사람들이 조용히 해 주는 게 좋더라.","context":"피트가 애나에게 조용히 해 달라는 뜻을 넌지시 전해요.","terms":[["quiet","조용한","low"]]},
+    {"row":14,"digest":"2445bce6489db537c6afd8129e4597d9650d99695a7cada5db26e5282d491af1","translation":"어, 봐. 예고편이 시작된다. 난 어떤 영화가 개봉할지 보는 게 좋아. 아, 이거 재밌겠다!","context":"애나가 예고편을 보다가 마음에 드는 영화를 발견해요.","terms":[["previews","예고편","medium","영화 예고편"],["coming out","개봉하는","medium","공개되는"],["looks good","좋아 보이다","low","괜찮아 보이다"]]},
+    {"row":15,"digest":"82034383006cc72b7fee6b81e0e776ad35aac669125342c5057d4c20c2a83eeb","translation":"애나, 예고편을 보는 것도 영화 관람의 일부야. 그러니까 말 좀 안 해 줄래?","context":"피트가 예고편을 보고 싶다며 애나에게 조용히 해 달라고 부탁해요.","terms":[["part of","~의 일부","medium"],["would you mind not","~하지 말아 주시겠어요","high","~하지 않아 줄래"]]}
+  ]
+}

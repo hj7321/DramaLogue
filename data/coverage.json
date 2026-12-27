@@ -8,6 +8,14 @@
     "note": "52개 회차를 연결했습니다. 각 회차의 검토된 표현만 제공합니다."
   },
   {
+    "source_id": "voa-learning-english",
+    "scope": "Let's Learn English - Level 2 · Lessons 1–30",
+    "status": "partial",
+    "imported_count": 30,
+    "checked_at": "2026-12-27T01:31:34Z",
+    "note": "30개 회차를 연결했습니다. 각 회차의 검토된 표현만 제공합니다."
+  },
+  {
     "source_id": "sita-official",
     "scope": "Sita Sings the Blues · 영어 전사",
     "status": "partial",

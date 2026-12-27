@@ -163,6 +163,7 @@
 .list-view .illustration-tip::after { inset: auto 0 -8px; }
 .work-body { min-width: 0; padding: 14px 16px 12px; }
 .work-body h3 { font-size: 1.05rem; letter-spacing: -.03em; font-weight: 700; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+.work-body .voa-title { white-space: normal; text-wrap: balance; }
 .work-meta { font-size: .8125rem; line-height: 1.5; color: var(--muted); margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .work-meta span::before { content: "·"; margin: 0 .45em; }
 .work-card details { margin: 0 16px; border-top: 1px solid #ececf3; font-size: .76rem; color: var(--muted); line-height: 1.6; overflow-wrap: anywhere; }

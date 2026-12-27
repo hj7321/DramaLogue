@@ -1,0 +1,14 @@
+{
+  "episode": 8,
+  "heading": "Lesson 8: The Best Barbecue",
+  "digest": "0647a737c92eb642be680a45300003ba9a451f6e3bde46628878103dee345dbc",
+  "cues": [
+    {"row":1,"digest":"3973e8967c809f71f6425b606c23853ab8418bd249d476e7625d77a31dfea8b9","translation":"만나러 나와 줘서 고마워요.","context":"애나가 시간을 내 준 상대에게 고마움을 전해요.","terms":[["thanks","고마워요","low","감사합니다"],["thanks for","~해 줘서 고마워요","low","~에 감사해요"]]},
+    {"row":3,"digest":"8356f8a8f478783c74fcdbf8a08046cb2183f5517d843489238de13ba8b10b92","translation":"이번에 제가 하는 프로젝트에 대해 조언을 좀 구하고 싶어요.","context":"애나가 최근 작업에 대한 조언을 정중하게 부탁해요.","terms":[["i'd like to","~하고 싶어요","low","~하고 싶습니다"],["get your advice on","~에 관해 조언을 구하다","medium"],["latest","가장 최근의","medium","최신의"],["project","프로젝트","low","작업"]]},
+    {"row":5,"digest":"9f49246bbdc79f44bcec0012e97df24d5ce9f48a48ddce9dd27976e78d7d7bf9","translation":"음, 처음엔 아주 잘 풀렸어요! 그런데 그다음엔… 음, 직접 보시는 게 좋겠어요.","context":"애나가 처음 상황만 설명하고 그 뒤에 벌어진 일은 직접 보라고 해요.","terms":[["started out","처음에 ~하게 시작했다","medium","출발했다"],["yourself","직접","low","스스로"]]},
+    {"row":9,"digest":"29254e7afbfccbdb1528f7c50591895d71e7e085248bbc4fceb72c8372890d97","translation":"그럼 저희에게 알려 주세요. 바비큐 소스에 들어가는 비밀 재료가 뭔가요?","context":"애나가 요리사에게 소스의 비법을 물어요.","terms":[["ingredient","재료","medium","성분"],["secret ingredient","비밀 재료","medium","비법 재료"],["sauce","소스","low"]]},
+    {"row":14,"digest":"e23fe50de8ec08f394678aed14e639eaa99028dc99452dcb9ccae41bff220016","translation":"당연히 텍사스죠!","context":"한 사람이 망설임 없이 텍사스를 꼽아요.","terms":[["of course","당연히","low","물론이죠"]]},
+    {"row":26,"digest":"d2107c77fa8cc9be6adecb73c69cf459c3e8d382b0357e9e172872a1df0d991d","translation":"저분은 계속 텍사스라고 하시는데, 전 캔자스라고 봐요.","context":"한 사람이 상대가 되풀이한 대답과 자신의 선택을 비교해요.","terms":[["keeps saying","계속 말하다","medium","되풀이해서 말하다"]]},
+    {"row":28,"digest":"28f7140fc0e646cdf4fe8bf66707523c06260c32bb24c6cc6a0884f321f3a4ca","translation":"켈리, 바비큐 얘기만 나오면 다들 자기주장이 정말 강해요. 믿기지 않을 정도예요! 그래서 제 프로젝트는 어때요?","context":"애나가 바비큐에 대한 사람들의 뚜렷한 주관에 놀라며 켈리의 의견을 구해요.","terms":[["feel so strongly about","~에 대해 아주 확고한 생각을 갖다","high","~에 대해 강한 의견을 갖다"],["unbelievable","믿기지 않는","medium","놀라운"],["what do you think of","~에 대해 어떻게 생각해요","low","~은 어때요"]]}
+  ]
+}

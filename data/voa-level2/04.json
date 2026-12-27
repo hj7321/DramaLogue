@@ -1,0 +1,12 @@
+{
+  "episode": 4,
+  "heading": "Lesson 4: Run Away With the Circus!",
+  "digest": "1698593e655e85adb6a00fb4d1f4027c184ed247cf85f3c257abaea707f22aa6",
+  "cues": [
+    {"row":7,"digest":"9c8dd4c38025cd8e72d29aab0cd22bcb2047dc4efbc4d94a92bab4885091c233","translation":"서커스요? 그건 예술의 한 분야라고 볼 수 없죠.","context":"피트는 서커스를 예술로 보는 데 동의하지 않아요.","terms":[["circus","서커스","low"],["art form","예술 형식","medium","예술의 한 분야"]]},
+    {"row":18,"digest":"ba1c8e87fcccfaeb1d79c18a7fe1e2f49d73c57ec9014e43076952994412787b","translation":"오늘은 우리 서커스단을 따라 도망쳐 볼까요!","context":"애나가 서커스단을 따라나서자고 장난스럽게 제안해요.","terms":[["today","오늘","low"],["run away","도망치다","medium","달아나다"],["run away with the circus","집을 떠나 서커스단에 들어가다","high","서커스단을 따라 떠나다"]]},
+    {"row":20,"digest":"f51ca4f022872fdf53b0574726021e3f588f40449783dfd713c508308a7a9131","translation":"음, 참 흥미로운 관점이네요, 피트. 전 전혀 동의하지 않지만요.","context":"애나가 피트의 관점을 흥미롭다고 한 뒤 반대 의견을 분명히 밝혀요.","terms":[["interesting","흥미로운","low","재미있는"],["point of view","관점","medium","시각"],["completely","완전히","medium","전적으로"],["disagree","동의하지 않다","medium","의견이 다르다"]]},
+    {"row":22,"digest":"b77071aac779cbc21a1afe4d69dd5d9d066f24aceae77214d949743ecb28c4df","translation":"일리 있는 말이에요, 피트. 저분들 운동 신경이 좋죠. 그런데 저분들을 공중그네 예술가라고 부르잖아요. 공중그네 ‘예술가’요.","context":"애나가 피트의 말에 일부 동의하면서도 명칭에 ‘예술가’가 들어간다고 강조해요.","terms":[["that's a good point","일리 있는 말이에요","medium","좋은 지적이에요"],["athletic","운동 신경이 좋은","medium","운동을 잘하는"],["trapeze","공중그네","high"],["artists","예술가들","low","예술가"]]},
+    {"row":23,"digest":"8a2b23600cf9da2c3cb93a226fad4385a55af2ed38fdaec3193ba4f0a18578ef","translation":"무슨 말인지는 알겠어요, 애나. 정말로요. 그런데 대체 어디가 예술이죠? 이 사람들 좀 봐요. 저글링하는 사람들이잖아요.","context":"피트가 애나의 말뜻은 이해하면서도 저글링을 예로 들어 의문을 제기해요.","terms":[["i hear what you're saying","무슨 말인지 알겠어요","high","무슨 말씀인지 이해해요"],["look at","~을 보다","low","~을 바라보다"],["jugglers","저글링을 하는 사람들","medium","저글러들"]]}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "episode": 17,
+  "heading": "Lesson 17: Flour Baby, Part 1",
+  "digest": "98752d10a77a10853cbf94dcdce0ef0159941083ff8f8d7c4f57b26ccd5f9efc",
+  "cues": [
+    {"row":2,"digest":"d69ead68dad290cc42c8fef40e87d4325974a8ee1c0f5455d23924ab0605ea89","translation":"혼자 아이를 키우는 부모님들을 인터뷰하면 돼요. 본인들이 직접 경험담을 들려주실 수 있잖아요.","context":"애나가 혼자 아이를 키우는 분들에게 직접 이야기를 들어 보자고 제안해요.","terms":[["interview","인터뷰하다","low"],["single parents","혼자 아이를 키우는 부모","medium","한부모"],["share their experiences","자신의 경험을 나누다","medium","경험담을 들려주다"]]},
+    {"row":3,"digest":"cd7d6d6f78008c6c028ee6d780825f7aaa86731aee3df363d066524d1cc373f4","translation":"그래요. 하지만 두 분이 직접 부모가 되는 걸 경험해 봐야 해요.","context":"위버 씨는 애나와 피트가 직접 부모 역할을 해 보길 원해요.","terms":[["experience","경험하다","medium","겪다"],["parenthood","부모가 되는 것","high","부모 노릇"],["yourselves","여러분이 직접","medium","직접"]]},
+    {"row":9,"digest":"a4a94dd790c2f3218058f271a8ae584d3ca797fab61874a7ddcc938f332a07b2","translation":"저건 밀가루가 든 봉지들이잖아요.","context":"피트가 아기라며 건네받은 게 밀가루 봉지라는 걸 알아차려요.","terms":[["flour","밀가루","low"],["bags","봉지","low","자루"]]},
+    {"row":13,"digest":"5b629a8c9744e3f79f33399a30e8780939721cd7c335a991fb62dd472c0ee9fa","translation":"이건 정말 형편없는 생각이야.","context":"피트가 밀가루 아기를 돌보자는 제안이 마음에 들지 않는다고 해요.","terms":[["terrible","형편없는","low","끔찍한"],["idea","생각","low","아이디어"]]},
+    {"row":14,"digest":"df82b22ff82580b5e550852872ea06574f49822d6e008ab3f2ec6c3033c3a857","translation":"그건 네 생각이지, 피트! 조사에 온 힘을 쏟아야지! 난 지금 바로 시작할 거야!","context":"애나는 피트의 말에 동의하지 않고 당장 조사에 나서겠다고 해요.","terms":[["speak for yourself","그건 네 생각이지","high"],["throw ourselves into","~에 온 힘을 쏟다","high","~에 몰두하다"],["research","조사","medium","연구"],["right now","지금 당장","low","바로 지금"]]},
+    {"row":15,"digest":"2ca81b1f392c28505e21cadae659f7cbd3f92e999c09d9bc5b1d95a80b9a611a","translation":"애나, 아기 놓고 갔잖아!","context":"피트가 아기를 두고 간 애나를 불러 세워요.","terms":[["forgot","잊어버리다","low","깜빡하고 두고 가다"],["baby","아기","low"]]}
+  ]
+}
