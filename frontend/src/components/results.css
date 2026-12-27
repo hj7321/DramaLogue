@@ -56,6 +56,7 @@
 
 /* A single reading column keeps dialogue, translation and provenance together. */
 .example-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.text-match-heading p { margin-top: 4px; font-size: .875rem; line-height: 1.6; color: var(--muted); }
 .example-card {
   min-width: 0;
   padding: clamp(15px, 3vw, 24px);

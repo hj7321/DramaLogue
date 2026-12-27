@@ -1,6 +1,6 @@
 # DramaLogue 출처와 범위
 
-초기 원문 출처 조사는 2026-11-17, Wikidata 수입 결과 정리는 2026-11-24 기준입니다. 2026-12-27 기준으로 [VOA Learning English 전 82화](#voa-learning-english)와 [《Sita Sings the Blues》](implementation-contract.md#첫-영화로-검색부터-단어장까지-검증)의 공식 영어 대사 일부를 연결했습니다. 공개 열람 가능성과 앱의 검색·표시·번역·영구 보존 권리를 별도로 판단합니다. 출처 레지스트리에서 확인하지 못한 행위는 차단합니다.
+초기 원문 출처 조사는 2026-11-17, Wikidata 수입 결과 정리는 2026-11-24 기준입니다. 2026-12-27 기준으로 [VOA Learning English 전 82화](#voa-learning-english)의 공식 대화문 전체와 [《Sita Sings the Blues》](implementation-contract.md#첫-영화로-검색부터-단어장까지-검증)의 공식 영어 대사 일부를 연결했습니다. 공개 열람 가능성과 앱의 검색·표시·번역·영구 보존 권리를 별도로 판단합니다. 출처 레지스트리에서 확인하지 못한 행위는 차단합니다.
 
 ## 현재 연결된 메타데이터
 
@@ -63,12 +63,14 @@
 
 ### VOA Learning English
 
-[Let’s Learn English - Level 1](https://learningenglish.voanews.com/p/5644.html) 52개 회차를 하나의 영어 학습 시리즈로 등록했습니다. 공식 색인의 제목과 링크는 `data/voa-lessons.json`에 있습니다. 2026-12-27 기준 각 회차의 `Conversation`에서 검토한 대사 302줄과 중복을 제외한 단어 338개, 숙어·구문 233개를 지원합니다.
+[Let’s Learn English - Level 1](https://learningenglish.voanews.com/p/5644.html) 52개 회차를 하나의 영어 학습 시리즈로 등록했습니다. 공식 색인의 제목과 링크는 `data/voa-lessons.json`에 있습니다. 난이도별 추천을 위해 대사 302줄에서 단어 338개와 숙어·구문 233개를 검토했습니다.
 
-[Let’s Learn English - Level 2](https://learningenglish.voanews.com/p/6765.html)는 별도 시리즈로 등록했습니다. 번호가 붙은 정규 수업 1~30화의 제목과 URL을 `data/voa-level2-lessons.json`에 기록했습니다. 단원별 복습과 교사용 자료는 회차 수에서 제외했습니다. 대사 200줄에서 검토한 단어 209개, 숙어·구문 226개를 제공합니다. 두 시리즈의 원문과 캐시는 레벨과 회차를 함께 기준으로 구분합니다.
+[Let’s Learn English - Level 2](https://learningenglish.voanews.com/p/6765.html)는 별도 시리즈로 등록했습니다. 번호가 붙은 정규 수업 1~30화의 제목과 URL을 `data/voa-level2-lessons.json`에 기록했습니다. 단원별 복습과 교사용 자료는 회차 수에서 제외했습니다. 대사 200줄에서 검토한 단어 209개, 숙어·구문 226개를 추천합니다. 두 시리즈의 원문과 캐시는 레벨과 회차를 함께 기준으로 구분합니다.
 
-- **원문 대조** — `backend/adapters/voa_page.py`에서 회차별 공식 URL과 제목, 대화 구역을 확인합니다. `voa.py`는 화자와 순서를 포함한 대화의 SHA-256과 선택한 발화별 SHA-256이 모두 일치할 때 해당 발화를 표시합니다. Level 1의 `voa_review.py`(1화)와 `data/voa/02.json`~`52.json`, Level 2의 `data/voa-level2/01.json`~`30.json`에는 검증값, 한국어 번역·해설, 학습 대상 표현과 뜻을 기록합니다. 영어 대화문 전문은 저장하지 않습니다. 영상과의 대조는 하지 않았습니다.
-- **요청과 재사용** — 작품·회차 선택과 뜻 후보 조회는 로컬 자료를 사용합니다. 추천과 대사 검색에서 [접근 정책](https://learningenglish.voanews.com/robots.txt)을 확인하고 선택한 회차의 공식 페이지에만 요청합니다. 프로세스별로 회차 요청을 최소 2초 간격으로 조절합니다. 정책 확인 결과는 최대 1시간, 회차별 검증된 발췌는 메모리에서 최대 60초 재사용합니다. 정책이나 원문이 변경되면 검증이 끝날 때까지 예문 제공을 중단합니다.
+- **직접 검색** — 선택한 회차의 공식 `Conversation` 전체를 요청 시점에 대조합니다. 추천 목록에 없는 단어와 연속된 숙어도 검색합니다. `backend/domain/voa_match.py`가 영문 토큰, 대소문자, 축약형, 활용형을 비교하고 원문 위치를 보존합니다. 검토한 문맥과 사용자가 확정한 뜻이 일치하는 발화를 우선합니다. 나머지는 원문 일치와 뜻 미확인을 명시합니다. 번역이나 맥락을 추측하지 않습니다.
+
+- **원문 대조** — `backend/adapters/voa_page.py`에서 회차별 공식 URL과 제목, 대화 구역을 확인합니다. `voa.py`는 화자와 순서를 포함한 대화의 SHA-256과 추천용 발화별 SHA-256을 대조합니다. 화자명이 생략되거나 표기가 다른 대사 91곳은 `data/voa-continuations.json`의 위치와 해시로 추가 검증합니다. 지문 양쪽에 있는 단어를 이어 붙여 숙어를 만들지 않습니다. Level 1의 `voa_review.py`(1화)와 `data/voa/02.json`~`52.json`, Level 2의 `data/voa-level2/01.json`~`30.json`에는 검증값, 한국어 번역·해설, 추천 표현과 뜻을 기록합니다. 영어 대화문 전문은 저장하지 않습니다. 영상과의 대조는 하지 않았습니다.
+- **요청과 재사용** — 작품·회차 선택과 뜻 후보 조회는 로컬 자료를 사용합니다. 추천과 대사 검색에서 [접근 정책](https://learningenglish.voanews.com/robots.txt)을 확인하고 선택한 회차의 공식 페이지에만 요청합니다. 프로세스별로 회차 요청을 최소 2초 간격으로 조절합니다. 정책 확인 결과는 최대 1시간, 회차별 추천용 발췌와 마지막 검색의 일치 결과 최대 5개는 메모리에서 최대 60초 재사용합니다. 검색 표현, 뜻 검토 결과나 발췌 길이 제한이 바뀌면 새로 요청합니다. 정책이나 원문이 변경되면 검증이 끝날 때까지 예문 제공을 중단합니다.
 - **조사 기록** — 조사 당시 일반 에이전트의 강의 목록·표본 세 회차·[공식 RSS](https://learningenglish.voanews.com/api/ziqiqil-vomx-tpemumqm) 경로에 차단 규칙은 없었습니다. RSS 응답의 첫 12,000바이트에서 회차 링크와 설명만 확인했습니다. 대사 내부를 검색하는 공식 API는 확인하지 못했습니다.
 - **출처와 제외 범위** — [재사용 안내](https://learningenglish.voanews.com/p/6861.html)와 [저작권 안내](https://learningenglish.voanews.com/p/6021.html)를 근거로 VOA 자체 제작 대화문만 사용합니다. VOA Learning English, learningenglish.voanews.com, 강의명과 회차 URL을 표시하고 한국어 번역 주체를 DramaLogue로 밝힙니다. 제3자 자료·로고·영상·음성·음악·플레이어 설명·연습 문제·단어 목록은 제외합니다.
 - **시범 운영 방침** — 검색 결과를 브라우저에 캐시하지 않습니다. 학습장·단어장과 복사·내보내기에는 표현, 확정한 뜻과 출처 링크만 남깁니다. 대사·번역·장면 맥락은 제외하며 외부 LLM에도 전송하지 않습니다. 범위를 확대할 때는 반복 접근, 저장 및 내보내기 조건을 `learningenglish@voanews.com`에 문의할 수 있습니다.

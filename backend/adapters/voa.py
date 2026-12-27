@@ -1,4 +1,4 @@
-"""On-demand access to reviewed VOA Learning English conversations."""
+"""On-demand search of verified VOA Learning English conversations."""
 
 from datetime import datetime, timezone
 from hashlib import sha256
@@ -11,9 +11,10 @@ from urllib.robotparser import RobotFileParser
 import httpx
 
 from backend.adapters.providers import ProviderUnavailable
-from backend.adapters.reviewed import Cue, Expression, ReviewedSource
+from backend.adapters.reviewed import Cue, Expression, MatchedLine, ReviewedSource, match_expression
 from backend.adapters.voa_page import DATA, LESSONS, LESSON_URLS, ORIGIN, SERIES, UNVERIFIED, digest, parse_page
 from backend.adapters.voa_review import CUES, EXPRESSIONS
+from backend.domain.voa_match import excerpt, find_match
 
 WORK_ID = "voa:lets-learn-english-level-1"
 LEVEL2_WORK_ID = "voa:lets-learn-english-level-2"
@@ -27,7 +28,7 @@ USER_AGENT = "DramaLogue/0.1 (+https://github.com/hj7321/DramaLogue)"
 RULES_DIGEST = "f4a689e00b99ee3b49f8665b1390e3da7b6cc2d3dc97b9c8a3d54b7f6bdd4a37"
 # Includes the surrounding turns used as context, even when they are not displayed.
 CONVERSATION_DIGEST = "0c827c7e9f0eff4dbc7e3b066e5a9b471f1a8fcf6e11231e09a6ee2433881a5b"
-SCOPE = "VOA Level {level}에서 선택한 회차의 검토된 표현만 검색합니다. 시범 연동 중에는 단어와 뜻, 출처만 저장합니다."
+SCOPE = "VOA Level {level}에서 선택한 회차의 공식 대화문 전체를 검색합니다. 시범 연동 중에는 단어와 뜻, 출처만 저장합니다."
 POLICY_CHANGED = "VOA의 자동 접근 정책을 다시 확인해야 합니다. 공식 원문 링크를 이용해 주세요."
 
 
@@ -86,7 +87,7 @@ def assets(rights: dict, work_id: str = WORK_ID) -> list[dict]:
             "id": f"voa-l{level}-{number:02}-en", "work_id": work_id, "source_id": SOURCE_ID,
             "language": "en", "kind": "transcript", "edition": f"VOA Learning English · Level {level}",
             "episode": number, "episode_title": lesson["title"], "source_url": lesson["url"],
-            "has_timecodes": False, "accuracy": "공식 대화문 일부 검토 · 영상 대조 미확인",
+            "has_timecodes": False, "accuracy": "공식 대화문 전체 검색 · 영상 대조 미확인",
             "sample_word": sample.word, "sample_meaning": sample.meanings[0], "rights": rights,
         })
     return rows
@@ -98,7 +99,7 @@ def source(episode: int = 1, *, work_id: str = WORK_ID) -> ReviewedSource:
     heading, _, cues, expressions = inventory(episode, level)
     # Keep the original identifiers in existing Level 1 notebooks.
     key = ("voa" if episode == 1 else f"voa-{episode}") if level == 1 else f"voa-l2-{episode}"
-    return ReviewedSource(
+    return VoaSource(
         key=key, work_id=work_id, source_id=SOURCE_ID,
         name="VOA Learning English · learningenglish.voanews.com", link_title=f"VOA Level {level} · {heading}",
         url=lesson["url"], scope=SCOPE.format(level=level), meaning_license="DramaLogue · MIT",
@@ -136,7 +137,7 @@ def check_robots(text: str) -> None:
         raise ProviderUnavailable(POLICY_CHANGED)
 
 
-def verify_cues(html: str, episode: int = 1, level: int = 1) -> dict[str, str]:
+def verify_conversation(html: str, episode: int, level: int) -> tuple[dict[str, str], dict[str, str]]:
     parser = parse_page(html, episode, level)
     heading, expected, cues, _ = inventory(episode, level)
     if parser.titles != [heading] or digest("\n".join(parser.rows)) != expected:
@@ -147,10 +148,40 @@ def verify_cues(html: str, episode: int = 1, level: int = 1) -> dict[str, str]:
         if not 1 <= number <= len(parser.rows):
             raise ProviderUnavailable(UNVERIFIED)
         row = parser.rows[number - 1]
-        if digest(row) != cue.digest:
+        if digest(row) != cue.digest or parser.dialogue.get(number) != row.partition(": ")[2]:
             raise ProviderUnavailable(UNVERIFIED)
-        lines[cue.frame] = row.partition(": ")[2]
-    return lines
+        lines[cue.frame] = parser.dialogue[number]
+    dialogue = {f"l{episode}-{number:02}": text for number, text in parser.dialogue.items()}
+    return lines, dialogue
+
+
+def verify_cues(html: str, episode: int = 1, level: int = 1) -> dict[str, str]:
+    return verify_conversation(html, episode, level)[0]
+
+
+def match_dialogue(dialogue: dict[str, str], cues: tuple[Cue, ...], word: str,
+                   item: Expression | None, limit: int) -> list[MatchedLine]:
+    """Search every turn. Only link a reviewed sense to its precise annotated frames."""
+    annotations = {cue.frame: cue for cue in cues}
+    results = []
+    for frame, text in dialogue.items():
+        reviewed = match_expression(item, text, word) if item and frame in item.frames else None
+        match = reviewed or find_match(text, word)
+        if not match:
+            continue
+        clipped = excerpt(text, match, limit)
+        if not clipped:
+            continue
+        quote, highlight = clipped
+        annotation = annotations.get(frame) if quote == text else None
+        results.append(MatchedLine(frame, quote, highlight, bool(reviewed), annotation))
+    results.sort(key=lambda line: (not line.sense_verified, line.match.match_type != "exact"))
+    unique = {}
+    for result in results:
+        unique.setdefault(result.text, result)
+        if len(unique) == 5:
+            break
+    return list(unique.values())
 
 
 class AccessGate:
@@ -173,7 +204,7 @@ class AccessGate:
 
 
 class OfficialLesson:
-    """One short-lived cache per lesson. Never keep HTML or serve stale excerpts."""
+    """Keep only recommendation cues and up to five hits for the most recent lookup."""
 
     def __init__(self, episode: int = 1, gate: AccessGate | None = None, *, level: int = 1):
         self.level = level
@@ -182,21 +213,48 @@ class OfficialLesson:
         self._lock = Lock()
         self._next_try = self._valid_until = 0
         self._verified = None
+        self._last_search = None
+
+    def _refresh(self) -> dict[str, str]:
+        # The calling thread holds the lesson lock. Drop old hits before any
+        # verification attempt so failures never fall back to stale content.
+        self._verified = self._last_search = None
+        now = time.monotonic()
+        if now < self._next_try:
+            raise ProviderUnavailable(UNVERIFIED)
+        self._next_try = now + 2
+        html = self.gate.fetch(SERIES[self.level][self.episode]["url"])
+        lines, dialogue = verify_conversation(html, self.episode, self.level)
+        self._verified = lines, datetime.now(timezone.utc).isoformat()
+        self._valid_until = min(time.monotonic() + 60, self.gate.robots_until)
+        self._next_try = 0  # Successful calls are already spaced by AccessGate.
+        return dialogue
 
     def read(self) -> tuple[dict[str, str], str]:
         with self._lock:
-            now = time.monotonic()
-            if self._verified and now < self._valid_until:
-                return self._verified
-            self._verified = None
-            if now < self._next_try:
-                raise ProviderUnavailable(UNVERIFIED)
-            self._next_try = now + 2
-            html = self.gate.fetch(SERIES[self.level][self.episode]["url"])
-            lines = verify_cues(html, self.episode, self.level)
-            self._verified = lines, datetime.now(timezone.utc).isoformat()
-            self._valid_until = min(time.monotonic() + 60, self.gate.robots_until)
+            if not self._verified or time.monotonic() >= self._valid_until:
+                self._refresh()
             return self._verified
+
+    def lookup(self, word: str, item: Expression | None, limit: int) -> tuple[list[MatchedLine], str]:
+        # No learner definition, raw query, HTML or complete script in the cache.
+        key = (digest(word), item, limit)
+        with self._lock:
+            if self._last_search and self._last_search[0] == key and time.monotonic() < self._valid_until:
+                return self._last_search[1], self._verified[1]
+            dialogue = self._refresh()
+            cues = inventory(self.episode, self.level)[2]
+            hits = match_dialogue(dialogue, cues, word, item, limit)
+            self._last_search = key, hits
+            return hits, self._verified[1]
+
+
+class VoaSource(ReviewedSource):
+    transcript: OfficialLesson
+
+    def _matched_lines(self, word: str, item: Expression | None, sense_matches: bool,
+                       limit: int) -> tuple[list[MatchedLine], str]:
+        return self.transcript.lookup(word, item if sense_matches else None, limit)
 
 
 _gate = AccessGate()

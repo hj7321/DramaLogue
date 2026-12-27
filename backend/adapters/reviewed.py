@@ -20,6 +20,15 @@ class Cue:
 
 
 @dataclass(frozen=True)
+class MatchedLine:
+    frame: str
+    text: str
+    match: Match
+    sense_verified: bool
+    annotation: Cue | None
+
+
+@dataclass(frozen=True)
 class Expression:
     word: str
     meanings: tuple[str, ...]
@@ -153,34 +162,47 @@ class ReviewedSource:
             else:
                 candidates.sort(key=lambda candidate: candidate["id"] != preferred)
 
-    def find_examples(self, work: dict, term: ConfirmedTerm, rights: Rights) -> list[Example]:
-        if not all(permitted(rights, action) for action in ("auto_access", "display_excerpt", "translate")):
-            raise ProviderUnavailable("이 자료의 접근·표시·번역 권한을 확인하지 못했습니다.")
-        item = self.expression_for(term.word)
+    def _matched_lines(self, word: str, item: Expression | None, sense_matches: bool,
+                       limit: int) -> tuple[list[MatchedLine], str]:
+        """Default to reviewed frames only. Broader coverage requires a source-specific implementation."""
         if not item:
-            return []
+            return [], ""
         lines, checked_at = self.transcript.read()
-        if not _matches_sense(item, term.meaning):
-            return []
-        try:
-            limit = min(240, int(os.getenv("DRAMALOGUE_EXCERPT_MAX_CHARS") or "240"))
-        except ValueError as exc:
-            raise ProviderUnavailable("발췌 길이 설정을 확인해야 합니다.") from exc
+        if not sense_matches:
+            return [], checked_at
         results = []
         for cue in self.cues:
             if cue.frame not in item.frames:
                 continue
             text = lines[cue.frame]
-            match = match_expression(item, text, term.word)
+            match = match_expression(item, text, word)
             if match and len(text) <= limit:
-                results.append(Example(
-                    id=self.example_id(cue.frame), work_id=self.work_id, work_title=work["title"],
-                    original_title=work["original_title"], media_type=work["media_type"], countries=work["countries"],
-                    year=work.get("year"), episode=self.episode, episode_title=self.episode_title,
-                    language="en", kind="transcript", quote=text, segments=match.segments(text),
-                    match_type=match.match_type, meaning=term.meaning, explanation=cue.translation, context=cue.context,
-                    source_id=self.source_id, source_name=self.name,
-                    source_url=self.url, verified_at=checked_at, verification="source_verified", rights=rights,
-                ))
-        results.sort(key=lambda example: example.match_type != "exact")
-        return results[:5]
+                results.append(MatchedLine(cue.frame, text, match, True, cue))
+        results.sort(key=lambda line: line.match.match_type != "exact")
+        return results[:5], checked_at
+
+    def find_examples(self, work: dict, term: ConfirmedTerm, rights: Rights) -> list[Example]:
+        if not all(permitted(rights, action) for action in ("auto_access", "display_excerpt", "translate")):
+            raise ProviderUnavailable("이 자료의 접근·표시·번역 권한을 확인하지 못했습니다.")
+        item = self.expression_for(term.word)
+        sense_matches = item is not None and _matches_sense(item, term.meaning)
+        try:
+            limit = min(240, int(os.getenv("DRAMALOGUE_EXCERPT_MAX_CHARS") or "240"))
+        except ValueError as exc:
+            raise ProviderUnavailable("발췌 길이 설정을 확인해야 합니다.") from exc
+        lines, checked_at = self._matched_lines(term.word, item, sense_matches, limit)
+        return [
+            Example(
+                id=self.example_id(line.frame), work_id=self.work_id, work_title=work["title"],
+                original_title=work["original_title"], media_type=work["media_type"], countries=work["countries"],
+                year=work.get("year"), episode=self.episode, episode_title=self.episode_title,
+                language="en", kind="transcript", quote=line.text, segments=line.match.segments(line.text),
+                match_type=line.match.match_type, sense_verified=line.sense_verified,
+                meaning=term.meaning if line.sense_verified else "",
+                explanation=line.annotation.translation if line.annotation else "",
+                context=line.annotation.context if line.annotation else None,
+                source_id=self.source_id, source_name=self.name,
+                source_url=self.url, verified_at=checked_at, verification="source_verified", rights=rights,
+            )
+            for line in lines
+        ]

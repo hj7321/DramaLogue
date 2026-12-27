@@ -30,8 +30,9 @@ function exampleMarkdown(input:Example,index:number,t:Translate){
   return [
     '### '+t(e.supplement_type?'외부 보완 예문':'대사')+' '+(index+1)+' ('+language+' · '+kind+')',
     e.verification==='demo'?'**'+t('데모 데이터—실제 드라마 대사 아님')+'**':'',
+    e.sense_verified===false?'**'+t('원문 일치 · 뜻 미확인')+'**':'',
     e.quote?'> '+md(e.quote):t(e.retention_notice??'텍스트 보존 없음'),
-    t('뜻')+': '+md(e.explanation||e.meaning||t('보존되지 않음')),
+    e.sense_verified===false?'':t('뜻')+': '+md(e.explanation||e.meaning||t('보존되지 않음')),
     t('출처')+': '+title+original+' — '+md(location(e,t)),
     t('자료 언어/유형')+': '+language+' / '+kind,
     t('제공자')+': '+md(t(e.source_name)),
@@ -101,7 +102,8 @@ export function vocabularyCSV(entries:VocabularyEntry[],locale:UiLanguage='ko'){
     }
     for(const example of entry.examples){
       const e=sanitizeExample(example,true);
-      rows.push([...prefix,t(e.supplement_type??'선택 작품'),e.quote,e.explanation,t(e.work_title),e.original_title,location(e,t),t(kindName[e.kind]??e.kind),t(e.source_name),e.source_url,e.context??t('장면 맥락 정보 없음'),t(e.verification==='demo'?'데모 데이터—실제 드라마 대사 아님':'실제'),...review,t(e.retention_notice??''),...credits,t(e.rights.note),e.rights.evidence_url??'']);
+      const section=e.sense_verified===false?'원문 일치 · 뜻 미확인':e.supplement_type??'선택 작품';
+      rows.push([...prefix,t(section),e.quote,e.explanation,t(e.work_title),e.original_title,location(e,t),t(kindName[e.kind]??e.kind),t(e.source_name),e.source_url,e.context??t('장면 맥락 정보 없음'),t(e.verification==='demo'?'데모 데이터—실제 드라마 대사 아님':'실제'),...review,t(e.retention_notice??''),...credits,t(e.rights.note),e.rights.evidence_url??'']);
     }
   }
   return '\uFEFF'+rows.map(row=>row.map(csvCell).join(',')).join('\r\n');

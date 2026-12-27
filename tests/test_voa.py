@@ -3,6 +3,7 @@
 from dataclasses import replace
 from hashlib import sha256
 import os
+import re
 
 from fastapi.testclient import TestClient
 import httpx
@@ -26,10 +27,18 @@ def lookup(word, meaning, **opts):
     return response.json()
 
 
+def stub_dialogue(monkeypatch, source, dialogue):
+    def lookup_lines(word, item, limit):
+        return voa.match_dialogue(dialogue, source.cues, word, item, limit), "2026-12-27T01:00:00Z"
+
+    monkeypatch.setattr(source.transcript, "lookup", lookup_lines)
+
+
 @pytest.fixture
 def lesson(monkeypatch):
     # Synthetic data only. The real lesson is never written to the test suite.
     rows = [f"Pete: Test turn {n}." for n in range(1, 10)]
+    rows[2] = "Pete: I picked up a bright yellow umbrella."
     rows[3] = "Anna: We could meet at the cafe."
     rows[4] = "Anna: Or meet after class."
     rows[8] = "Anna: A new map."
@@ -45,6 +54,7 @@ def lesson(monkeypatch):
         replace(cue, digest=sha256(rows[int(cue.frame[-2:]) - 1].encode()).hexdigest()) for cue in voa.CUES
     ))
     monkeypatch.setattr(voa, "transcript", voa.OfficialLesson())
+    monkeypatch.setattr(voa.time, "sleep", lambda _: None)
     calls = []
 
     def fetch(url):
@@ -129,16 +139,17 @@ def test_level2_catalog_reviewed_senses_and_no_cross_level_fetch(lesson, monkeyp
     rows = CLIENT.post("/api/meanings", json={**BASE, **opts, "words": ["hurry", "nice to meet you"]}).json()["items"]
     assert rows[0]["candidates"][0]["source_url"] == last.url
     assert rows[1]["candidates"][0]["source_url"] == voa.URL
-    assert lookup("hurry", "서두름", work_ids=[work_id])["status"] == "no_results"
     assert not calls
+    stub_dialogue(monkeypatch, voa.source(1, work_id=work_id), {"l1-01": "An unrelated line."})
+    assert lookup("hurry", "서두름", work_ids=[work_id])["status"] == "no_results"
     frame = last.expression_for("hurry").frames[0]
-    monkeypatch.setattr(last.transcript, "read", lambda: ({frame: "I am in a hurry."}, "2026-12-27T01:00:00Z"))
+    stub_dialogue(monkeypatch, last, {frame: "I am in a hurry."})
     result = lookup("hurry", "서두름", **opts)
     example, = result["selected_examples"]
     assert result["searched_work_ids"] == opts["work_ids"]
     assert example["work_id"] == work_id and example["episode"] == 30 and example["source_url"] == last.url
     assert not example["rights"]["persist_text"] and not example["rights"]["export_text"]
-    assert not calls
+    assert calls == [voa.ROBOTS, voa.URL]
 
 
 @pytest.mark.parametrize("episode", [0, 31, 52, "1", True, None, 1.5])
@@ -159,13 +170,14 @@ def test_lesson_specific_meanings_links_and_isolation(lesson, monkeypatch):
     assert rows[0]["candidates"][0]["source_url"] == last.url
     assert rows[0]["candidates"][0]["definition"] == "전하다"
     assert not any(c["source_url"] == voa.URL for row in rows for c in row["candidates"])
+    stub_dialogue(monkeypatch, last, {"l52-01": "An unrelated line."})
     assert lookup("meet", "만나다", voa_episode=52)["status"] == "no_results"
     assert not calls
 
-    def unavailable():
+    def unavailable(*args):
         raise ProviderUnavailable("unavailable")
 
-    monkeypatch.setattr(last.transcript, "read", unavailable)
+    monkeypatch.setattr(last.transcript, "lookup", unavailable)
     result = lookup("share", "전하다", voa_episode=52)
     assert result["status"] == "error" and not result["selected_examples"]
     assert [link["url"] for link in result["links"]] == [last.url]
@@ -173,9 +185,7 @@ def test_lesson_specific_meanings_links_and_isolation(lesson, monkeypatch):
 
 
 def test_mobile_contraction_keeps_the_original_highlight(monkeypatch):
-    monkeypatch.setattr(voa.transcript, "read", lambda: (
-        {"l1-05": "After lunch, let's try that again!"}, "2026-12-26T12:00:00Z"
-    ))
+    stub_dialogue(monkeypatch, voa.source(), {"l1-05": "After lunch, let's try that again!"})
     result = lookup("Let’s try that again", "다시 해 봐요")
     example, = result["selected_examples"]
     assert example["match_type"] == "exact"
@@ -185,7 +195,7 @@ def test_mobile_contraction_keeps_the_original_highlight(monkeypatch):
 def test_sense_restrictions_and_private_cache(lesson):
     calls, _ = lesson
     assert lookup("unlisted", "기타")["status"] == "no_results"
-    assert not calls
+    assert calls == [voa.ROBOTS, voa.URL]
     result = lookup("meet", "만나다")
     assert result["status"] == "complete" and result["searched_work_ids"] == [voa.WORK_ID]
     assert len(result["selected_examples"]) == 2
@@ -195,9 +205,72 @@ def test_sense_restrictions_and_private_cache(lesson):
         assert ex["source_url"] == voa.URL and ex["source_id"] == voa.SOURCE_ID
         assert not ex["rights"]["persist_text"] and not ex["rights"]["export_text"]
         assert ex["rights"]["retain_url"] and [s["text"] for s in ex["segments"] if s["match"]] == ["meet"]
-    assert lookup("meet", "요구를 충족하다")["status"] == "no_results"
+        assert ex["sense_verified"] and ex["meaning"] == "만나다"
+    assert lookup("meet", "마주치다")["selected_examples"][0]["meaning"] == "마주치다"
+    assert calls == [voa.ROBOTS, voa.URL, voa.URL]
+    different = lookup("meet", "요구를 충족하다")["selected_examples"]
+    assert different and all(not ex["sense_verified"] and not ex["meaning"] for ex in different)
     assert lookup("well", "우물")["selected_examples"] == []
+
+
+def test_unlisted_word_and_phrase_in_unannotated_turn(lesson):
+    calls, _ = lesson
+    term = {"id": "u", "word": "umbrella", "meaning": "우산", "confirmed": False}
+    assert CLIENT.post("/api/search", json={**BASE, "term": term}).status_code == 422
+    assert not calls
+    for word, meaning, highlight in [("UMBRELLA", "우산", "umbrella"), ("pick up", "집어 들다", "picked up")]:
+        result = lookup(word, meaning)
+        assert result["status"] == "complete" and result["meaning"] == meaning
+        example, = result["selected_examples"]
+        assert example["verification"] == "source_verified" and not example["sense_verified"]
+        assert not example["meaning"] and not example["explanation"] and example["context"] is None
+        assert [s["text"] for s in example["segments"] if s["match"]] == [highlight]
+        assert not example["rights"]["persist_text"] and not example["rights"]["export_text"]
+        assert example["source_url"] == voa.URL
+    assert lookup("outside", "밖")["status"] == "no_results"
+    assert lookup("Pete", "이름")["status"] == "no_results"  # Speaker label only.
+    assert len(lookup("turn", "순서")["selected_examples"]) == 5
+
+
+def test_new_word_in_an_annotated_line_keeps_only_evidenced_translation(lesson, monkeypatch):
+    example, = lookup("cafe", "카페")["selected_examples"]
+    assert not example["sense_verified"] and not example["meaning"]
+    assert example["explanation"] and example["context"]
+    monkeypatch.setenv("DRAMALOGUE_EXCERPT_MAX_CHARS", "9")
+    clipped, = lookup("cafe", "카페")["selected_examples"]
+    assert "cafe" in clipped["quote"] and len(clipped["quote"]) <= 9
+    assert not clipped["explanation"] and not clipped["context"]
+
+
+def test_full_dialogue_cache_expires_without_retaining_unmatched_rows(lesson, monkeypatch):
+    calls, _ = lesson
+    first = lookup("umbrella", "우산")
+    assert first["selected_examples"] and lookup("umbrella", "다른 뜻")["selected_examples"] == first["selected_examples"]
+    reader = voa.transcript
+    assert "umbrella" not in repr(reader._verified) and "Test turn 7" not in repr(reader._last_search)
     assert calls == [voa.ROBOTS, voa.URL]
+    monkeypatch.setattr(reader, "_valid_until", 0)
+    monkeypatch.setattr(voa, "_fetch", lambda url: "<html>Maintenance</html>")
+    expired = lookup("umbrella", "우산")
+    assert expired["status"] == "error" and not expired["selected_examples"] and reader._last_search is None
+
+
+def test_cross_level_reviewed_senses_outrank_five_text_hits(monkeypatch):
+    first = voa.source(1, work_id=voa.LEVEL2_WORK_ID)
+    second = voa.source(1)
+    stub_dialogue(monkeypatch, first, {f"l1-{n}": f"We meet on day {n}." for n in range(20, 26)})
+    stub_dialogue(monkeypatch, second, {"l1-03": "Meet us!", "l1-04": "We could meet at the cafe."})
+    examples = lookup("meet", "만나다", work_ids=[first.work_id, second.work_id])["selected_examples"]
+    assert len(examples) == 5
+    assert examples[0]["sense_verified"] and examples[0]["work_id"] == second.work_id
+    assert all(not hit["sense_verified"] and hit["work_id"] == first.work_id for hit in examples[1:])
+
+
+def test_dialogue_dedup_prefers_the_reviewed_turn():
+    source = voa.source()
+    lines = {"l1-03": "Meet us.", "l1-04": "Meet us.", "l1-07": "We meet here."}
+    hits = voa.match_dialogue(lines, source.cues, "meet", source.expression_for("meet"), 240)
+    assert [(hit.frame, hit.sense_verified) for hit in hits] == [("l1-04", True), ("l1-07", False)]
 
 
 @pytest.mark.parametrize("original,changed", [
@@ -290,7 +363,10 @@ def test_combined_evidence_and_failure_isolation(lesson, monkeypatch):
 
 
 @pytest.mark.skipif(os.getenv("VOA_LIVE_TEST") != "1", reason="opt-in VOA Learning English check")
-def test_live_lesson_all_reviewed_expressions():
+def test_live_lesson_all_reviewed_expressions(monkeypatch):
+    # Verify many terms against the same live response, without repeated requests.
+    page = voa.transcript.gate.fetch(voa.URL)
+    monkeypatch.setattr(voa.transcript.gate, "fetch", lambda url: {voa.URL: page}[url])
     dictionary = LocalDictionaryProvider("en")
     for level, count in (("low", 13), ("medium", 2), ("high", 0)):
         data = CLIENT.post("/api/recommendations", json={**BASE, "difficulty": level}).json()
@@ -303,7 +379,7 @@ def test_live_lesson_all_reviewed_expressions():
             first = choices[0]["candidates"][0]
             assert first["id"] == item["dictionary_candidate_id"], word
             for meaning in {first["definition"], item["meaning"]}:
-                examples = lookup(word, meaning)["selected_examples"]
+                examples = [ex for ex in lookup(word, meaning)["selected_examples"] if ex["sense_verified"]]
                 assert {ex["id"] for ex in examples} == {voa.source().example_id(f) for f in approved.frames}, word
                 assert all(ex["source_url"] == voa.URL and ex["context"] and ex["explanation"] for ex in examples)
 
@@ -312,11 +388,15 @@ def test_live_lesson_all_reviewed_expressions():
 @pytest.mark.parametrize("work_id,episode", [
     (work_id, episode) for work_id, level in voa.LEVELS.items() for episode in voa.SERIES[level]
 ])
-def test_live_episode(work_id, episode):
+def test_live_episode(work_id, episode, monkeypatch):
     from backend.adapters.reviewed import match_expression
 
     source = voa.source(episode, work_id=work_id)
-    lines, _ = source.transcript.read()
+    page = source.transcript.gate.fetch(source.url)
+    monkeypatch.setattr(source.transcript.gate, "fetch", lambda url: {source.url: page}[url])
+    lines, dialogue = voa.verify_conversation(page, episode, voa.LEVELS[work_id])
+    print(f"level={voa.LEVELS[work_id]} episode={episode} turns={len(dialogue)}")
+    assert all(dialogue.get(frame) == text for frame, text in lines.items()), (work_id, episode)
     errors = []
     for item in source.expressions:
         if source.expression_for(item.word) != item:
@@ -338,7 +418,22 @@ def test_live_episode(work_id, episode):
     assert choice["id"] == sample["dictionary_candidate_id"]
     result = lookup(sample["word"], choice["definition"], **opts)
     assert result["status"] == "complete" and result["selected_examples"]
+    assert result["selected_examples"][0]["sense_verified"]
     for ex in result["selected_examples"]:
         assert ex["episode"] == episode and ex["episode_title"] == source.episode_title
-        assert ex["source_url"] == source.url and ex["context"] and ex["explanation"]
-        assert ex["quote"] in lines.values() and any(seg["match"] for seg in ex["segments"])
+        assert ex["source_url"] == source.url and any(seg["match"] for seg in ex["segments"])
+        if ex["sense_verified"]:
+            assert ex["context"] and ex["explanation"] and ex["quote"] in lines.values()
+    # Pick actual words and phrases from the page, without splitting "I'm" into "m".
+    word = r"[A-Za-z]+(?:['’‘][A-Za-z]+)*"
+    for pattern in (word, f"{word} {word}"):
+        probe = next(
+            value for frame in sorted(dialogue, key=lambda f: f in lines)
+            for value in re.findall(rf"(?<![\w'’‘]){pattern}(?![\w'’‘])", dialogue[frame])
+            if source.expression_for(value) is None
+        )
+        hits = lookup(probe, "직접 입력한 뜻", **opts)["selected_examples"]
+        assert 1 <= len(hits) <= 5 and not any(hit["sense_verified"] for hit in hits)
+        assert any(probe.lower() in hit["quote"].lower() for hit in hits)
+        assert all(hit["source_url"] == source.url and len(hit["quote"]) <= 240 for hit in hits)
+        assert all(any(hit["quote"] in line for line in dialogue.values()) for hit in hits)

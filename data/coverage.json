@@ -2,18 +2,18 @@
   {
     "source_id": "voa-learning-english",
     "scope": "Let's Learn English - Level 1 · Lessons 1–52",
-    "status": "partial",
+    "status": "complete_for_scope",
     "imported_count": 52,
-    "checked_at": "2026-12-27T00:49:46Z",
-    "note": "52개 회차를 연결했습니다. 각 회차의 검토된 표현만 제공합니다."
+    "checked_at": "2026-12-27T11:49:36Z",
+    "note": "52개 회차를 연결했습니다. 각 회차의 공식 대화문 전체를 검색합니다."
   },
   {
     "source_id": "voa-learning-english",
     "scope": "Let's Learn English - Level 2 · Lessons 1–30",
-    "status": "partial",
+    "status": "complete_for_scope",
     "imported_count": 30,
-    "checked_at": "2026-12-27T01:31:34Z",
-    "note": "30개 회차를 연결했습니다. 각 회차의 검토된 표현만 제공합니다."
+    "checked_at": "2026-12-27T11:49:36Z",
+    "note": "30개 회차를 연결했습니다. 각 회차의 공식 대화문 전체를 검색합니다."
   },
   {
     "source_id": "sita-official",

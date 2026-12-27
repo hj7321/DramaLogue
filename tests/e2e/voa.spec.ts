@@ -32,6 +32,8 @@ test('VOA is discoverable in the real catalog and offers reviewed meanings befor
   await expect(card.locator('.work-source-links a')).toHaveAttribute('href', 'https://learningenglish.voanews.com/p/5644.html');
   await card.locator('.work-selection').click();
   await expect(page.locator('.selected-section')).toContainText('meet');
+  await expect(page.locator('.word-entry')).toContainText('공식 대화문 전체에서 단어와 숙어');
+  await expect(page.locator('.expression-entry')).toContainText('추천 목록에는 뜻을 검토한 표현만');
   await page.getByLabel('학습할 단어', {exact: true}).fill('meet, nice to meet you');
   const lookup = page.waitForRequest('**/api/meanings');
   await page.getByRole('button', {name: '단어별 뜻 확인하기'}).click();
@@ -47,6 +49,7 @@ test('VOA is discoverable in the real catalog and offers reviewed meanings befor
   await page.getByRole('combobox', {name: /Interface language/}).selectOption('en');
   await expect(card).toContainText('English transcripts · 52 episodes');
   await expect(card).toContainText('English learning series');
+  await expect(page.locator('.word-entry')).toContainText('full official dialogue');
   await expect(terms.last().locator('.dictionary-credit')).toContainText('Meaning in context');
   await card.locator('.work-selection').click();
   await expect(terms.last().locator('.dictionary-credit').filter({hasText: 'Meaning in context'})).toHaveCount(0);
@@ -54,7 +57,8 @@ test('VOA is discoverable in the real catalog and offers reviewed meanings befor
   await expect(page.getByRole('combobox', {name: 'Media type'})).toHaveValue('');
   await page.getByRole('button', {name: /Sources/}).first().click();
   await expect(page.locator('.connection-row').filter({hasText: 'VOA Learning English'})).toHaveText([
-    /Level 1.*All 52 episodes.*\d+ spoken lines/, /Level 2.*All 30 episodes.*\d+ spoken lines/,
+    /Level 1.*All 52 episodes.*Full dialogue search.*\d+ spoken lines reviewed/,
+    /Level 2.*All 30 episodes.*Full dialogue search.*\d+ spoken lines reviewed/,
   ]);
 });
 
@@ -140,6 +144,44 @@ test('VOA levels keep independent episode choices across reordering, filtering, 
 
 test.describe('Official VOA series', () => {
   for (const course of [
+    {level: 1, term: 'Pete', meaning: '피트', url: lesson},
+    {level: 2, term: 'back to work', meaning: '다시 일하러',
+      url: 'https://learningenglish.voanews.com/a/lets-learn-english-level-2-lesson1/3960391.html'},
+  ] as const) test(`Level ${course.level} finds a typed expression outside the recommendations`, async ({page}) => {
+    test.skip(process.env.VOA_LIVE_TEST !== '1', 'Opt in to official VOA pages');
+    test.setTimeout(90_000);
+    const card = await findSeries(page, course.level);
+    await card.locator('.work-selection').click();
+    await page.getByLabel('학습할 단어', {exact: true}).fill(course.term);
+    await page.getByRole('button', {name: '단어별 뜻 확인하기'}).click();
+    await page.getByRole('button', {name: '뜻 직접 입력'}).click();
+    await page.getByLabel(course.term + '의 뜻', {exact: true}).fill(course.meaning);
+    await page.getByRole('button', {name: '이 뜻으로 확인'}).click();
+    await page.getByRole('button', {name: '확정한 뜻으로 검색하기'}).click();
+    const dialog = page.getByRole('dialog', {name: '검색 결과', exact: true});
+    const examples = dialog.locator('.example-card');
+    const first = examples.first();
+    await expect(first.locator('mark').first()).toHaveText(course.term, {ignoreCase: true, timeout: 40_000});
+    await expect(first.locator('.source-link')).toHaveAttribute('href', course.url);
+    await expect(first.locator('.example-badges')).toContainText('원문 일치 · 뜻 미확인');
+    await expect(dialog.locator('.context-meaning')).toHaveCount(0);
+    await expect(dialog.locator('.subtle-count')).toContainText('개 검색 결과');
+    expect(await examples.count()).toBeLessThanOrEqual(5);
+    await first.getByRole('button', {name: '단어·뜻과 출처 저장'}).click();
+    await expect(first.getByRole('button', {name: '단어·뜻과 출처 저장됨'})).toBeDisabled();
+    await dialog.getByRole('button', {name: '닫기'}).click();
+    await page.reload();
+    await page.getByRole('navigation').getByRole('button', {name: /나만의 단어장/}).click();
+    await page.getByRole('button', {name: '상세 펼치기'}).click();
+    const entry = page.locator('.vocabulary-entry');
+    await expect(entry).toContainText(course.meaning);
+    await expect(entry.locator('.source-link')).toHaveAttribute('href', course.url);
+    await expect(entry.locator('blockquote, .example-explanation, .example-context, .context-meaning')).toHaveCount(0);
+    await page.getByRole('combobox', {name: /Interface language/}).selectOption('en');
+    await expect(entry).toContainText('Text match · Meaning unverified');
+  });
+
+  for (const course of [
     {level: 1, episode: 52, field: 'voa_episode', label: '52화 · Taking Chances', choice: 'share — 전하다', word: 'share',
       url: 'https://learningenglish.voanews.com/a/lets-learn-english-lesson-52-taking-chances/3805454.html'},
     {level: 2, episode: 30, field: 'voa_level2_episode', label: '30화 · Dream a Little Dream', choice: 'hurry — 서두름',
@@ -197,11 +239,14 @@ test.describe('Official VOA series', () => {
     await submit.click();
     const dialog = page.getByRole('dialog', {name: '검색 결과', exact: true});
     const examples = dialog.locator('.example-card');
-    await expect(examples).toHaveCount(2, {timeout: 40_000});
-    await expect(examples.locator('mark')).toHaveText([/^nice to meet you$/i, /^nice to meet you$/i]);
+    const verified = examples.filter({has: page.locator('.context-meaning')});
+    await expect(verified).toHaveCount(2, {timeout: 40_000});
+    await expect(verified.locator('mark')).toHaveText([/^nice to meet you$/i, /^nice to meet you$/i]);
+    const count = await examples.count();
+    expect(count).toBeLessThanOrEqual(5);
     await expect(dialog).toContainText('애나');
     await expect(dialog).toContainText('피트');
-    const first = examples.first();
+    const first = verified.first();
     await expect(first.locator('.example-source')).toContainText('1화 · Welcome!');
     await expect(first.locator('.source-link')).toHaveAttribute('href', lesson);
     await first.getByRole('button', {name: '단어·뜻과 출처 저장'}).click();
@@ -212,7 +257,8 @@ test.describe('Official VOA series', () => {
     await nav.getByRole('button', {name: /학습장/}).click();
     await page.locator('.history-open').click();
     const history = page.getByRole('dialog', {name: '학습장 검색 기록'});
-    await expect(history.locator('.example-card')).toHaveCount(2);
+    await expect(history.locator('.example-card')).toHaveCount(count);
+    await expect(history.locator('.example-badges').filter({hasText: '원문 일치 · 뜻 미확인'})).toHaveCount(count - 2);
     await expect(history.locator('blockquote, .example-explanation, .example-context')).toHaveCount(0);
     await expect(history.locator('.retention-message').first()).toContainText('단어와 뜻, 출처만');
     await history.getByRole('button', {name: '닫기'}).click();
