@@ -1,7 +1,8 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import english from './locales/en.json';
 import englishSources from './locales/source-en.json';
-import type { UiLanguage, Work } from './types';
+import {isVoa} from './selection';
+import type { TextAsset, UiLanguage, Work } from './types';
 
 const englishMessages: Record<string, string> = {...englishSources, ...english};
 const preferenceKey = 'dramalogue.ui';
@@ -54,4 +55,18 @@ export function useLocale() { return useContext(LocaleContext); }
 
 export function workName(work: Pick<Work, 'title' | 'original_title' | 'is_demo'>, locale: UiLanguage) {
   return locale === 'en' && work.is_demo && work.original_title ? work.original_title : work.title;
+}
+
+export function episodeLabel(asset: Pick<TextAsset, 'season' | 'episode' | 'episode_title'>, t: Translate) {
+  return [
+    asset.season != null && t('시즌 {0}', asset.season),
+    asset.episode != null && t('{0}화', asset.episode),
+    asset.episode_title,
+  ].filter(Boolean).join(' · ');
+}
+
+export function selectedWorkName(work: Work, locale: UiLanguage) {
+  const title = workName(work, locale);
+  const lesson = isVoa(work) && work.assets?.[0];
+  return lesson ? `${title} · ${episodeLabel(lesson, translator(locale))}` : title;
 }

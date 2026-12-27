@@ -1,0 +1,13 @@
+{
+  "episode": 26,
+  "heading": "Lesson 26: This Game Is Fun!",
+  "digest": "1677d84ddde8a7c9155931efac1820d517618efd906e681eae91ad26a3c4612a",
+  "cues": [
+    {"row":5,"digest":"1d2878a9af78eced4116ac98806da2a6984708a9a77dd2de86388edb9a38c86c","translation":"그건 몰랐어요. 정말 아름다운 기념관이네요.","context":"애나가 새로 알게 된 이야기에 반응하며 기념관을 둘러봐요.","terms":[["i didn't know that","그건 몰랐어요","low","그런 줄 몰랐어요","그건 몰랐어"],["beautiful","아름다운","low","아름답다","예쁜"],["memorial","기념관","medium","기념물"]]},
+    {"row":6,"digest":"5d0c6bdbc7cdb038737e765d515f8453ae2840130e1d1465466ed6857753db47","translation":"여긴 링컨 기념관이에요! 상징물은 어디 있죠?","context":"애나가 링컨 기념관에서 게임 속 상징물을 찾아요.","terms":[["symbol","상징물","medium","상징"]]},
+    {"row":11,"digest":"88bbf1ea0ccd84b44135f99c4a8652386ddee6b0c2be4377da587de04c7eba99","translation":"미안해요. 어, 당신이네요! 이번엔 제가 더 조심해야겠어요.","context":"애나가 상대를 알아보고 이번에는 자신이 조심해야겠다고 해요.","terms":[["sorry","미안해요","low","미안하다","죄송해요"],["careful","조심하는","low","주의 깊은","조심스러운"]]},
+    {"row":13,"digest":"6a798e61d8a55d753814e249828bfcf4d686c8142d1e486c5df1c98a2ab725fd","translation":"이 게임 정말 재미있네요. 그런데 이름이 뭐예요?","context":"애나가 게임 이야기를 하다가 상대의 이름을 물어요.","terms":[["game","게임","low","놀이"],["what's your name","이름이 뭐예요","low","이름이 뭔가요","성함이 어떻게 되세요"]]},
+    {"row":20,"digest":"97325efaf09d6aeba91fb7b75946d54f6b713925176eb8777cbe7b4390f231dc","translation":"저도요. 그런데 흰머리수리는 찾았어요?","context":"댄이 애나의 말에 맞장구를 치고 게임 진행 상황을 물어요.","terms":[["me too","저도요","low","나도","저도"],["find","찾다","low","찾아내다"]]},
+    {"row":25,"digest":"c27ec1c1e38bad46c64a216233bc1b23cd12f29f9ad502f6383538d80dde46ca","translation":"이 게임 덕분에 대통령들에 대해 많이 배웠어요. 하지만 좀 더 조심해야겠어요. 다음에 또 만나요…!","context":"애나가 게임으로 배운 점을 이야기하며 작별 인사를 해요.","terms":[["ought to","~해야 한다","medium","해야 하다","~하는 게 좋다"],["until next time","다음에 또 만나요","low","다음에 봐요","다음에 또 봐요"]]}
+  ]
+}

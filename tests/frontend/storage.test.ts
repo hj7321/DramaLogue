@@ -19,7 +19,7 @@ describe('Independent learning records',()=>{
     await saveSession(value);
     expect((await listSessions())[0].terms[0].meaning_source).toEqual(meaningSource);
     const input={language:'en' as const,word:'light',meaning:'빛',example,meaning_source:meaningSource};
-    await saveVocabularyExample(input);await saveVocabularyExample(input);await deleteSession(value.id);
+    await saveVocabularyExample(input);await saveVocabularyExample({...input,meaning_source:{...meaningSource,kind:'dictionary'}});await deleteSession(value.id);
     const entries=await listVocabulary();expect(entries[0].meaning_sources).toEqual([meaningSource]);
     expect(entries[0].examples[0].quote).toBe(example.quote);
   });

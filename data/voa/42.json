@@ -1,0 +1,13 @@
+{
+  "episode": 42,
+  "heading": "Lesson 42: I Was Minding My Own Business",
+  "digest": "0d05bb247532650515cd415aacaa7ac167e58949d24243cbc4bb632deadd25f8",
+  "cues": [
+    {"row":5,"digest":"96f48a3621a2e66999de420a0e27c335c551eee7e8e7ca3ff760d32daa0667a6","translation":"애나, 뭘 봤고 팔은 어떻게 된 거죠?","context":"가이가 애나에게 목격한 일과 팔 상태를 물어요.","terms":[["arm","팔","low"],["happen","일어나다","low","발생하다"],["what happened","무슨 일이 있었나요","low"]]},
+    {"row":6,"digest":"2059dcbe7ce1eed9ee70d271b0f9e13f142c93aa72c6ca5bf2c5453f187f7a5f","translation":"가이, 전 제 일만 하고 있었어요. 보세요, 저기서 일하거든요.","context":"애나가 자기 일에만 집중하고 있었다고 설명해요.","terms":[["minding my own business","내 일만 하고 있는","high","남의 일에 참견하지 않는"],["over there","저기","low","저쪽에"]]},
+    {"row":14,"digest":"fb3e424b01ad3dcf351b557b7129838d2077361fc98bfd2682882e1620812503","translation":"보세요. 전 너무 멀리 있었고 제 우산도 없었어요.","context":"애나가 당시 상황과 우산이 없었다는 점을 설명해요.","terms":[["far away","멀리","low","멀리 떨어진"],["umbrella","우산","low"]]},
+    {"row":22,"digest":"8b353cba951f1304a2b2dbbf4e4a8e4e17d99e37e8cd7f3d1fe9cc471bf31433","translation":"강도들이 버스에 탔어요. 그래서 전 버스를 뒤쫓아 달렸어요.","context":"애나가 강도들을 쫓은 과정을 말해요.","terms":[["got on","탔다","medium","올라탔다"],["ran after","뒤쫓았다","medium","뒤따라 달렸다"],["bus","버스","low"]]},
+    {"row":25,"digest":"97cc20ee9f49ec04d9dd0c28aaf0856b371c858eedc1303231ebc536856972e5","translation":"아니요. 제가 바닥에 누워 있을 때 누군가 제 팔을 밟았어요!","context":"애나가 바닥에 누워 있을 때 생긴 일을 설명해요.","terms":[["ground","바닥","low","땅"],["stepped on","밟았다","medium"],["someone","누군가","low"]]},
+    {"row":37,"digest":"52358e51a9ef5f4f7bdb7f17dff57328b71656e13161d2b2fdba5e5d76814b55","translation":"전 정말 배가 고팠고 봉지가 걸려 있었어요. 그래서 어쩔 수 없이…","context":"애나가 과자 봉지가 걸린 상황을 이야기하다 말을 멈춰요.","terms":[["hungry","배고픈","low","배고프다"],["stuck","걸린","medium","끼인"]]}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "episode": 3,
+  "heading": "Lesson 3: I'm Here!",
+  "digest": "b9bb385ac1ee9d5197f1e7f593ad430eebe385f2a70e0a8eff6966beebaaab18",
+  "cues": [
+    {"row":3,"digest":"13e88778ac5717e466d4eeab20b4c5f8e438160ab6e63b1c9b70ab1e174d7d67","translation":"여보세요. 마샤 맞아요? 저 애나예요.","context":"애나가 전화를 받은 사람이 마샤인지 확인하고 자기 이름을 말해요.","terms":[["hello","여보세요","low"],["is this","~ 맞으세요","low","~ 맞아요"]]},
+    {"row":4,"digest":"d08c58badc2258d6710c56ccb0ed55f610eb2d9141d7926446c50528d538e00d","translation":"죄송한데요. 전화 잘못 거셨어요.","context":"전화를 받은 남자가 애나에게 번호가 잘못됐다고 알려 줘요.","terms":[["sorry","미안한","low","죄송한","미안하다"],["wrong number","잘못된 전화번호","low","잘못된 번호"],["you have the wrong number","전화 잘못 거셨어요","medium","전화를 잘못 거셨습니다"]]},
+    {"row":11,"digest":"664f4caf3bdd63d8be9bfda63c17a0a607b2d30e85a1d5ec827657542e701276","translation":"네, 마샤. 저녁을 만들고 싶어요.","context":"애나가 마샤에게 저녁 식사를 직접 준비하고 싶다고 말해요.","terms":[["cook","요리하다","low","음식을 만들다"],["dinner","저녁 식사","low","저녁","저녁밥"],["want to","~하고 싶다","low","하고 싶다"]]},
+    {"row":12,"digest":"21de1fbf1ef2645c0a93c15550536ed903bb84f6b82d4fd739f27a8d1d8226ac","translation":"뭐라고요? 애나? 애나 맞아요?","context":"마샤가 상대방의 말을 되묻고 애나인지 확인해요.","terms":[["excuse me","뭐라고요","medium","다시 말씀해 주시겠어요"],["is that you","당신 맞아요","medium","너야","너 맞아"]]},
+    {"row":15,"digest":"adde3f1973c1f12fa6c153d5bbdca29687c524784adff1e48d2ccd64430e5f06","translation":"슈퍼마켓을 찾고 싶어요.","context":"애나가 어디에 가고 싶은지 마샤에게 말해요.","terms":[["find","찾다","low","찾아내다"],["supermarket","슈퍼마켓","low","슈퍼","마트"]]}
+  ]
+}

@@ -1,6 +1,6 @@
 # DramaLogue 출처와 범위
 
-원문 출처 조사는 2026-11-17, 현재 메타데이터 수입 결과 정리는 2026-11-24 기준입니다. 공개 열람 가능성과 앱의 검색·표시·번역·영구 보존 권리를 별도로 판단합니다. 원문 대사 공급원은 승인되지 않았으며, 출처 레지스트리의 미확인 권한은 해당 행위를 차단합니다.
+초기 원문 출처 조사는 2026-11-17, Wikidata 수입 결과 정리는 2026-11-24 기준입니다. 2026-12-27 기준으로 [VOA Learning English 전 52화](#voa-learning-english)와 [《Sita Sings the Blues》](implementation-contract.md#첫-영화로-검색부터-단어장까지-검증)의 공식 영어 대사 일부를 연결했습니다. 공개 열람 가능성과 앱의 검색·표시·번역·영구 보존 권리를 별도로 판단합니다. 출처 레지스트리에서 확인하지 못한 행위는 차단합니다.
 
 ## 현재 연결된 메타데이터
 
@@ -22,7 +22,7 @@
 | 한국 한국어 영화 | 400 | 2페이지, 부분 |
 | 한국 한국어 TV 시리즈 | 400 | 2페이지, 부분 |
 
-질의 범위 간 중복을 Wikidata ID로 합친 목록은 3,265개이며, 2026-11-23 조사에서 이미 확인한 공개 메타데이터 3개(길모어 걸스 2000, 가십걸 2007/2021)를 별도 발견 목록에 등록해 **총 3,268개**입니다. 사용자가 언급한 두 작품의 한국어 별칭은 사용자 요청을 근거로 표시하며, Wikidata에 한국어 표기가 있었다고 주장하지 않습니다. 영화 1,544개·애니메이션 시리즈 401개·일반 TV 시리즈 1,323개입니다. 원어 필드는 영어 1,546개·일본어 905개·한국어 795개·복수/미확인 22개입니다. 일반 TV만으로 실사라고 추정하지 않습니다.
+질의 범위 간 중복을 Wikidata ID로 합친 목록은 3,265개입니다. 별도 발견 목록에 길모어 걸스(2000), 가십걸(2007/2021), 《Sita Sings the Blues》를 추가해 **Wikidata 작품은 총 3,269개**입니다. 길모어 걸스와 가십걸의 한국어 별칭은 사용자 요청을 근거로 표시합니다. 영화 1,545개·애니메이션 시리즈 401개·일반 TV 시리즈 1,323개입니다. 원어 필드는 영어 1,547개·일본어 905개·한국어 795개·복수/미확인 22개입니다. 일반 TV만으로 실사라고 추정하지 않습니다. VOA 학습 시리즈 1편은 별도 출처로 집계합니다.
 
 수입 자체는 2026-11-23 완료했고 전체 색인이 아닌 질의별 2페이지입니다. 2026-11-24 추가 공식 API 조회에는 서버 부하 및 HTTP 403 자동 접근 제한이 발생했습니다. 명시적 제한 확인 뒤 다른 호스트·User-Agent·접근 경로로 우회하지 않았습니다. 온라인 제목 검색의 정상·실패·부분 응답 처리는 격리 테스트로 검증하지만 실제 제공자 성공을 주장하지 않습니다.
 
@@ -61,6 +61,16 @@
 
 [Forever Dreaming 정책](https://transcripts.foreverdreaming.org/copyright)은 링크 안내를 허용하면서 수집·색인을 제한하고, 사이트가 TV 작품 권리를 보유하지 않는다고 설명합니다. 자료 링크만 앱에 연결하며 자동 본문 접근·번역·저장·AI 전송은 차단합니다. [서면 허가 문의 초안](permissions.md)을 참고하세요. 가십걸 2021년 판본에 2007년 색인을 연결하지 않습니다.
 
+### VOA Learning English
+
+[Let’s Learn English - Level 1](https://learningenglish.voanews.com/p/5644.html) 52개 회차를 하나의 영어 학습 시리즈로 등록했습니다. 공식 색인의 제목과 링크는 `data/voa-lessons.json`에 있습니다. 2026-12-27 기준 각 회차의 `Conversation`에서 검토한 대사 302줄과 중복을 제외한 단어 338개, 숙어·구문 233개를 지원합니다.
+
+- **원문 대조** — `backend/adapters/voa_page.py`에서 회차별 공식 URL과 제목, 대화 구역을 확인합니다. `voa.py`는 화자와 순서를 포함한 대화의 SHA-256과 선택한 발화별 SHA-256이 모두 일치할 때 해당 발화를 표시합니다. `voa_review.py`(1화)와 `data/voa/02.json`~`52.json`에는 검증값, 한국어 번역·해설, 학습 대상 표현과 뜻을 기록합니다. 영어 대화문 전문은 저장하지 않습니다. 영상과의 대조는 하지 않았습니다.
+- **요청과 재사용** — 작품·회차 선택과 뜻 후보 조회는 로컬 자료를 사용합니다. 추천과 대사 검색에서 [접근 정책](https://learningenglish.voanews.com/robots.txt)을 확인하고 선택한 회차의 공식 페이지에만 요청합니다. 프로세스별로 회차 요청을 최소 2초 간격으로 조절합니다. 정책 확인 결과는 최대 1시간, 회차별 검증된 발췌는 메모리에서 최대 60초 재사용합니다. 정책이나 원문이 변경되면 검증이 끝날 때까지 예문 제공을 중단합니다.
+- **조사 기록** — 조사 당시 일반 에이전트의 강의 목록·표본 세 회차·[공식 RSS](https://learningenglish.voanews.com/api/ziqiqil-vomx-tpemumqm) 경로에 차단 규칙은 없었습니다. RSS 응답의 첫 12,000바이트에서 회차 링크와 설명만 확인했습니다. 대사 내부를 검색하는 공식 API는 확인하지 못했습니다.
+- **출처와 제외 범위** — [재사용 안내](https://learningenglish.voanews.com/p/6861.html)와 [저작권 안내](https://learningenglish.voanews.com/p/6021.html)를 근거로 VOA 자체 제작 대화문만 사용합니다. VOA Learning English, learningenglish.voanews.com, 강의명과 회차 URL을 표시하고 한국어 번역 주체를 DramaLogue로 밝힙니다. 제3자 자료·로고·영상·음성·음악·플레이어 설명·연습 문제·단어 목록은 제외합니다.
+- **시범 운영 방침** — 검색 결과를 브라우저에 캐시하지 않습니다. 학습장·단어장과 복사·내보내기에는 표현, 확정한 뜻과 출처 링크만 남깁니다. 대사·번역·장면 맥락은 제외하며 외부 LLM에도 전송하지 않습니다. 범위를 확대할 때는 반복 접근, 저장 및 내보내기 조건을 `learningenglish@voanews.com`에 문의할 수 있습니다.
+
 ### SubsLikeScript (2026-11-28)
 
 사이트의 작품 검색에서 두 시리즈의 원작 방영 연도와 시즌 1 첫 회(Pilot) 목록을 확인했습니다. 앱에는 작품별 회차 색인 링크를 제공합니다. 개별 회차의 자막 언어와 대사 본문은 미검증 상태입니다. [길모어 걸스(2000) 회차 목록](https://subslikescript.com/series/Gilmore_Girls-238784) · [가십걸(2007) 회차 목록](https://subslikescript.com/series/Gossip_Girl-397442)
@@ -72,6 +82,6 @@
 - [OpenAI 웹 검색](https://developers.openai.com/api/docs/guides/tools-web-search): 후보 URL 발견용 선택 어댑터만 준비. 현재 앱의 실검색 경로는 비활성이고 키·계약·호출 한도를 설정하지 않았습니다. 출처 재사용 권리를 대체하지 않습니다.
 - [Brave 약관](https://api-dashboard.search.brave.com/app/documentation/general/terms-of-service): 기본 계약의 결과 저장 제한 때문에 기본 공급원에서 제외. URL 보존 권리도 따로 확인해야 합니다.
 - [KOBIS 약관](https://www.kobis.or.kr/kobisopenapi/homepg/board/findProvisionInfo.do): 기본 조건의 복제·저장·재전송 제한 때문에 영구 통합 목록에 사용하지 않습니다.
-- [Open English WordNet](https://github.com/globalwordnet/english-wordnet), [JMdict](https://www.edrdg.org/edrdg/licence.html), [한국어기초사전](https://krdict.korean.go.kr/kor/openApi/openApiRegister)은 실제 뜻 후보의 후속 연결 대상입니다. 현재 허가 자료를 배포·적재하지 않았으며 사전 후보는 데모에만 있습니다. 실제 모드에서 직접 뜻을 입력할 수 있습니다.
+- [Open English WordNet](https://github.com/globalwordnet/english-wordnet), [JMdict](https://www.edrdg.org/edrdg/licence.html), [한국어기초사전](https://krdict.korean.go.kr/kor/openApi/openApiRegister)은 후속 연결 대상입니다. 실제 모드에서는 한국어 위키낱말사전과 선택 작품의 문맥 풀이를 제공하며 직접 뜻을 입력할 수 있습니다.
 
 권리 정책은 수집일·출처 링크·이용 조건과 함께 유지합니다. 실제 서비스를 공개하기 전 출처별 계약·상업 이용·지역·기간·파생 번역·사용자 내보내기 조건에 대한 검토가 필요합니다.

@@ -1,0 +1,13 @@
+{
+  "episode": 46,
+  "heading": "Lesson 46: May I Borrow That?",
+  "digest": "e6f92fe111728f28596e148e91f4fbb6635dcd52091ef83aa6dbc6e69a6e1edb",
+  "cues": [
+    {"row":10,"digest":"e0ae2c20c986eadbf6f2d70b45668ddee7910dfa34abed079025b12110b3ff2e","translation":"아멜리아, 스테이플러 좀 빌려도 될까요?","context":"애나가 아멜리아에게 사무용품을 빌려 달라고 해요.","terms":[["borrow","빌리다","low"],["stapler","스테이플러","medium"],["may i","해도 될까요","low"]]},
+    {"row":4,"digest":"0fe33227022e95249495c49e00c68c134f8d6f9004670d8218cdbaf9f33a66ee","translation":"오늘 밤에 우리 이 식당에서 만날 거야.","context":"마샤가 저녁 약속 장소를 알려 줘요.","terms":[["restaurant","식당","low"],["tonight","오늘 밤","low"],["meet","만나다","low"]]},
+    {"row":6,"digest":"75a45cdfe188811cc70978b4371f0776d00abb6f1e906c7283577557ee7c0f8d","translation":"오늘 내 생일이야. 오늘 저녁 일곱 시에 축하하기로 했잖아. 잊었어?","context":"마샤가 애나에게 생일 약속을 상기시켜요.","terms":[["birthday","생일","low"],["celebrate","축하하다","low"],["forget","잊다","low"]]},
+    {"row":7,"digest":"df2ff7bf0d009a1219dfeae50cd18bf5fca7ce7c9f04e6067a33a45d96ff442e","translation":"미안해, 마샤! 나 가야 해! 나중에 봐!","context":"애나가 급히 작별 인사를 건네요.","terms":[["i gotta go","나 가야 해","medium"],["see you later","나중에 봐","low"]]},
+    {"row":17,"digest":"2ce147646ebb0de7da9109e9c8da8896425edfa56ea383dcebab342366eb2c6a","translation":"가위 좀 빌려도 될까요? 방해해서 미안해요.","context":"애나가 양해를 구하며 가위를 빌려 달라고 해요.","terms":[["scissors","가위","low"],["sorry to bother you","방해해서 미안해요","medium","방해해서 죄송해요"]]},
+    {"row":19,"digest":"01f1d21eb7bc562de1e88848f16cf2266b0e4494be9e53870e1a6a4797ded35a","translation":"와, 저거 날카롭네요. 아주 조심할게요.","context":"애나가 날카로운 물건을 조심해서 다루겠다고 말해요.","terms":[["sharp","날카로운","low","날카롭다"],["careful","조심하는","low","조심스러운","조심하다"],["very careful","아주 조심하는","low","매우 조심하는"]]}
+  ]
+}

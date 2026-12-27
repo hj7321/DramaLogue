@@ -1,5 +1,5 @@
 import type {CatalogQuery,CatalogResponse,DiscoveryResponse,Language,MeaningItem,Mode,SearchRequest,SearchResult,SourcesResponse} from './types';
-import type {Difficulty,ExpressionKind,RecommendationResponse} from './types';
+import type {Difficulty,ExpressionKind,RecommendationResponse,SearchScope} from './types';
 async function requestResponse(path:string,init:RequestInit={}):Promise<Response>{
   const response=await fetch(path,{...init,headers:{'Content-Type':'application/json',...init.headers}});
   if(!response.ok){let message=`요청을 처리하지 못했습니다 (${response.status}).`;try{const body=await response.json();if(typeof body.detail==='string')message=body.detail;}catch{/* plain error response */}throw new Error(message);}
@@ -11,12 +11,14 @@ async function request<T>(path:string,init:RequestInit={}):Promise<T>{
 export function getCatalog(params:CatalogQuery,signal?:AbortSignal){const query=new URLSearchParams();Object.entries(params).forEach(([key,value])=>{if(value!==undefined&&value!=='')query.set(key,String(value))});return request<CatalogResponse>(`/api/catalog?${query}`,{signal});}
 export function getSources(){return request<SourcesResponse>('/api/sources');}
 export function discoverCatalog(q:string,language:Language,signal?:AbortSignal){return request<DiscoveryResponse>('/api/catalog/discover',{method:'POST',body:JSON.stringify({q,language}),signal});}
-export function getMeanings(language:Language,words:string[],mode:Mode,explanationLanguage:SearchRequest['explanation_language']='ko'){return request<{items:MeaningItem[]}>('/api/meanings',{method:'POST',body:JSON.stringify({language,words,mode,explanation_language:explanationLanguage})});}
+export function getMeanings(language:Language,words:string[],mode:Mode,explanationLanguage:SearchRequest['explanation_language']='ko',scope?:SearchScope){
+  return request<{items:MeaningItem[]}>('/api/meanings',{method:'POST',body:JSON.stringify({language,words,mode,explanation_language:explanationLanguage,...scope})});
+}
 const recentSearches = new Map<string, {expiresAt: number; result: SearchResult}>();
 
 export async function searchTerm(input: SearchRequest): Promise<SearchResult> {
   const {mode, language, explanation_language, work_ids, term} = input;
-  const key = JSON.stringify([mode, language, explanation_language, work_ids,
+  const key = JSON.stringify([mode, language, explanation_language, work_ids, input.voa_episode,
     term.word, term.meaning, term.meaning_source ?? null, term.confirmed]);
   const now = Date.now();
   for (const [entryKey, entry] of recentSearches) {
@@ -40,4 +42,4 @@ export async function searchTerm(input: SearchRequest): Promise<SearchResult> {
   }
   return result;
 }
-export function getRecommendations(input:{mode:Mode;language:Language;explanation_language?:SearchRequest['explanation_language'];work_ids:string[];difficulty:Difficulty;kind:ExpressionKind},signal?:AbortSignal){return request<RecommendationResponse>('/api/recommendations',{method:'POST',body:JSON.stringify(input),signal});}
+export function getRecommendations(input:SearchScope & {mode:Mode;language:Language;explanation_language?:SearchRequest['explanation_language'];difficulty:Difficulty;kind:ExpressionKind},signal?:AbortSignal){return request<RecommendationResponse>('/api/recommendations',{method:'POST',body:JSON.stringify(input),signal});}

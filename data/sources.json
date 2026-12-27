@@ -1,14 +1,37 @@
 [
   {
+    "id": "voa-learning-english",
+    "name": "VOA Learning English · Let's Learn English - Level 1",
+    "url": "https://learningenglish.voanews.com/p/5644.html",
+    "terms_url": "https://learningenglish.voanews.com/p/6861.html",
+    "robots_status": "52개 회차 공개 페이지 접근 정책 확인 · 정책 변경 시 중단",
+    "access_status": "Level 1 전체 52화의 대화 구역 확인",
+    "reuse_status": "VOA 자체 제작 텍스트 · 출처 표기 · 시범 연동은 출처만 보존",
+    "note": "공식 대화문에 한해 원문을 대조합니다. 제3자 자료, 영상, 음성, 연습 문제는 제외합니다.",
+    "checked_at": "2026-12-27T00:49:46Z",
+    "rights": {
+      "auto_access": true,
+      "display_excerpt": true,
+      "translate": true,
+      "send_to_llm": false,
+      "persist_text": false,
+      "retain_url": true,
+      "export_text": false,
+      "expires_at": null,
+      "evidence_url": "https://learningenglish.voanews.com/p/6861.html",
+      "note": "VOA Learning English · learningenglish.voanews.com · 영어 대화문 발췌 · 한국어 번역 DramaLogue · 시범 연동 중 대사 저장 제외"
+    }
+  },
+  {
     "id": "sita-official",
     "name": "Sita Sings the Blues · 제작자 공식 영어 전사",
     "url": "https://www.sitasingstheblues.com/press.html",
     "terms_url": "https://creativecommons.org/licenses/by-sa/3.0/",
     "robots_status": "공식 robots.txt 확인 · 모든 에이전트 요청 간격 10초. 변경 시 중단",
-    "access_status": "공식 TXT에서 검토한 영어 일반 대사 3줄",
+    "access_status": "공식 TXT에서 영어 일반 대사 일부 검토",
     "reuse_status": "전사와 한국어 번역 CC BY-SA 3.0 · 노래 제외",
     "note": "영화 자체의 CC0와 전사 파일의 CC BY-SA 3.0을 구분합니다. 가사·음악·포스터는 제공 범위에서 제외합니다.",
-    "checked_at": "2026-11-27T09:14:10Z",
+    "checked_at": "2026-12-26T05:21:04Z",
     "rights": {
       "auto_access": true,
       "display_excerpt": true,

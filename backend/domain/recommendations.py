@@ -5,7 +5,9 @@ initial provider therefore uses an editorial allowlist and verifies every item
 against either the official transcript or the selected demo source.
 """
 
-from backend.adapters import sita
+from backend.adapters.providers import ProviderUnavailable
+from backend.adapters.reviewed import match_expression
+from backend.adapters.transcripts import reviewed_sources
 from backend.adapters.vocabulary import CEFR_URL, FREQUENCY_URL, vocabulary_evidence
 from backend.domain.analyzers import analyzer_status, match_word
 from backend.domain.demo import DEMO_EXPRESSIONS, DEMO_NOTE, ENGLISH_DEMO_MEANINGS, SENSES, get_demo_lines
@@ -20,42 +22,57 @@ METHOD = {
     "source_urls": ["/api/demo/rights", CEFR_URL, FREQUENCY_URL],
 }
 
-SITA_LEVELS = {
-    "where": ("low", "kowikt:c5fa5fa32a80e48f653c", "장소를 물을 때 쓰는 표현이에요.", "짧은 위치 질문에서 뜻을 확인할 수 있어요."),
-    "remember": ("low", "kowikt:3fa277cabdb24d5a96e3", "날짜나 경험을 떠올릴 때 써요.", "기억에 대해 말하는 기본 동사예요."),
-    "hire": ("medium", "kowikt:8121c6abb613c488b75f", "일자리를 제안하거나 사람을 채용할 때 써요.", "사람을 고용하는 뜻과 물건을 빌리는 뜻을 구분해요."),
-}
-
 
 def _real_recommendations(request, works):
-    method = {**METHOD, "source_urls": [sita.URL, CEFR_URL, FREQUENCY_URL]}
-    items, checked, issues = [], [], []
+    providers = reviewed_sources(request.voa_episode)
+    urls, scopes, checked, issues = [], [], [], []
+    grouped = {}
     for work in works:
-        asset = sita.asset_for(work)
-        if not asset or not all(permitted(asset["rights"], key) for key in ("auto_access", "display_excerpt")):
+        source = providers.get(work["id"])
+        asset = source.asset_for(work) if source else None
+        if not source or not asset or not all(permitted(asset["rights"], key) for key in ("auto_access", "display_excerpt", "translate")):
             issues.append(f"{work['title']} · 이 작품에서 추천할 수 있는 표현 자료가 아직 없습니다.")
             continue
-        if not sita.configured():
+        if not source.configured:
             issues.append("공식 전사 요청 간격을 조율하는 서버 설정이 필요합니다.")
             continue
-        lines, _ = sita.transcript.read()
+        try:
+            lines, _ = source.transcript.read()
+        except ProviderUnavailable as exc:
+            if len(works) == 1:
+                raise
+            issues.append(str(exc))
+            continue
+        urls.append(source.url)
+        scopes.append(source.scope)
         checked.append(work["id"])
-        for cue in sita.CUES:
-            level, candidate_id, everyday, difficulty = SITA_LEVELS[cue.word]
-            if level != request.difficulty or request.kind == "idiom":
+        for expression in source.expressions:
+            if expression.level != request.difficulty or request.kind not in ("all", expression.kind):
                 continue
-            if match_word(lines[cue.frame], cue.word, "en"):
-                items.append({
-                    "id": f"sita-word-{cue.word}", "dictionary_candidate_id": candidate_id,
-                    "word": cue.word, "meaning": cue.meanings[0], "difficulty": level, "kind": "word",
-                    "everyday_reason": everyday, "difficulty_reason": difficulty,
-                    "evidence": [{"work_id": work["id"], "work_title": work["title"],
-                                  "source_url": asset["source_url"], "example_id": f"sita-en-{cue.frame}"}],
-                    **vocabulary_evidence(cue.word, "en", "word"),
-                })
+            evidence = [
+                {"work_id": work["id"], "work_title": work["title"], "source_url": asset["source_url"],
+                 "example_id": source.example_id(frame)}
+                for frame in expression.frames
+                if match_expression(expression, lines[frame], expression.word)
+            ]
+            if evidence:
+                key = (expression.word, expression.meanings[0], expression.kind)
+                if key in grouped:
+                    grouped[key]["evidence"].extend(evidence)
+                    continue
+                grouped[key] = {
+                    "id": source.reviewed_id(expression), "dictionary_candidate_id": source.preferred_id(expression),
+                    "word": expression.word, "meaning": expression.meanings[0],
+                    "difficulty": expression.level, "kind": expression.kind,
+                    "everyday_reason": expression.everyday, "difficulty_reason": expression.difficulty,
+                    "evidence": evidence,
+                    **vocabulary_evidence(expression.word, "en", expression.kind),
+                }
+    items = list(grouped.values())
+    method = {**METHOD, "source_urls": [*urls, CEFR_URL, FREQUENCY_URL]}
     return RecommendationResponse(
         is_demo=False, method=method, status="ready" if items else "empty" if checked else "blocked",
-        notice=sita.SCOPE if checked else "선택한 작품에서 추천할 수 있는 표현을 확인하지 못했어요.",
+        notice="\n".join(scopes) if checked else "선택한 작품에서 추천할 수 있는 표현을 확인하지 못했어요.",
         items=items, issues=issues,
         coverage={"eligible_count": len(items), "returned_count": len(items), "work_ids": checked},
     )

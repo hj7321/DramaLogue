@@ -1,0 +1,12 @@
+{
+  "episode": 22,
+  "heading": "Lesson 22: Next Summer...",
+  "digest": "80f70d7500be530cfe6d86de4a728d98fe993bf4631b2b3823c11b4fc8136190",
+  "cues": [
+    {"row":3,"digest":"99d40d8ac733446f67c5ab05f3a89164acd3f41f2a6000b7fef24814003b494d","translation":"여름휴가 이야기를 하고 싶어요.","context":"애나가 여름휴가를 화제로 꺼내요.","terms":[["talk about","~에 대해 이야기하다","low","~에 관해 말하다"],["summer vacation","여름휴가","low","여름 휴가"]]},
+    {"row":4,"digest":"16fd6f736496f40ce6a9f37022bbcbac1161117b414c62b8ee8b898fd010b6b1","translation":"재미있겠네요! 이번 여름에 휴가 가세요?","context":"어밀리아가 애나에게 올여름 휴가 계획을 물어요.","terms":[["fun","재미있는","low","재미있다","즐거운"],["this summer","이번 여름","low","올여름"]]},
+    {"row":5,"digest":"df4b261f082c06208e90814053723ff9850a62250cd31647a8db87e2c0840cf4","translation":"아니요. 이번 여름은 너무 바빠요.","context":"애나가 올해 여름휴가를 가기 어려운 이유를 말해요.","terms":[["busy","바쁜","low","바쁘다"],["too busy","너무 바쁜","low","너무 바쁘다"]]},
+    {"row":7,"digest":"9a49d23dea9cd8d63bc942cd2182f0221cbdbff2e19897e46cde0ce8e38edf65","translation":"괜찮아요. 내년 여름에 휴가를 가면 되죠. 이 프로그램도 정말 재미있을 거예요!","context":"애나가 휴가는 내년으로 미루고 프로그램을 기대해요.","terms":[["go on vacation","휴가를 가다","low","휴가를 떠나다"],["next summer","내년 여름","low","다음 여름"],["a lot of fun","정말 재미있는","medium","아주 재미있다","아주 재미있는 일"]]},
+    {"row":21,"digest":"618828fc12a2053bcc71e84d2096dedc3211ba47d442952db1d448949c1e6be0","translation":"애나, 저는 캠핑을 가면 하이킹이랑 낚시를 즐겨요.","context":"어밀리아가 캠핑을 가서 주로 무엇을 하는지 알려 줘요.","terms":[["go camping","캠핑을 가다","low","캠핑 가다"],["go hiking","하이킹을 가다","low","등산을 가다"],["fishing","낚시","low"]]}
+  ]
+}

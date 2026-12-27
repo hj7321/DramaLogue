@@ -1,6 +1,5 @@
-"""Verify a small, reviewed set of spoken English cues from the official transcript."""
+"""Verify a curated set of spoken English cues from the official transcript."""
 
-from dataclasses import dataclass
 from datetime import datetime, timezone
 from hashlib import sha256
 import os
@@ -13,9 +12,8 @@ from urllib.parse import urlsplit
 import httpx
 
 from backend.adapters.providers import ProviderUnavailable
-from backend.domain.analyzers import match_word, normalize
-from backend.domain.rights import permitted
-from backend.models import Example, Rights
+from backend.adapters.reviewed import ReviewedSource
+from backend.adapters.sita_review import CUES, EXPRESSIONS
 
 WORK_ID = "wd:Q739285"
 SOURCE_ID = "sita-official"
@@ -23,43 +21,10 @@ ORIGIN = "https://www.sitasingstheblues.com"
 URL = ORIGIN + "/transcript/Sita_transcription.txt"
 LICENSE = "https://creativecommons.org/licenses/by-sa/3.0/"
 USER_AGENT = "DramaLogue/0.1 (+https://github.com/hj7321/DramaLogue)"
-SCOPE = "검토한 일반 대사 3줄에서 hire(고용하다), where(어디), remember(기억하다)를 검색합니다."
+SCOPE = "공식 전사에서 검토한 단어와 숙어만 검색합니다. 추천 목록에서 지원하는 뜻을 확인하세요."
 COOLDOWN = 10
 RECHECK_INTERVAL_SECONDS = 60 * 60
-
-
-@dataclass(frozen=True)
-class Cue:
-    frame: str
-    digest: str
-    word: str
-    meanings: tuple[str, ...]
-    translation: str
-    context: str
-
-
-def asset_for(work: dict) -> dict | None:
-    if work["id"] != WORK_ID or work.get("original_language") != "en":
-        return None
-    return next((asset for asset in (work.get("assets") or [])
-                 if asset.get("source_id") == SOURCE_ID and asset.get("source_url") == URL
-                 and asset.get("language") == "en" and asset.get("kind") == "transcript"), None)
-
-
-# Frame labels identify a specific edition; they are not playback positions.
-# Each translation is by DramaLogue under CC BY-SA 3.0, as is the source TXT.
-CUES = (
-    Cue("01:06:45:08", "a1109034ba78fd9660e47dd61e8c3d8375796825f39a48f25219e6c34ff1dc4e",
-        "hire", ("고용하다", "채용하다", "사람을 고용하다", "(특히 美) (사람을) 고용하다"),
-        "릭이 날 고용하고 싶대! 지금 새 스튜디오에서 일하고 있대.",
-        "화자가 릭의 채용 의사를 전하며 새 스튜디오를 언급하고, 뒤이어 그곳이 어디인지 묻는 말이 나옵니다."),
-    Cue("01:06:50:16", "26dc5e5265eddbbce41e20d3fc0c594a8f2053f4e2ef1109a2327339a51f458d",
-        "where", ("어디", "어디에", "어디에서", "(의문대명사) 어디"), "거기가 어디야?",
-        "릭이 일하는 새 스튜디오 이야기가 나온 뒤, 그곳의 위치를 묻는 질문이 이어집니다."),
-    Cue("01:07:03:06", "dc91badf97723da931b0e1f917f695358c826e676e748fc8dba2018a0f705dfb",
-        "remember", ("기억하다", "상기하다", "(타) 기억하다, 상기하다"), "그게 몇 년이었는지 기억이 안 나…",
-        "화자가 지난 일을 떠올리며 정확한 연도가 기억나지 않는다고 말합니다."),
-)
+REVIEW_BYTES = 6400
 
 
 def configured() -> bool:
@@ -156,7 +121,7 @@ class OfficialTranscript:
                     if [rule for rule in rules if rule] != ["user-agent: *", "crawl-delay: 10"]:
                         raise ProviderUnavailable("공식 사이트의 자동 접근 정책이 변경되어 재확인이 필요합니다.")
                     self.policy_until = time.monotonic() + RECHECK_INTERVAL_SECONDS
-                prefix = _fetch_prefix(URL, 2048)
+                prefix = _fetch_prefix(URL, REVIEW_BYTES)
                 self.excerpts = verify_cues(prefix)
             except (httpx.HTTPError, sqlite3.Error, OSError, ValueError) as exc:
                 raise ProviderUnavailable("공식 전사를 확인할 수 없습니다. 잠시 후 다시 시도해 주세요.") from exc
@@ -187,28 +152,10 @@ def verify_cues(prefix: str) -> dict[str, str]:
 transcript = OfficialTranscript()
 
 
-def find_examples(work: dict, term, rights: Rights) -> list[Example]:
-    if not all(permitted(rights, action) for action in ("auto_access", "display_excerpt", "translate")):
-        raise ProviderUnavailable("이 자료의 접근·표시·번역 권한을 확인하지 못했습니다.")
-    lines, checked_at = transcript.read()
-    meaning = normalize(term.meaning).rstrip(".。").strip()
-    try:
-        limit = min(240, int(os.getenv("DRAMALOGUE_EXCERPT_MAX_CHARS") or "240"))
-    except ValueError as exc:
-        raise ProviderUnavailable("발췌 길이 설정을 확인해야 합니다.") from exc
-    results = []
-    for cue in CUES:
-        if meaning not in {normalize(value) for value in cue.meanings} or not match_word(cue.word, term.word, "en"):
-            continue
-        text = lines[cue.frame]
-        match = match_word(text, term.word, "en")
-        if match and len(text) <= limit:
-            results.append(Example(
-                id=f"sita-en-{cue.frame}", work_id=WORK_ID, work_title=work["title"],
-                original_title=work["original_title"], media_type="film", countries=work["countries"],
-                year=work["year"], language="en", kind="transcript", quote=text, segments=match.segments(text),
-                match_type=match.match_type, meaning=term.meaning, explanation=cue.translation, context=cue.context,
-                source_id=SOURCE_ID, source_name="Nina Paley · Sita Sings the Blues 공식 전사",
-                source_url=URL, verified_at=checked_at, verification="source_verified", rights=rights,
-            ))
-    return results
+def source() -> ReviewedSource:
+    return ReviewedSource(
+        key="sita", work_id=WORK_ID, source_id=SOURCE_ID,
+        name="Nina Paley · Sita Sings the Blues 공식 전사", link_title="Sita Sings the Blues · 공식 영어 전사",
+        url=URL, scope=SCOPE, meaning_license="CC BY-SA 3.0", meaning_license_url=LICENSE,
+        cues=CUES, expressions=EXPRESSIONS, transcript=transcript, configured=configured(),
+    )

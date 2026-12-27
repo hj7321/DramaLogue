@@ -1,0 +1,13 @@
+{
+  "episode": 43,
+  "heading": "Lesson 43: Time for Plan B",
+  "digest": "f3fd277cc3667117a0a556a9217f6bc95654c9f5704600cab4a6eb8e70c5760c",
+  "cues": [
+    {"row":14,"digest":"73aa839522d6c7f91a83699534234c8e75f7efbb9c952ddd8835aa364b8711cf","translation":"그러니까, 지갑을 잃어버려서 시내에서 꼼짝도 못 하고 있는데, 제가…","context":"애나가 지갑을 잃어버린 사정을 말해요.","terms":[["wallet","지갑","low"],["lose","잃어버리다","low"],["downtown","시내에","low","시내"],["stuck","꼼짝 못 하는","medium"]]},
+    {"row":2,"digest":"46d8ec1ed97eced5f5777ea9f1fe7c5abbd53843042b6c08437cf95d8d5a56ae","translation":"안 돼! 이것도 비었어! 애나, 이제 C 계획을 쓸 때야.","context":"애나가 다른 계획을 생각해요.","terms":[["empty","비어 있는","low","빈"],["plan","계획","low"]]},
+    {"row":7,"digest":"aba1827d3cc6b5cfd4344fbc01da8a0879e2346780feef1eefac3d2a73c9570c","translation":"괜찮아. 발표 잘해!","context":"애나가 상대의 발표를 응원해요.","terms":[["good luck","행운을 빌어","low","잘해"],["presentation","발표","low"]]},
+    {"row":11,"digest":"a83d13e7d34932c231a03e847b2ae8fd4a86ae6418c6627b80bb9ecc41b5464b","translation":"안녕, 애나. 잘 지내고 있어. 무슨 일이야?","context":"조너선이 근황을 전하며 용건을 물어요.","terms":[["what's up","무슨 일이야","low","무슨 일이에요"]]},
+    {"row":12,"digest":"85b26842f222c906a169cef2c6466bb06be348bc5960115c21cdfa01bde13cfb","translation":"저기, 혹시 돈 좀 줄 수 있을까 해서.","context":"애나가 조심스럽게 돈을 부탁해요.","terms":[["money","돈","low"],["i was wondering if","혹시 ~할 수 있을까 해서","high","혹시 ~인지 궁금해서"]]},
+    {"row":25,"digest":"3e1e6bd3263e3a18fc5509b1f84f9489d71a0dd1bfcb49c857f43b132580cf66","translation":"돈은 꼭 갚을게. 약속해.","context":"애나가 돈을 돌려주겠다고 다짐해요.","terms":[["pay you back","돈을 갚다","medium","갚다"],["promise","약속하다","low"]]}
+  ]
+}

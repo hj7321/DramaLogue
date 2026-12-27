@@ -1,0 +1,12 @@
+{
+  "episode": 48,
+  "heading": "Lesson 48: Have You Ever ...?",
+  "digest": "71d5c0d740d209614b6c9712bd30143b7b2a1654987030c1187caab97eb21b55",
+  "cues": [
+    {"row":9,"digest":"a0414358e0d39d2158dcc3818fc4a32687201745df49636a0e0639e0c4a3125d","translation":"저는 조각 정원이 좋아요. 정원에 있는 조각품을 본 적 있으세요? 정말 예술적이에요!","context":"애나가 조각 정원을 소개하며 방문 경험을 물어요.","terms":[["garden","정원","low"],["sculpture","조각품","medium","조각"],["have you ever","해 본 적 있나요","medium"]]},
+    {"row":10,"digest":"af642d859af312947007bc2d704ea63b1d5baf0ff2b7a5689f8a33ff7ef51371","translation":"조각품이 있는 정원은 한 번도 본 적 없어요! 제 목록에 적을게요!","context":"진이 처음 듣는 장소를 목록에 넣겠다고 해요.","terms":[["list","목록","low"],["on my list","내 목록에","low"],["write","적다","low","쓰다"]]},
+    {"row":15,"digest":"7bb78bc79b54207db5e0c9075cf4f3433c0e4f68bf10d891b30325fed1b83d3e","translation":"전 늘 식물을 좋아했어요. 그것도 목록에 적을게요! 와, 워싱턴 D.C.의 박물관들을 정말 잘 아시네요.","context":"진이 애나의 박물관 지식에 감탄해요.","terms":[["plant","식물","low"],["museum","박물관","low"],["always","항상","low","늘"]]},
+    {"row":16,"digest":"1937d6bba1e4547e2bbce47fa36fb1afa4d05b320216ee2a707f86d5c04c7443","translation":"음, 전 여기서 일 년 넘게 살았거든요.","context":"애나가 이곳에 얼마나 살았는지 알려 줘요.","terms":[["over a year","일 년 넘게","medium","1년 넘게"],["live","살다","low","거주하다"]]},
+    {"row":25,"digest":"c5addd025be7450c7f8d7cb120e3004874fc18752c26318100acf6f401736f04","translation":"동물원에서 재미있게 보내세요. 고마워요, 애나!","context":"진이 애나에게 즐거운 시간을 보내라고 인사해요.","terms":[["zoo","동물원","low"],["have fun","즐겁게 보내다","low","재미있게 보내다"]]}
+  ]
+}

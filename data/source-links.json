@@ -1,11 +1,20 @@
 {
+  "voa:lets-learn-english-level-1": [
+    {
+      "source_id": "voa-learning-english",
+      "title": "VOA Learning English · Let's Learn English - Level 1",
+      "url": "https://learningenglish.voanews.com/p/5644.html",
+      "note": "VOA Level 1에서 선택한 회차의 검토된 표현만 검색합니다. 시범 연동 중에는 단어와 뜻, 출처만 저장합니다.",
+      "checked_at": "2026-12-27T00:49:46Z"
+    }
+  ],
   "wd:Q739285": [
     {
       "source_id": "sita-official",
       "title": "제작자 공식 영어 대사 전사",
       "url": "https://www.sitasingstheblues.com/transcript/Sita_transcription.txt",
-      "note": "일반 대사 3줄 검토 · 전사와 한국어 번역 CC BY-SA 3.0",
-      "checked_at": "2026-11-27T09:14:10Z"
+      "note": "일반 대사 일부 검토 · 전사와 한국어 번역 CC BY-SA 3.0",
+      "checked_at": "2026-12-26T05:21:04Z"
     }
   ],
   "wd:Q193462": [

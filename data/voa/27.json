@@ -1,0 +1,13 @@
+{
+  "episode": 27,
+  "heading": "Lesson 27: I Can't Come In",
+  "digest": "18b15c07e3a0643bb66e0dc2cb6a64d6fa3879b76113f0298f7168fdbf49184e",
+  "cues": [
+    {"row":3,"digest":"7ae4d2682b1688b816afa0c465a55a052667a397cc092fd9bb3dd757120c1a02","translation":"위버 씨, 안녕하세요. 오늘 출근을 못 할 것 같아요.","context":"애나가 위버 씨에게 오늘 일하러 갈 수 없다고 알려요.","terms":[["come to work","출근하다","low","일하러 오다"],["today","오늘","low"]]},
+    {"row":9,"digest":"7597dbe595da5835d5fdf8b6084443fa277980cbd326f0e9d1dbadafe33dbf59","translation":"저런, 안됐네요. 저도 지난주에 아팠어요. 독감에 걸렸었죠.","context":"위버 씨가 애나를 걱정하며 자신도 얼마 전 아팠다고 해요.","terms":[["i'm sorry to hear that","안됐네요","medium","유감이에요","그런 소식을 들으니 안타깝네요"],["sick","아픈","low","아프다"],["last week","지난주","low","지난 주"],["flu","독감","low","인플루엔자"]]},
+    {"row":11,"digest":"680393c9a3f1d74b75d90ecc764d993d0d2909a8ac553ad37faa56894a097464","translation":"잠도 많이 자고 물도 많이 마셨어요. 다니는 병원은 있어요?","context":"위버 씨가 아플 때 어떻게 지냈는지 말한 뒤 평소에 진료받는 의사가 있는지 물어요.","terms":[["water","물","low"],["doctor","의사","low"]]},
+    {"row":13,"digest":"436dc031000e7abad8a7840122310f52b01f44cecab6f323ad837872e919c7e4","translation":"담당 의사에게 전화해 보세요. 그리고 푹 쉬어요!","context":"위버 씨가 애나에게 의사와 통화하고 충분히 쉬라고 권해요.","terms":[["call","전화하다","low","전화를 걸다"],["get lots of rest","푹 쉬다","medium","충분히 쉬다","충분한 휴식을 취하다"]]},
+    {"row":16,"digest":"7d05042fadc4f64d8a7ad80e2b25a67ac2abb5a843b3bc7706131bc22e25cc4e","translation":"여보세요. 베넷 의사입니다. 어떻게 도와드릴까요?","context":"베넷 의사가 전화를 받고 용건을 물어요.","terms":[["how can i help you","어떻게 도와드릴까요","low","무엇을 도와드릴까요"]]},
+    {"row":20,"digest":"aad639d04edf5939a5be530fd2535c2db599f1a3a07214974190b32ebb56c5ba","translation":"몇 가지 여쭤볼게요. 목이 아프세요?","context":"베넷 의사가 애나에게 어떤 증상이 있는지 물어요.","terms":[["sore throat","목의 통증","medium","목 아픔","인후통"]]}
+  ]
+}

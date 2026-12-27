@@ -1,0 +1,12 @@
+{
+  "episode": 28,
+  "heading": "Lesson 28: I Passed It!",
+  "digest": "05ddce3374010f7b0742d2578d5fe27aabea64714ea4000c8aa648976a8c14dd",
+  "cues": [
+    {"row":1,"digest":"ef5f71c9c653c7065dfd9a364bbcdb28610619a7fdd45c77a2b583d43f60d1ec","translation":"안녕하세요! 이게 뭔지 맞혀 보세요. 제 운전면허증이에요! 운전 시험에 합격했어요!","context":"애나가 운전 시험 합격 소식을 전해요.","terms":[["pass","합격하다","low","통과하다"],["driver's license","운전면허증","low"],["driving test","운전 시험","low"],["guess","맞히다","low","추측하다"]]},
+    {"row":15,"digest":"0d70040c30763089d4c3691bdb3e513ba0f710f8a106839ef732a472d320aede","translation":"조금 긴장돼요. 전 긴장하면 혼잣말을 해요.","context":"애나가 긴장했을 때의 습관을 말해요.","terms":[["nervous","긴장한","low","긴장되다"],["a little","조금","low"],["talk to myself","혼잣말하다","medium","혼잣말을 하다"]]},
+    {"row":24,"digest":"1112b7fb825780ed530675ea6cb4d6225eb1a1f52e2b442ea5241b0e10f6ee64","translation":"먼저 확인하세요! 도로에 차들이 있었어요.","context":"존이 도로에 있던 차들을 가리키며 주의를 줘요.","terms":[["first","먼저","low"],["street","도로","low","길"]]},
+    {"row":36,"digest":"8ea827f7022d388c0fbee5b190cca5816ad653115b35851d0cba55631966ac7b","translation":"맞아, 잘 안 됐지. 하지만 연습해서 두 번째에 합격했어!","context":"애나가 연습 끝에 다시 시험을 본 경험을 말해요.","terms":[["practice","연습하다","low"],["go well","잘되다","medium","잘 풀리다"],["second time","두 번째","low"]]},
+    {"row":41,"digest":"3c83ec8f0f0d40738cfa392dbbb73dcdfa6187ae36e42a792aae573534ed955b","translation":"네. 아니요. 몰랐어요. 여기서부터 걸어야겠네요!","context":"애나가 이제 걸어서 가야겠다고 말해요.","terms":[["walk","걷다","low"],["from here","여기서부터","low"],["i guess","아마 ~인 것 같다","medium"]]}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "episode": 23,
+  "heading": "Lesson 23: What Do You Want?",
+  "digest": "925ee23bb85f8f6e24b4dba9420196b5d087910c72b5d36d54aa678ef6dcc99a",
+  "cues": [
+    {"row":1,"digest":"bcb4d737010b5aaa0c180e38c1c4f9f3a769c0378c784f032c5e82a3e897ade2","translation":"워싱턴 D.C.에는 세계 각지의 맛있는 음식이 있어요.","context":"애나가 워싱턴에서 여러 나라의 음식을 맛볼 수 있다고 소개해요.","terms":[["food","음식","low","먹을 것"],["all over the world","전 세계에","medium","세계 곳곳에","전 세계","세계 각지"]]},
+    {"row":6,"digest":"b7dc227f01e0fd159e7874cbf3e503ae24d3ff22546e8905d2375bf487fddbc5","translation":"지금 몇 시죠?","context":"애나가 현재 시각을 물어요.","terms":[["what time","몇 시","low","몇 시에"],["now","지금","low","현재"]]},
+    {"row":13,"digest":"430186dc5acdf23b0587eb084b910572a31a47580d755d0cadc377bf42b79b37","translation":"푸드 트럭이라니… 멋지네요! 푸드 트럭이 뭐예요?","context":"애나가 반가워하다가 푸드 트럭이 뭔지 되물어요.","terms":[["food truck","푸드 트럭","low","푸드트럭","음식 판매 차량"]]},
+    {"row":26,"digest":"425a0a76e82e8b0e5aee5e16a9b1e4209741ed6014305fa25e6ac8f76cb755ca","translation":"아, 새우가 다 떨어졌군요. 좋아요, 그럼 소고기로 할게요.","context":"조너선이 새우가 다 팔려서 소고기로 주문을 바꿔요.","terms":[["out of","~이 다 떨어진","medium","~이 동난","다 떨어진","품절된"],["shrimp","새우","low"],["beef","소고기","low","쇠고기"]]},
+    {"row":37,"digest":"005b6224e1d3ef02ea542ecaad83d642e9619f6eb9c419b609c5574ebb843c48","translation":"위버 씨, 여기 거스름돈이요. 요리가 5달러라서요. 그래서 5달러 돌려드려요.","context":"애나가 음식값을 설명하며 위버 씨에게 남은 돈을 건네요.","terms":[["change","거스름돈","medium","거스름"],["dish","요리","low","음식"]]},
+    {"row":39,"digest":"81ec92d69c1c80ad1e7b4ee8d3eebf61397c7b5a2f3ca828dac4f0bc71f8c2b5","translation":"제가 먹고 있어요. 페루식 닭고기 요리가 정말 맛있어요! 좀 드셔 보세요!","context":"애나가 페루식 닭고기 맛을 칭찬하며 한입 권해요.","terms":[["delicious","맛있는","low","맛있다"],["try some","좀 드셔 보세요","low","좀 먹어 봐","조금 드셔 보세요"]]}
+  ]
+}

@@ -1,11 +1,19 @@
 [
   {
+    "source_id": "voa-learning-english",
+    "scope": "Let's Learn English - Level 1 · Lessons 1–52",
+    "status": "partial",
+    "imported_count": 52,
+    "checked_at": "2026-12-27T00:49:46Z",
+    "note": "52개 회차를 연결했습니다. 각 회차의 검토된 표현만 제공합니다."
+  },
+  {
     "source_id": "sita-official",
     "scope": "Sita Sings the Blues · 영어 전사",
     "status": "partial",
     "imported_count": 1,
-    "checked_at": "2026-11-27T09:14:10Z",
-    "note": "공식 전사 한 판본의 일반 대사 3줄과 검토한 뜻만 연결합니다."
+    "checked_at": "2026-12-26T05:21:04Z",
+    "note": "공식 전사 한 판본에서 검토한 일반 대사와 뜻만 연결합니다."
   },
   {
     "source_id": "subslikescript",

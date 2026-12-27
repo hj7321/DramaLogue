@@ -1,0 +1,13 @@
+{
+  "episode": 17,
+  "heading": "Lesson 17: Are You Free on Friday?",
+  "digest": "53ec7cbef275effaf25deef8cd4b69fc640930327ec9f7e39551b6f894dad1ce",
+  "cues": [
+    {"row":4,"digest":"cab304287c07a03398bccba7faa9265c71845bf0da53483e63f02311160025c1","translation":"늘 그렇듯 바쁘지. 있잖아, 나랑 영화 볼래?","context":"마샤가 애나에게 함께 영화를 보자고 해요.","terms":[["busy","바쁜","low","바쁘다"],["as usual","평소처럼","medium","늘 그렇듯"],["see a movie","영화를 보다","low"]]},
+    {"row":10,"digest":"39312fd78027ebd452dd396742808ae2fa1337fc5e20d159bb19465e2d0f4a1f","translation":"금요일 밤에 바빠?","context":"애나가 금요일 저녁 일정이 있는지 물어요.","terms":[["friday","금요일","low"],["night","밤","low"]]},
+    {"row":11,"digest":"3bd328cf013f1a2555c398cdafd5fb8a8c52805f5efa67913499820fa3500980","translation":"응. 금요일 밤에는 부모님을 뵈러 가거든.","context":"마샤가 금요일마다 하는 일을 말해요.","terms":[["visit","방문하다","low","찾아뵙다"],["parents","부모님","low"]]},
+    {"row":13,"digest":"a53aab692e84a626e5ddd8fae68191c18695053ea774c66f460831a106882020","translation":"항상 같이 저녁을 먹고 가끔 보드게임도 해.","context":"마샤가 부모님과 시간을 보내는 방법을 말해요.","terms":[["always","항상","low"],["sometimes","가끔","low"],["together","함께","low","같이"]]},
+    {"row":23,"digest":"a1a761f8dbec47c479cb6ec978479c9eb0d59d90dce14beeb921ae2cb3be0aff","translation":"아이들에게 우쿨렐레 연주하는 법을 가르칠 거야.","context":"애나가 아이들과 함께할 계획을 설명해요.","terms":[["teach","가르치다","low"],["how to","하는 법","medium","하는 방법"],["play","연주하다","low"]]},
+    {"row":28,"digest":"9417b2f1a02796a68d5997b06f389d387b104a718336eb1563e8689ec31109ab","translation":"토요일 오후잖아. 난 늘 이 시간에 볼일을 봐.","context":"마샤가 토요일 오후의 일과를 말해요.","terms":[["afternoon","오후","low"],["errand","볼일","medium","심부름"]]}
+  ]
+}

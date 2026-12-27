@@ -10,7 +10,11 @@ DramaLogue에서 작성한 소스 코드에는 루트의 [MIT License](../LICENS
 
 ## 포함된 데이터
 
-《Sita Sings the Blues》의 공식 영어 전사 발췌와 DramaLogue의 한국어 번역(어댑터에 포함된 세 줄 포함)은 CC BY-SA 3.0으로 제공합니다. 작품 제작자는 Nina Paley입니다. 원본 TXT의 고지를 근거로 발췌와 번역에 출처·라이선스·번역자 표시를 유지합니다. 노래와 가사는 연결 범위에서 제외합니다. [공식 전사 TXT](https://www.sitasingstheblues.com/transcript/Sita_transcription.txt) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) · [영화 자체의 CC0 고지와 음악 예외](https://www.sitasingstheblues.com/license.html)
+VOA Learning English(learningenglish.voanews.com)의 [Let's Learn English - Level 1 전 52화](https://learningenglish.voanews.com/p/5644.html)에서 VOA가 직접 제작한 영어 대화문 일부를 출처와 함께 표시합니다. [재사용 안내](https://learningenglish.voanews.com/p/6861.html)와 [저작권 안내](https://learningenglish.voanews.com/p/6021.html)를 참고했습니다. 제3자 자료와 로고·영상·음성·음악은 사용하지 않습니다.
+
+한국어 번역·장면 맥락은 DramaLogue가 작성했습니다. VOA 회차별 ‘작품 문맥 풀이’에는 DramaLogue의 MIT를, 사전 뜻에는 해당 사전의 라이선스를 표시합니다. [VOA 시범 운영 방침](sources.md#voa-learning-english)에 따라 학습장·단어장과 복사·내보내기에 표현, 확정한 뜻과 출처 링크만 남깁니다. 대사와 번역, 장면 맥락은 제외합니다.
+
+《Sita Sings the Blues》의 공식 영어 전사 발췌와 DramaLogue가 직접 작성한 한국어 번역·장면 맥락·작품 문맥 풀이는 CC BY-SA 3.0으로 제공합니다. 작품 제작자는 Nina Paley입니다. 원본 TXT의 고지를 근거로 발췌와 번역에 출처·라이선스·번역자 표시를 유지합니다. 검토한 대사 52줄의 번역 및 설명은 `backend/adapters/sita_review.py`에 있으며 사전 풀이에는 별도의 사전 라이선스를 적용합니다. 노래와 가사는 연결 범위에서 제외합니다. [공식 전사 TXT](https://www.sitasingstheblues.com/transcript/Sita_transcription.txt) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) · [영화 자체의 CC0 고지와 음악 예외](https://www.sitasingstheblues.com/license.html)
 
 | 자료 | 범위 | 근거 |
 |---|---|---|

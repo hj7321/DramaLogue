@@ -1,0 +1,13 @@
+{
+  "episode": 38,
+  "heading": "Lesson 38: She's My Best Friend!",
+  "digest": "206b8fd033a8579c26685675ebe9c21764e6a3e00640a0f709508048bdb4a26b",
+  "cues": [
+    {"row":8,"digest":"a27d6e1b1e25c4f21afdfbb570759d6b4ffe31e77196fe1805ccdc7b3589af31","translation":"애나, 네가 사는 아파트 건물 정말 좋다. 월세 비싸니?","context":"페넬로페가 애나의 주거비를 물어봐요.","terms":[["rent","월세","low","집세","임대료"],["expensive","비싼","low","비싸다"],["apartment building","아파트 건물","low"]]},
+    {"row":9,"digest":"2796e56482a3fb3aa6d62c221af45c39478e20ee9689c14ad77f45487bb87471","translation":"음, 난 룸메이트가 있어. 그래서 월세를 나눠 내.","context":"애나가 룸메이트와 집세를 분담한다고 해요.","terms":[["roommate","룸메이트","low"],["split the rent","월세를 나눠 내다","medium","집세를 나눠 내다"]]},
+    {"row":12,"digest":"95b537d36ae35ecf1b72508bc42a76dc3621fd009d3d85641153bef1e8f2ce3c","translation":"그런데 애나, 워싱턴 D.C.에서 친구 사귀기 어려워?","context":"페넬로페가 애나에게 새 친구를 만나기 쉬운지 물어요.","terms":[["make friends","친구를 사귀다","low","친구 사귀다"],["hard","어려운","low","어렵다"]]},
+    {"row":16,"digest":"c8ab7e505720646a1648708fc1c153586d167241f3fb6bbd336478073ffb2c04","translation":"친구들이 정말 좋은 사람들 같네! 그럼 네 일 얘기도 해 줘.","context":"페넬로페가 친구 이야기에서 직장 이야기로 화제를 바꿔요.","terms":[["job","일","low","직업"],["tell me about","에 관해 말해 줘","medium"]]},
+    {"row":20,"digest":"6887a0f70e9743c77954df81061b83ae0b16c81eb4b63e165b8d3c1e36d90663","translation":"알아. 지금 우리 고향은 예전 같지 않아. 네가 없잖아.","context":"페넬로페가 애나가 떠난 뒤 달라진 고향을 떠올려요.","terms":[["hometown","고향","low"],["the same","같은","low","똑같은"]]},
+    {"row":22,"digest":"ba03d7306728bccc50482d398de6fa7fff8df912cc2a8398a80bf019be465e20","translation":"애나, 난 우리 고향을 떠날 수 없어. 잊었나 본데, 나도 내 일을 사랑하거든.","context":"페넬로페가 고향을 떠날 수 없는 이유를 말해요.","terms":[["leave","떠나다","low"],["forget","잊다","low"]]}
+  ]
+}

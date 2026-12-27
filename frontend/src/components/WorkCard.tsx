@@ -1,6 +1,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { ArrowUpRight, Check, ChevronDown, Paintbrush, Plus } from 'lucide-react';
 import { useLocale, workName } from '../i18n';
+import { isVoa } from '../selection';
 import type { Work } from '../types';
 import { SafeLink, countriesLabel, languageNames, mediaNames, statusNames } from './Shared';
 
@@ -87,7 +88,8 @@ export default function WorkCard({ work, selected, onSelect, disabled }: Props) 
   const title = workName(work, locale);
   const countries = countriesLabel(work.countries, locale);
   const shortRegion = countriesLabel(work.countries.filter(code => !/^Q\d+$/.test(code)), locale);
-  const hasTranscript = work.assets?.some(asset => asset.kind === 'transcript' && asset.rights.display_excerpt);
+  const transcript = work.assets?.find(asset => asset.kind === 'transcript' && asset.rights.display_excerpt);
+  const lessonCount = isVoa(work) && transcript && work.verified_episode_count;
   return <article className={`work-card ${selected ? 'work-selected' : ''}`}>
     <div className="work-cover">
       <button className="work-selection" onClick={onSelect} disabled={disabled} aria-pressed={selected}
@@ -114,12 +116,13 @@ export default function WorkCard({ work, selected, onSelect, disabled }: Props) 
     </div>
     <details className="work-info">
       <summary>
-        <span className={hasTranscript || work.is_demo ? 'available' : ''}>
-          {hasTranscript ? t("영어 전사 · 일부 대사 확인") : t(statusNames[work.status] ?? work.status)}
+        <span className={transcript || work.is_demo ? 'available' : ''}>
+          {lessonCount ? t("영어 전사 · {0}개 회차", lessonCount) : transcript ? t("영어 전사 · 일부 대사 확인") : t(statusNames[work.status] ?? work.status)}
         </span>
         <ChevronDown size={14}/>
       </summary>
       <p><strong>{title}</strong></p>
+      {!!lessonCount && <p>{t("작품을 선택한 뒤 원하는 회차의 대화에서 표현을 찾아보세요.")}</p>}
       {work.original_title && work.original_title !== title && <p lang={work.original_language ?? undefined}>{work.original_title}</p>}
       <p>{work.year ?? t("연도 미확인")} · {countries}</p>
       <div className="work-source-row">

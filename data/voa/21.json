@@ -1,0 +1,13 @@
+{
+  "episode": 21,
+  "heading": "Lesson 21: Can You Come to the Party?",
+  "digest": "304265dc24b6825f487497f1fee72d6f68e9c524065047f8a26345ffe805000f",
+  "cues": [
+    {"row":4,"digest":"427a10d01587286bb6aae8ed76c7eec7111668215e316910641de3bc5875fa56","translation":"애나, 내 친구가 토요일에 파티를 열어. 나랑 같이 갈래?","context":"마샤가 애나에게 토요일 파티에 함께 가자고 해요.","terms":[["party","파티","low","모임"],["saturday","토요일","low"],["come with me","나와 함께 가다","low","나랑 같이 가다","나와 같이 가다"]]},
+    {"row":5,"digest":"05a3340c3540f1eecd20ac5427e8661a8c5bb98ac0809f9a06548c7c9fe99c52","translation":"미안해, 같이 못 가. 운전면허를 따야 하거든.","context":"애나가 운전면허 때문에 초대를 거절해요.","terms":[["sorry","미안해","low","미안하다","미안해요"],["have to","~해야 한다","low","해야 하다","해야 한다"]]},
+    {"row":8,"digest":"06495cec26d21d7f0c25e0635240844f0528ac4de9bcf9bf06bfe8025dbb7198","translation":"그런데 시험은 낮에 봐야 하잖아, 그렇지?","context":"마샤가 애나에게 운전면허 시험을 보는 시간대를 확인해요.","terms":[["take the test","시험을 보다","low","시험을 치르다"],["during the day","낮에","medium","낮 동안에","낮 동안"]]},
+    {"row":10,"digest":"30697227c9e7a5c618cfc6e59ca325dc6980e6f2bda492459d4e03a787a3e7df","translation":"파티는 밤에 열려.","context":"마샤가 시험 시간과 파티 시간이 다르다는 점을 짚어 줘요.","terms":[["at night","밤에","low","밤중에"]]},
+    {"row":12,"digest":"dc81d90db6a430e1590f0e5805f0eabcee4ed97dd3eaf4a59633318505a55278","translation":"잘됐다! 난 친구가 파티 준비하는 걸 도와야 해. 나 좀 도와줄래?","context":"마샤가 애나에게 파티 준비를 같이 하자고 부탁해요.","terms":[["help","돕다","low","도와주다"],["can you help me","도와줄래요","low","도와주실 수 있나요","나 좀 도와줄래"]]},
+    {"row":20,"digest":"85ace84898be40c7b20bfb7f1ac92110085cc4ddfe72821df1849b26cffc7917","translation":"애나, 그냥 음식을 가져오면 어떨까?","context":"마샤가 애나에게 가져올 것을 제안해요.","terms":[["bring","가져오다","low","가지고 오다"],["food","음식","low","먹을 것"]]}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "episode": 47,
+  "heading": "Lesson 47: How Can I help?",
+  "digest": "b51f50f5ca5516961adf3b6a2b1b99640fa02bf9886c79fc2ed8754c8ef79ae1",
+  "cues": [
+    {"row":1,"digest":"312ce776b44f96641c6d0e56f239192afa4caff711029fb2e5470e29de34553e","translation":"어! 안녕, 애나. 지금 내 차를 고치고 있어.","context":"피트가 애나에게 지금 하는 일을 알려 줘요.","terms":[["car","차","low","자동차"],["fix","고치다","low","수리하다"],["right now","바로 지금","low","지금"]]},
+    {"row":4,"digest":"47a966baa85e77a68a86d0f9dae463567004c92efed6ea5fbaf253b48378e138","translation":"뭘 도와줄까? 친구들을 좀 만나러 갈 생각이었어. 하지만 도움이 필요하면 내가 도울 수 있어. 난 돕는 걸 좋아하거든.","context":"애나가 친구를 만날 계획이 있었지만 피트를 도와주겠다고 나서요.","terms":[["how can i help","뭘 도와드릴까요","low","뭘 도와줄까"],["visit","찾아가다","low","방문하다"],["planning to","할 계획인","medium"]]},
+    {"row":5,"digest":"cab39e4586a7853b1ca2dfd0c42f4a567dc735fc50514a1abf9f764353a9da56","translation":"애나, 나 혼자 고칠 수 있어. 그래도 고마워.","context":"피트가 도움을 정중히 사양해요.","terms":[["myself","나 스스로","low","혼자"],["thanks","고마워","low"]]},
+    {"row":18,"digest":"8be30e91511e1f4190c2f9216a85a910298d37e31454e3dd6dd4851647c51582","translation":"좋아. 음, 내 공구를 가져올게. 금방 돌아올게!","context":"애나가 공구를 가지러 가며 기다려 달라는 뜻을 전해요.","terms":[["tool","공구","low","도구"],["in a flash","눈 깜짝할 사이에","medium","금방"]]},
+    {"row":31,"digest":"f02c28990de63342aa002d90bb95aeb77a8f35ded4b47205c37ffdb788310584","translation":"피트, 타이어를 발로 찬다고 도움이 되진 않아.","context":"애나가 피트의 행동을 보고 한마디 해요.","terms":[["tire","타이어","low"],["kick","발로 차다","low"]]},
+    {"row":34,"digest":"0ff6393ba54862bb3530a81f29031a5095855ea58490e875221c9abb5c333517","translation":"열쇠를 써, 애나. 열쇠를 돌려, 애나. 뭘 잊고 있는 거니, 애나?","context":"애나에게 열쇠를 돌려 보라는 말이 들려요.","terms":[["key","열쇠","low","키"],["turn","돌리다","low"]]}
+  ]
+}

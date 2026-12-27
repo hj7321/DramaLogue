@@ -1,0 +1,13 @@
+{
+  "episode": 2,
+  "heading": "Lesson 2: Hello, I'm Anna!",
+  "digest": "f35806a3100d88fb29da0683ab29203a42843e0383c7295183e624e8c944da3a",
+  "cues": [
+    {"row":1,"digest":"88d5a69a5b1b07a7066b3d0f35def127de3ccec3d285d3882d152dc598e3cd16","translation":"피트, 안녕! 같이 온 친구는 누구예요?","context":"조너선이 피트에게 인사를 건네고 친구가 누구인지 물어요.","terms":[["hey","안녕","low","안녕하세요"],["friend","친구","low"]]},
+    {"row":2,"digest":"6446059186f0e166ee46fd4e21fc49867036c21c1ddab1156034f11d3220888d","translation":"이쪽은 애나예요. 워싱턴 D.C.에 온 지 얼마 안 됐어요.","context":"피트가 조너선에게 애나를 소개해요.","terms":[["new to","~에 온 지 얼마 안 된","medium","~에 아직 낯선"]]},
+    {"row":8,"digest":"1599dec0a69b3d3df5f2b396dc0f406c48c4971cc9cb39bbc64d1da4e294faa3","translation":"저는 C2호에 살아요. 마샤가 제 룸메이트예요.","context":"애나가 자신이 사는 집과 함께 사는 사람을 알려 줘요.","terms":[["apartment","아파트","low"],["roommate","룸메이트","low","같이 사는 사람"]]},
+    {"row":10,"digest":"fd93f4ca729491f26b13bb2c15dee03701fac13e3d3db97eb776eacec866f4ca","translation":"그리고 저는 D7호에 살아요. 이제 가 봐야겠어요.","context":"피트가 자기 집 호수를 알려 주고 자리를 떠나야 한다고 말해요.","terms":[["have to","~해야 하다","low","해야 하다"],["i have to go","가 봐야겠어요","low","가야겠어요","가야 해요"]]},
+    {"row":12,"digest":"d5ca9dac93f7ee494833643e70f3edd34a8242169567bc7795581705772be2b7","translation":"직장에 있는 마샤에게 꼭 전화해요. 여기 도착했다고 알려 줘요.","context":"피트가 애나에게 마샤에게 전화하는 걸 잊지 말라고 당부해요.","terms":[["call","전화하다","low","전화를 걸다"],["remember to","잊지 않고 ~하다","medium","잊지 말고 ~하다"],["at work","직장에서","low","직장에","근무 중에"]]},
+    {"row":13,"digest":"b2eb58482fd6affb2690ae559e2ad6c5b6cddee0a12a3d6006e703a7f9fa9ee0","translation":"네, 고마워요, 피트. 만나서 반가워요!","context":"애나가 피트에게 고맙다고 하고 처음 만난 사람에게 인사해요.","terms":[["thanks","고마워요","low","감사합니다","고마워"],["nice to meet you","만나서 반가워요","low","만나서 반갑습니다","처음 뵙겠습니다"]]}
+  ]
+}

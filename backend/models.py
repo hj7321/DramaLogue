@@ -36,6 +36,8 @@ class TextAsset(ApiModel):
     season: int | None = None
     episode: int | None = None
     episode_title: str | None = None
+    sample_word: str | None = None
+    sample_meaning: str | None = None
     edition: str | None = None
     has_timecodes: bool = False
     accuracy: str
@@ -74,7 +76,7 @@ class Work(ApiModel):
     title: str
     original_title: str | None = None
     aliases: list[str] = Field(default_factory=list)
-    media_type: Literal["live_action_series", "tv_series", "anime_series", "film", "other"]
+    media_type: Literal["live_action_series", "tv_series", "anime_series", "educational_series", "film", "other"]
     countries: list[str] = Field(default_factory=list)
     original_language: Language | None = None
     text_languages: list[str] = Field(default_factory=list)
@@ -119,6 +121,7 @@ class Episode(ApiModel):
 
 
 class MeaningSource(ApiModel):
+    kind: Literal["dictionary", "reviewed"] = "dictionary"
     source: Annotated[str, StringConstraints(max_length=300)]
     source_url: Annotated[str, StringConstraints(max_length=2000)]
     license: Annotated[str, StringConstraints(max_length=200)]
@@ -145,6 +148,7 @@ class ConfirmedTerm(ApiModel):
 
 
 class LearningRequest(ApiModel):
+    voa_episode: int = Field(default=1, ge=1, le=52, strict=True)
     mode: Mode = "real"
     language: Language
     explanation_language: Literal["ko", "en"] = "ko"
@@ -171,6 +175,9 @@ class SearchRequest(LearningRequest):
 
 class MeaningRequest(LearningRequest):
     words: Annotated[list[Word], Field(min_length=1, max_length=10)]
+    work_ids: list[Annotated[str, StringConstraints(min_length=1, max_length=100)]] = Field(
+        default_factory=list, max_length=20
+    )
 
 
 Difficulty = Literal["low", "medium", "high"]

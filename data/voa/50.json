@@ -1,0 +1,13 @@
+{
+  "episode": 50,
+  "heading": "Lesson 50: Back to School",
+  "digest": "af73072f83db914377a77d3ce7b12efe29c76a864716399344cc7a863cfdd5d2",
+  "cues": [
+    {"row":12,"digest":"7a2e68a7294f034c59530b51676d074ce1173717b97398e2e785ca0ec158aa47","translation":"그런데 조지타운에서 공부한 지 얼마나 됐어요?","context":"애나가 상대방이 학교에 다닌 기간을 물어요.","terms":[["study","공부하다","low"],["how long","얼마나 오래","low","얼마나"]]},
+    {"row":11,"digest":"c7b574cfefd562d3cf0dfe4b00704812932e0daf7ff30b49c282a67051ec2fe9","translation":"아, 잠깐만요. 여분으로 가져온 걸 찾았어요! 휴, 하마터면 큰일 날 뻔했네요.","context":"애나가 여분을 찾고 안도해요.","terms":[["extra","여분의","low","추가의"],["that was close","아슬아슬했다","medium","큰일 날 뻔했다"]]},
+    {"row":14,"digest":"e9d17be3be57717d4dbb96aea707ce74c255b54170ca4515b3991703113184ea","translation":"좋네요. 있잖아요, 전 오래전부터 다시 학교에 다니고 싶었어요. 그래서 이렇게 왔죠!","context":"애나가 학교에 돌아오고 싶었던 마음을 전해요.","terms":[["go back to school","학교로 돌아가다","medium","다시 학교에 다니다"],["for a long time","오랫동안","low"]]},
+    {"row":15,"digest":"2d87d2ab38465dd7acbd2ebc46105baa32733030c6984284abeae381028e8d2a","translation":"좋은 학교를 고르셨네요. 전 여기서 정말 행복하게 지내고 있어요.","context":"앤드루가 자신의 학교 생활에 만족한다고 해요.","terms":[["pick","고르다","low","선택하다"],["happy","행복한","low"],["school","학교","low"]]},
+    {"row":16,"digest":"e367b669e53fee29123c309f30b31c3d361dd655a61b7699540c72fdc5a72a79","translation":"멋지네요. 전 몇 년째 직장 생활을 해 왔거든요. 그래서 학교로 돌아오려니 조금 긴장돼요.","context":"애나가 오랜만에 학교로 돌아와 긴장된다고 해요.","terms":[["nervous","긴장한","low","긴장되다"],["several","몇몇의","low","몇"]]},
+    {"row":17,"digest":"62aa32c3729b8546df32f2e939504790f6f5a7f2d2f44f00d5f56bfdd8c9cdc4","translation":"긴장하지 마세요. 집중하고 최선을 다하면 돼요!","context":"랜들이 긴장한 애나를 격려해요.","terms":[["pay attention","집중하다","medium","주의를 기울이다"],["do your best","최선을 다하다","low"]]}
+  ]
+}

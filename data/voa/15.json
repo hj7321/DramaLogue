@@ -1,0 +1,13 @@
+{
+  "episode": 15,
+  "heading": "Lesson 15: I Love People-Watching!",
+  "digest": "e658d85fabbc109abb4080de04f625161e3137c1528817c0dc527150dbd0ea4d",
+  "cues": [
+    {"row":4,"digest":"f061c47204486ad85e367c844ab4b20f43fe78a602cb86caa7ac21fbe3cad8cb","translation":"아니, 아직 시간 있어! 사람 구경 조금만 더 하자.","context":"애나가 사람들을 조금 더 구경하자고 해요.","terms":[["time","시간","low"],["a little more","조금 더","low"],["people-watch","사람 구경을 하다","medium"]]},
+    {"row":10,"digest":"6995ff67f1fc5fdc384659f2a53a1ef6fad6252082bb0caaf186035050224e2e","translation":"우리 일하러 돌아가야 해. 그런데 날씨도 좋고 사람 구경도 재미있잖아!","context":"애나가 일하러 돌아가야 하지만 더 머물고 싶은 이유를 말해요.","terms":[["weather","날씨","low"],["return to work","업무에 복귀하다","medium","일하러 돌아가다"],["people-watching","사람 구경","low"]]},
+    {"row":12,"digest":"931ef571c0c5ae1d4b64519e7048d01e23d8f8341999a135f3fd04785d5d7273","translation":"그럼 앉아! 사람들이 어떻게 다르고 또 같은지 보는 게 재미있어.","context":"애나가 함께 앉아 사람들을 구경하자고 권해요.","terms":[["have a seat","앉으세요","low","앉다"],["different","다른","low"],["same","같은","low"]]},
+    {"row":16,"digest":"e9f81fea1bf9eccf3e44b89734984f125fafb9684d8df05973eed0af40739dfc","translation":"애슐리, 넌 생머리야. 키아나랑 나는 곱슬머리고.","context":"애나가 세 사람의 머리카락 모양을 비교해요.","terms":[["straight hair","생머리","low","직모"],["curly hair","곱슬머리","low"],["hair","머리카락","low"]]},
+    {"row":37,"digest":"83909fb0017a9cd9b737fece6ce1d52701e4217e0ddc27839fa590587027f804","translation":"서두를 필요 없어. 나도 사람 구경하는 거 좋아해! 앉자!","context":"케이티가 서두르지 말고 같이 앉자고 해요.","terms":[["hurry","서두르다","low"],["no need to","할 필요가 없다","medium"]]},
+    {"row":41,"digest":"ac0fd05e2bb8de8cb36665b1fb39e023d5ed5543222c9899711b2606241464d0","translation":"워싱턴 D.C.에서 사람 구경하는 건 재미있어요. 시간 가는 줄도 모른다니까요!","context":"애나가 사람 구경에 푹 빠지는 즐거움을 전해요.","terms":[["forget","잊다","low"],["forget the time","시간 가는 줄 모르다","medium"]]}
+  ]
+}

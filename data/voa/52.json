@@ -1,0 +1,14 @@
+{
+  "episode": 52,
+  "heading": "Lesson 52: Taking Chances",
+  "digest": "3b5db7e32d9ac99dde9e0affe55820aa225f4bf61144b6c105c5327c7b8a08cd",
+  "cues": [
+    {"row":9,"digest":"030cf7dea9a437794f6d0c709390fa43627e71a0b3c88c79af015259ff4823fe","translation":"애나, 그 소식을 저희에게도 전해 주세요.","context":"켈리가 애나에게 새 소식을 들려 달라고 부탁해요.","terms":[["share","전하다","low","나누다","공유하다"],["news","소식","low","뉴스"]]},
+    {"row":4,"digest":"a2e642d411b889c8c0b2107c06518f0a17e0df382d31ce5f55940bf15a254011","translation":"감사합니다. 여기 초대해 주셔서 정말 감사해요.","context":"애나가 자신을 초대한 데 대해 감사 인사를 해요.","terms":[["thank you","감사합니다","low","고마워요"],["so much","정말","low","매우"]]},
+    {"row":5,"digest":"ef07b91de20e606032aea051740bbce8346917b8849ea16ad06213d600e30c9f","translation":"어서, 어서 앉으세요. 자, 제가 도와드릴게요.","context":"켈리가 애나에게 자리를 권하며 도와주겠다고 해요.","terms":[["sit down","앉다","low","앉으세요"],["help","돕다","low","도와주다"],["let me","제가 할게요","medium","제가 하게 해 주세요"]]},
+    {"row":10,"digest":"fefc1b136047bd480c2f06a02d526f95ea7590030078512fdbed47f88a202ff0","translation":"켈리, 저 영화 세 편에 출연하게 됐어요.","context":"애나가 앞으로 영화 세 편에서 연기할 예정이라고 밝혀요.","terms":[["act","연기하다","low","출연하다"],["movie","영화","low"]]},
+    {"row":13,"digest":"4cc8fad36b3bfb0b431400e72f8a8cfe9f7ebbea94fe7c23c76789169134000f","translation":"정말 잘됐네요! 제가 맞혀 볼게요. 세 편 다 나무 역할이죠!","context":"켈리가 애나가 영화에서 맡을 역할을 짐작해 봐요.","terms":[["let me guess","제가 맞혀 볼게요","medium","맞혀 볼게요"],["play","역을 맡다","medium","연기하다"],["tree","나무","low"]]},
+    {"row":16,"digest":"a59adde8b8dd8f74116e1034f435261d0bed1268ea26e8a44578dff94ebcf180","translation":"아니요. 영화들을 찍고 돌아올 거예요. 워싱턴 D.C.가 제 집이니까요.","context":"애나가 촬영을 마치고 워싱턴으로 돌아올 거라고 말해요.","terms":[["come back","돌아오다","low"],["home","집","low","보금자리"]]},
+    {"row":17,"digest":"b8b52e9a3546dd5709660811d8920039835e37dcd01ab3ffec125c39ff00b12e","translation":"가족들이 무척 자랑스러워하겠어요.","context":"켈리가 애나의 소식을 듣고 가족의 반응을 짐작해요.","terms":[["proud","자랑스러워하는","low","자랑스럽다"],["family","가족","low"],["i'm sure","분명히 그럴 거예요","medium","확신해요"]]}
+  ]
+}

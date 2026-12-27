@@ -1,0 +1,13 @@
+{
+  "episode": 10,
+  "heading": "Lesson 10: Come Over to My Place",
+  "digest": "8fc500fba98f6ce6ce8579abbe729c94f799cf826029911f1364577a590a4375",
+  "cues": [
+    {"row":1,"digest":"86469d59d136d3d10a4c84166cc8cfc597ab6aa46ca63ed667176322e544ddef","translation":"안녕하세요! 오늘은 친구 애슐리가 놀러 와요. 제 새 아파트를 보여 줄 거예요! 아! 애슐리한테 전화가 오네요.","context":"애나가 집에 놀러 올 친구를 소개하는데 마침 그 친구에게 전화가 와요.","terms":[["friend","친구","low"],["coming over","놀러 오는 중인","medium","집에 오는","놀러 오는"],["show","보여 주다","low","보여주다"]]},
+    {"row":4,"digest":"41a9ee3664e5c530c6b43869a886a37e56c09accd5925fa13e39bf86d227034a","translation":"제 아파트는 컬럼비아 하이츠 지하철역 근처에 있어요.","context":"애나가 가까운 지하철역을 기준으로 집 위치를 설명해요.","terms":[["near","~ 근처에","low","가까이에","근처에"]]},
+    {"row":8,"digest":"a85e80d9479107f02ebd80c729133f7c894ee5094c6c4c9d7650b3314f4d309a","translation":"네. 제 아파트는 커피숍 근처에 있어요.","context":"애나가 집 근처에 커피숍이 있다고 알려 줘요.","terms":[["coffee shop","커피숍","low","카페"]]},
+    {"row":11,"digest":"9fd4f13812525f804e767c9a3c7830bc0bdc1fb63e5b8c196194200343a91cca","translation":"애나, 어느 커피숍이요? 커피숍이 세 군데나 있어요.","context":"애슐리가 커피숍이 여러 군데라며 어느 곳인지 되물어요.","terms":[["which","어느","low","어떤"],["there are","~이 있다","low","~들이 있다","있다"]]},
+    {"row":12,"digest":"4a245312c8d495a863f327894dd7d4f24aa0be1242d9ccd353c31ab6c37a07e5","translation":"그럼요, 제 아파트는 큰 백화점 맞은편에 있어요.","context":"애나가 이번에는 백화점을 기준으로 집 위치를 알려 줘요.","terms":[["department store","백화점","low"],["across from","~의 맞은편에","medium","맞은편에","건너편에"]]},
+    {"row":16,"digest":"38edadc2f4cf2c61a69ab1b35f081705914966b6fcc6ebb6bfcdc779a04957cc","translation":"애슐리! 애슐리! 애슐리! 여기예요! 저 애나예요! 애나라고요! 안녕하세요!","context":"애나가 애슐리의 이름을 여러 번 부르며 자신이 있는 곳을 알려 줘요.","terms":[["over here","여기요","low","여기예요","이쪽이요"]]}
+  ]
+}

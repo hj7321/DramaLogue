@@ -1,0 +1,13 @@
+{
+  "episode": 18,
+  "heading": "Lesson 18: She Always Does That",
+  "digest": "f08b6d51fb13788426b03f056fa23e49f8524be6fbffa1d7fcd6e32db899090e",
+  "cues": [
+    {"row":8,"digest":"c8811bb0d688153f5c6664cfe28d4baefda030a86997283e9e1f5f9ae0c05a4f","translation":"새 책 한 권이 어린이와 가족들에게 아주 인기가 많습니다. 바로 이 책입니다.","context":"애나가 인기 있는 신간을 소개해요.","terms":[["popular","인기 있는","low","인기가 많은"],["popular with","에게 인기 있는","medium"],["book","책","low"]]},
+    {"row":2,"digest":"cd7969caa81eb2fa023416d3fc9eb4249ae5d26728db1d12d9ce482a09548e0d","translation":"자, 애나, 기억해요. 우리는 뉴스를 읽을 때 언제나 사실을 전달해요. 절대 감정을 드러내지 않아요.","context":"케이티가 뉴스 진행 중 감정을 드러내지 말라고 조언해요.","terms":[["remember","기억하다","low"],["fact","사실","low"],["feeling","감정","low"]]},
+    {"row":9,"digest":"3c721ad1d67d94bd085ccae3f8a29570c0cbb98228962bb85d4705fb165b4c19","translation":"길을 잃은 아기 오리 이야기입니다. 엄마 오리가 아기 오리를 찾지 못합니다.","context":"애나가 책의 줄거리를 짧게 설명해요.","terms":[["lost","길을 잃은","low"],["find","찾다","low"]]},
+    {"row":23,"digest":"21ef4589e80cf663363aa75ea415f25bce722801aceb13dd5530026cca68d33d","translation":"맞아요. 하지만 여든 살 할머니가 자동차 경주에서 우승하다니 굉장하잖아요.","context":"애나가 경주에서 우승한 할머니 이야기에 감탄해요.","terms":[["awesome","굉장한","low","굉장하다"],["win","이기다","low","우승하다"],["race","경주","low"]]},
+    {"row":37,"digest":"a86d6a3cd0815ad191330989573f3ee4c4a532b74881b6b8a59011c7dc69baf9","translation":"뭐라고요?! 그거 정말 화나네요.","context":"애나가 들은 내용에 화가 났다고 말해요.","terms":[["angry","화난","low","화가 난"],["makes me","나를 ~하게 하다","medium"]]},
+    {"row":40,"digest":"198bc1fc82a91cc3d09835f86dbcdc0bbc1efe0e26511bd54d2fdbe53020378d","translation":"그래요, 그래요. 맞아요! 이제 감을 잡았네요!","context":"케이티가 애나가 요령을 터득했다고 격려해요.","terms":[["that's right","맞아요","low","그렇죠"],["you've got it","감을 잡았네요","medium","바로 그거예요"]]}
+  ]
+}
