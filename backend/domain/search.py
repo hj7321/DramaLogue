@@ -126,6 +126,9 @@ def search(request: SearchRequest, *, get_work, sources: list[dict] | None = Non
         else:
             status = "blocked"
             issues.append("선택한 작품에 이용 가능한 대사 출처가 없습니다. 대사 존재 여부를 확인하지 못했습니다.")
+        # Stable across the selected works. A common word in an earlier lesson
+        # must not crowd reviewed senses from a later lesson out of the five slots.
+        examples.sort(key=lambda example: not example.sense_verified)
         return SearchResult(**base, status=status, links=links, issues=issues,
                             selected_examples=examples[:5], searched_work_ids=searched)
 

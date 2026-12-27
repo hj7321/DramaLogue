@@ -122,7 +122,7 @@ export default function WorkCard({ work, selected, onSelect, disabled }: Props) 
         <ChevronDown size={14}/>
       </summary>
       <p><strong>{title}</strong></p>
-      {!!lessonCount && <p>{t("작품을 선택한 뒤 원하는 회차의 대화에서 표현을 찾아보세요.")}</p>}
+      {!!lessonCount && <p>{t("작품을 선택한 뒤 원하는 회차의 대화문 전체에서 단어와 숙어를 찾아보세요.")}</p>}
       {work.original_title && work.original_title !== title && <p lang={work.original_language ?? undefined}>{work.original_title}</p>}
       <p>{work.year ?? t("연도 미확인")} · {countries}</p>
       <div className="work-source-row">

@@ -65,7 +65,7 @@ JMdict의 우선순위는 학습 난이도나 JLPT 등급이 아닙니다. [JLPT
 | [VOA Level 2 · 전체 30화](https://learningenglish.voanews.com/p/6765.html) · 검토한 발화 200줄 | 231 | 248 | 241 | 211 | 27 |
 | [Sita Sings the Blues](https://www.sitasingstheblues.com/transcript/Sita_transcription.txt) · 일반 대사 52줄 | 56 | 11 | 24 | 24 | 19 |
 
-표에서는 같은 표현이 다른 회차에도 추천되면 각 회차에서 한 번씩 셉니다. [VOA 시범 연동](sources.md#voa-learning-english)에서 고유 표기는 Level 1이 단어 338개, 숙어·구문 233개이고 Level 2가 단어 209개, 숙어·구문 226개입니다. Level 1의 1화에서 `meet`와 `nice to meet you`는 하, 말을 꺼낼 때 쓰는 `well`과 제안 표현 `let's try that again`은 중에 해당합니다. 선택한 회차에 해당 난이도의 표현이 없으면 비워 둡니다.
+표에서는 같은 표현이 다른 회차에도 추천되면 각 회차에서 한 번씩 셉니다. [VOA 시범 연동](sources.md#voa-learning-english)에서 고유 표기는 Level 1이 단어 338개, 숙어·구문 233개이고 Level 2가 단어 209개, 숙어·구문 226개입니다. 이 숫자는 난이도별 추천에만 적용됩니다. 직접 입력한 단어와 숙어는 선택된 회차의 공식 대화문 전체에서 찾습니다. Level 1의 1화에서 `meet`와 `nice to meet you`는 하, 말을 꺼낼 때 쓰는 `well`과 제안 표현 `let's try that again`은 중에 해당합니다. 선택한 회차에 해당 난이도의 표현이 없으면 비워 둡니다.
 
 활용된 구문은 검토한 표현 단위로 대조합니다. 예를 들어 `take care of`는 `taken care of`의 전체 범위를 강조합니다. `care`만 검색하면 이 숙어의 뜻으로 연결하지 않습니다. 사전 후보가 여러 개라면 검토한 사전 항목을 우선하며, 숙어와 사전에서 해당 뜻을 찾지 못한 단어에는 별도로 작성한 문맥 풀이를 제공합니다. 허가되지 않은 다른 작품에는 이 목록을 사용하지 않습니다.
 

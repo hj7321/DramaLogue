@@ -1,4 +1,10 @@
 {
+  "VOA Level 1에서 선택한 회차의 공식 대화문 전체를 검색합니다. 시범 연동 중에는 단어와 뜻, 출처만 저장합니다.": "Search covers the full official dialogue of your selected VOA Level 1 episode. This pilot saves only the word, meaning and source.",
+  "VOA Level 2에서 선택한 회차의 공식 대화문 전체를 검색합니다. 시범 연동 중에는 단어와 뜻, 출처만 저장합니다.": "Search covers the full official dialogue of your selected VOA Level 2 episode. This pilot saves only the word, meaning and source.",
+  "52개 회차를 연결했습니다. 각 회차의 공식 대화문 전체를 검색합니다.": "All 52 episodes are connected. You can search the full official dialogue of each episode.",
+  "30개 회차를 연결했습니다. 각 회차의 공식 대화문 전체를 검색합니다.": "All 30 episodes are connected. You can search the full official dialogue of each episode.",
+  "공식 대화문 전체 검색 · 영상 대조 미확인": "Full official dialogue search · Not checked against the video",
+  "VOA Learning English · learningenglish.voanews.com · 영어 대화문 발췌 · 한국어 번역 제공 시 DramaLogue 작성 · 시범 연동 중 대사 저장 제외": "VOA Learning English · learningenglish.voanews.com · English dialogue excerpts · Korean translations by DramaLogue where available · Excerpts are not saved in this pilot",
   "VOA Level 2에서 선택한 회차의 검토된 표현만 검색합니다. 시범 연동 중에는 단어와 뜻, 출처만 저장합니다.": "Search covers reviewed expressions from the selected VOA Level 2 episode. This pilot saves only the word, meaning and source.",
   "30개 회차를 연결했습니다. 각 회차의 검토된 표현만 제공합니다.": "All 30 episodes are connected. Each episode covers a selection of reviewed expressions.",
   "82개 회차 공개 페이지 접근 정책 확인 · 정책 변경 시 중단": "Access rules checked for all 82 episodes · Suspended if the rules change",

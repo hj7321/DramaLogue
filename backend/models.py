@@ -277,6 +277,8 @@ class Example(ApiModel):
     quote: str
     segments: list[Segment]
     match_type: Literal["exact", "inflected"]
+    # A first-party text match alone does not establish the learner's intended sense.
+    sense_verified: bool = True
     meaning: str
     explanation: str
     context: str | None = None

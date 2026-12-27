@@ -30,16 +30,57 @@ if len(LESSON_URLS) != sum(map(len, SERIES.values())):
 
 UNVERIFIED = "VOA의 회차와 대화문을 검증하지 못했습니다. 공식 원문 링크를 확인해 주세요."
 
+# A few turns span multiple paragraphs or use a nonstandard speaker label. Each
+# entry pins an unlabelled line's ordinal, preceding named row, prefix length
+# (speaker label only), and hash of the full line before any text is removed.
+CONTINUATIONS = json.loads((DATA / "voa-continuations.json").read_text("utf-8"))
+
+# These colons introduce examples within Professor Bot's speech, not new speakers.
+_INLINE_COLONS = {(2, 6, 26), (2, 12, 13), (2, 16, 12), (2, 16, 13), (2, 19, 10), (2, 20, 9)}
+_PARENTHESES = re.compile(r"\([^()]*\)|\[[^\[\]]*\]")
+
 
 def digest(value: str) -> str:
     return sha256(value.encode()).hexdigest()
 
 
-class LessonParser(HTMLParser):
-    """Accept named turns in the Conversation section, including inline emphasis."""
+def _spoken_parts(key: tuple[int, int, int], text: str) -> list[str]:
+    """Preserve source spans on either side of a direction as separate excerpts."""
+    # In Level 2, lesson 24, a colon introduces a song without a stage direction.
+    if key == (2, 24, 25):
+        text = text.partition(":")[0]
+    text = re.split(r"\((?:sings?|singing)\)", text, maxsplit=1, flags=re.I)[0]
 
-    def __init__(self):
+    # Two rows contain parenthetical clarifications. Professor Bot also quotes
+    # Anna twice inside brackets. Other bracketed spans are stage directions.
+    if key in {(2, 2, 2), (2, 12, 22)}:
+        return [text]
+    start = 0
+    parts = []
+    for aside in _PARENTHESES.finditer(text):
+        parts.append(text[start:aside.start()])
+        if key[:2] == (2, 13) and aside[0].startswith("(Anna:"):
+            parts.append(aside[0].partition(":")[2][:-1])
+        start = aside.end()
+    parts.append(text[start:])
+    return [part.strip() for part in parts if re.search(r"\w", part)]
+
+
+class LessonParser(HTMLParser):
+    """Keep the original named rows for integrity checks and index spoken excerpts separately."""
+
+    def __init__(self, episode: int = 1, level: int = 1):
         super().__init__()
+        self.lesson = (level, episode)
+        self.dialogue: dict[int, str] = {}
+        self.pending = {
+            index: (prior, prefix, fingerprint)
+            for index, prior, prefix, fingerprint in CONTINUATIONS.get(f"{level}.{episode}", [])
+        }
+        self._unnamed = 0
+        # Named rows retain their original 1-based IDs, independent of these additions.
+        self._continuation = 1000
+        self._fragment = 2000
         self.canonical = []
         self.titles = []
         self.sections = 0
@@ -80,17 +121,47 @@ class LessonParser(HTMLParser):
                 self.sections += 1
         elif self.active:
             for line in value.splitlines():
-                speaker, _, text = line.partition(":")
-                if text.strip() and re.fullmatch(r"[A-Za-z][A-Za-z0-9 .’'&-]{0,29}", speaker.strip()):
-                    self.rows.append(speaker.strip() + ": " + " ".join(text.split()))
+                if line.strip():
+                    self._line(line)
+
+    def _line(self, line: str) -> None:
+        speaker, _, text = line.partition(":")
+        speaker = speaker.strip()
+        text = " ".join(text.split())
+        if text and re.fullmatch(r"[A-Za-z][A-Za-z0-9 .’'&-]{0,29}", speaker):
+            row = speaker + ": " + text
+            self.rows.append(row)
+            frame = len(self.rows)
+            if speaker.casefold() in {"music", "note", "lyrics", "exercise", "quiz"}:
+                return
+            if (*self.lesson, frame) in _INLINE_COLONS:
+                text = row
+        else:
+            self._unnamed += 1
+            expected = self.pending.pop(self._unnamed, None)
+            if expected is None:
+                return
+            prior, prefix, fingerprint = expected
+            line = " ".join(line.split())
+            if len(self.rows) != prior or digest(line) != fingerprint:
+                raise ProviderUnavailable(UNVERIFIED)
+            self._continuation += 1
+            frame = self._continuation
+            text = line[prefix:].strip()
+
+        for index, part in enumerate(_spoken_parts((*self.lesson, frame), text)):
+            if index:
+                self._fragment += 1
+                frame = self._fragment
+            self.dialogue[frame] = part
 
 
 def parse_page(html: str, episode: int, level: int = 1) -> LessonParser:
-    parser = LessonParser()
+    parser = LessonParser(episode, level)
     parser.feed(html)
     parser.close()
     if (parser.canonical != [SERIES[level][episode]["url"]] or len(parser.titles) != 1
             or not re.match(rf"Lesson\s+{episode}\b", parser.titles[0], re.I)
-            or parser.sections != 1 or not parser.rows):
+            or parser.sections != 1 or not parser.rows or parser.pending):
         raise ProviderUnavailable(UNVERIFIED)
     return parser

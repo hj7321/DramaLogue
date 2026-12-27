@@ -41,7 +41,8 @@ Initial real mode shows real metadata, no selected favorites. Demo toggle explic
 
 [Let's Learn English - Level 1](sources.md#voa-learning-english)의 작품 ID는 `voa:lets-learn-english-level-1`로 유지하고 `declared_episode_count`와 `verified_episode_count`는 각각 52로 기록한다. Level 2의 작품 ID는 `voa:lets-learn-english-level-2`이고 두 회차 수는 각각 30이다. 두 레벨을 함께 선택할 수 있고 레벨마다 한 회차씩 지정한다. 회차 선택을 바꾸면 확정한 뜻과 이전 결과를 비우고 작품 순서는 유지한다.
 
-- **원문 확인** — `backend/adapters/voa.py`는 선택한 회차의 공식 페이지를 검증한다. 접근 정책 확인 결과는 최대 1시간, 회차별 검증된 대사는 최대 60초까지 서버 프로세스에서 재사용한다. 원문 확인에 실패한 회차는 다른 회차의 대사로 대체하지 않는다.
+- **원문 확인** — `backend/adapters/voa.py`는 선택한 회차의 공식 페이지를 검증한다. 접근 정책 확인 결과는 최대 1시간, 회차별 추천용 발췌와 마지막 검색에서 일치한 최대 5개의 발췌는 최대 60초까지 서버 프로세스에서 재사용한다. 대화문 전문을 캐시하지 않는다. 원문 검증에 실패하면 오류와 출처 링크를 제공한다.
+- **전체 대화문 검색** — 단어별 뜻을 확인한 뒤 선택한 회차의 공식 대화문에서 원문과 활용형을 찾는다. `selected_examples`에서 `verification: source_verified`는 원문과 출처가 일치함을, `sense_verified`는 검색한 뜻이 해당 발화에서 검토되었는지를 나타낸다. 뜻 미확인 결과의 `meaning`은 빈 문자열이다. 사용자가 입력한 뜻은 검색어에만 연결한다. 검토한 뜻과 일치하는 결과를 우선하고 두 종류를 합해 최대 5개를 표시한다. 다른 출처에 이 검색 범위를 적용하지 않는다.
 - **추천과 검색** — `/api/meanings`, `/api/recommendations`, `/api/search`가 `work_ids`와 `voa_episode`(Level 1, 1~52 정수), `voa_level2_episode`(Level 2, 1~30 정수)를 받는다. 기본값은 각각 1이다. Level 2는 1화의 `meeting`과 30화의 `hurry`를, Level 1은 1화의 `meet`, 2화의 `roommate`, 52화의 `share`로 각각 해당 회차의 추천·검색과 출처 연결을 검증한다.
 - **보존 검사** — VOA 검색 응답에는 `Cache-Control: no-store`를 적용한다. 학습장과 단어장에 기록할 때 표현·확정한 뜻과 출처 링크는 유지하고 예문의 원문·강조 구간·번역·장면 맥락은 제거한다. 새로고침 뒤의 기록과 복사·내보내기에서도 같은 범위를 확인한다. 공식 사이트에 접속하는 검사는 [검증 절차](../README.md#검증)에 따라 `VOA_LIVE_TEST=1`로 대표 회차를, `VOA_SERIES_LIVE_TEST=1`로 두 레벨의 82개 회차를 검사한다.
 
