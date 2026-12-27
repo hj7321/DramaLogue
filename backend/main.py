@@ -9,9 +9,11 @@ from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
 
 from backend import catalog
-from backend.adapters import sita
+from backend.adapters import sita, voa
+from backend.adapters.transcripts import reviewed_sources
 from backend.adapters.providers import ProviderUnavailable
 from backend.adapters.dictionaries import LocalDictionaryProvider, meanings
+from backend.domain.rights import permitted
 from backend.domain.search import InvalidSelection, demo_source, search
 from backend.domain.recommendations import recommend
 from backend.models import CatalogDiscoveryRequest, MeaningRequest, RecommendationRequest, RecommendationResponse, SearchRequest, SearchResult
@@ -58,6 +60,9 @@ def sources():
         "explanation_enabled": False,
         "catalog_discovery_enabled": not catalog.HOSTED,
         "sita_configured": sita.configured(),
+        "sita_scope": sita.source().scope_counts(),
+        "voa_configured": voa.source().configured,
+        "voa_scope": voa.scope_counts(),
         "dictionaries": {language: LocalDictionaryProvider(language).status() for language in ("en", "ja", "ko")},
         "dictionary_details": {language: LocalDictionaryProvider(language).details() for language in ("en", "ja", "ko")},
     }
@@ -73,7 +78,18 @@ def list_assets(q: str = Query(default="", max_length=200),
 
 @app.post("/api/meanings")
 def find_meanings(request: MeaningRequest):
-    return meanings(request.language, request.words, request.mode, request.explanation_language)
+    result = meanings(request.language, request.words, request.mode, request.explanation_language)
+    if request.mode == "real" and request.language == "en":
+        providers = reviewed_sources(request.voa_episode)
+        # Insert the first selected work's sense at the top last.
+        for work_id in reversed(dict.fromkeys(request.work_ids)):
+            source = providers.get(work_id)
+            if source:
+                work = catalog.get_work(work_id, "real")
+                asset = source.asset_for(work) if work else None
+                if asset and all(permitted(asset["rights"], action) for action in ("display_excerpt", "translate")):
+                    source.add_reviewed_meanings(result["items"])
+    return result
 
 
 @app.post("/api/search", response_model=SearchResult)

@@ -1,0 +1,11 @@
+{
+  "episode": 13,
+  "heading": "Lesson 13: Happy Birthday, William Shakespeare!",
+  "digest": "c7c269c51d1c58f8e110a91f348d0f147fed1c1c13ea6d554cd155c2a62b8753",
+  "cues": [
+    {"row":2,"digest":"2586e9c8a125cd9cf6f2654b6e3886e1710aa0c454a4419f6abf351202d6f13d","translation":"작가 윌리엄 셰익스피어를 위한 큰 생일 파티예요.","context":"레베카가 누구의 생일을 축하하는 행사인지 설명해요.","terms":[["birthday","생일","low"],["birthday party","생일 파티","low"],["writer","작가","low"]]},
+    {"row":7,"digest":"1ff321c02c1c8368402f2a8acdcb7db1f5ff538046fc806d0f3c902d2af66d5c","translation":"여기는 북을 치는 악단이에요. 평소엔 이런 악단의 연주를 전혀 듣지 않아요. 하지만 오늘은 셰익스피어의 생일이라서 듣고 있어요!","context":"애나가 평소 취향과 오늘의 활동을 비교해요.","terms":[["listen to","듣다","low"],["drum","북","low","드럼"],["never","전혀 하지 않다","low","절대"]]},
+    {"row":8,"digest":"e0dd43671b444656f04750f5dd4b208f1262999ef4f33378e21d0a4e372b9ea4","translation":"이건 인형극이에요. 저는 평소 인형극을 전혀 보지 않아요. 하지만 오늘은 셰익스피어의 생일이라 인형극을 보고 있어요!","context":"애나가 특별한 날이라 평소에 안 보던 공연을 본다고 해요.","terms":[["puppet show","인형극","medium"],["watch","보다","low","관람하다"],["today","오늘","low"]]},
+    {"row":13,"digest":"2c1b88f14e47b05691ee8b0d11f255948cbfe8e818516bde4f44673a450acda5","translation":"오늘은 지루하지 않아요. 왜냐하면… 윌리엄 셰익스피어의 생일이니까요!","context":"애나가 생일 행사 덕분에 오늘은 심심하지 않다고 말해요.","terms":[["bored","지루한","low","심심한"],["because","왜냐하면","low","때문에"]]}
+  ]
+}

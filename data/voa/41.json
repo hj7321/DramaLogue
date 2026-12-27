@@ -1,0 +1,13 @@
+{
+  "episode": 41,
+  "heading": "Lesson 41: Teamwork Works Best With a Team",
+  "digest": "150b673822b451b36da88d7e7b983194e11d91f443a7357f807c7a1341a4e7be",
+  "cues": [
+    {"row":7,"digest":"fab950f999878614b386bd7235c0f2562a41dc31bc445ed498fa9bf6fa7b2a0a","translation":"위버 씨, 차트가 거꾸로 된 것 같아요.","context":"애나가 차트의 방향을 지적해요.","terms":[["chart","차트","low","도표"],["upside down","거꾸로","medium","뒤집힌"]]},
+    {"row":4,"digest":"9e889424981867574dfe10353ada7f370f362e99096865684250de2649ba4573","translation":"앉으세요. 아시다시피 새해가 시작되면 업무 평가를 해요.","context":"위버 씨가 연초의 업무 평가에 관해 이야기해요.","terms":[["sit down","앉다","low","앉으세요"],["as you know","아시다시피","medium"],["review","평가","low"]]},
+    {"row":13,"digest":"3a80275c4e5c5f893d84ace2626819b2ce5511aa40ec42b4ad8a0e2fc3c6bb8c","translation":"나는 이 숫자들이 오르고 또 오르고 계속 오르면 좋겠어요!","context":"위버 씨가 수치가 계속 증가하기를 원한다고 강조해요.","terms":[["go up","오르다","low","증가하다"],["number","숫자","low","수치"]]},
+    {"row":23,"digest":"dabf99f1cb22da3bf701295f64f1e42dc0a29c8bbe67bcb298c0a3c9df0de1f6","translation":"그래서 애나, 내가 뭘 원하는지 알겠어요?","context":"위버 씨가 자신의 요구를 이해했는지 확인해요.","terms":[["understand","이해하다","low"],["want","원하다","low"]]},
+    {"row":34,"digest":"1bb840ae0c4844b10a88d3f0d44247d6003d54cb8789873592131104c0b06bda","translation":"잘했어요, 여러분. 이게 바로 위버 씨가 원하는 거예요!","context":"애나가 팀의 결과를 칭찬해요.","terms":[["good job","잘했어요","low","잘했어"],["exactly","바로","medium","정확히"]]},
+    {"row":37,"digest":"13ed0fec6a4ed068de1b3a12fe5a412337984335d91e6160ed08dccea8f1e1be","translation":"모르겠어, 민디. 고양이가 더 필요할 것 같아!","context":"애나가 민디에게 고양이가 더 있어야겠다고 해요.","terms":[["i don't know","모르겠어","low","몰라"],["more","더 많은","low"]]}
+  ]
+}

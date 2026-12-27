@@ -1,0 +1,12 @@
+{
+  "episode": 49,
+  "heading": "Lesson 49: Operation Spy!",
+  "digest": "d43695350377ada158a861f878cb678ab1db44173918a791e08527e37cf6d9dc",
+  "cues": [
+    {"row":8,"digest":"918b50618ded78726ebbc9efe5be97510b16f1825db2fa3e94c9170ff106942f","translation":"아, 그래요, 좋아요. 정오까지 돌아오기만 해요.","context":"위버 씨가 돌아와야 하는 시각을 알려 줘요.","terms":[["noon","정오","low","낮 12시"],["by noon","정오까지","low"],["be back","돌아오다","low"]]},
+    {"row":14,"digest":"90d728b4cae446935084ad130ee5268b7209fd6258db8a73957fa450df5fbb4b","translation":"계속 가요, 플라밍고 요원. 팀을 생각해요!","context":"위버 씨가 팀을 떠올리며 계속하라고 격려해요.","terms":[["keep going","계속 가다","low","계속하다"],["think of","생각하다","medium","떠올리다"]]},
+    {"row":23,"digest":"94cb68d7f3b38ab1ef05f94ee777777268d0bcb36dce48f9ca9e475032ba2003","translation":"네, 피콕 요원님! 스파이는 몸 상태가 정말 좋아야 해요! 제 말 들리세요?","context":"애나가 스파이에게 필요한 체력을 언급한 뒤 목소리가 들리는지 확인해요.","terms":[["can you hear me","제 말 들리세요","low","내 말 들려"],["in really good shape","몸 상태가 아주 좋은","medium"],["hear","듣다","low","들리다"]]},
+    {"row":26,"digest":"3279153ce9becbf18459d4442d2604847a924fe1196c9d77e5c306d3edd1c4a9","translation":"좋아요, 좋아요. 자, 또 다른 아주 중요한 임무가 있어요.","context":"위버 씨가 새 임무를 맡기려 해요.","terms":[["important","중요한","low"],["another","또 다른","low"],["mission","임무","medium"]]},
+    {"row":28,"digest":"d737dd3e8eabb23c898bda61a696bad993d8f6e961df3f51e0021e5225e5fb34","translation":"맛있겠다! 내 점심을 가져왔군요! 고마워요, 플라밍고 요원!","context":"위버 씨가 점심을 가져다준 애나에게 감사해요.","terms":[["lunch","점심","low"],["bring","가져오다","low"],["yummy","맛있겠다","low","맛있는"]]}
+  ]
+}

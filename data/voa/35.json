@@ -1,0 +1,13 @@
+{
+  "episode": 35,
+  "heading": "Lesson 35: Let’s Make Dinner!",
+  "digest": "04b198b88182c50c1a00386585605c82d5b381e0685d4cd17aed3f3dfa4de453",
+  "cues": [
+    {"row":2,"digest":"85ed2046c416c7846a73fa9a4b50d58ae92bf719562f6579a05894a52bf0b0bd","translation":"안녕, 애나. 장보기 목록은 가지고 있어?","context":"마샤가 애나에게 장보기 목록을 챙겼는지 물어요.","terms":[["shopping list","장보기 목록","low","쇼핑 목록"],["list","목록","low"]]},
+    {"row":4,"digest":"d5c555973aed80988c3fe4f9acbb40fec94cbe9643f26878f78be0aea0a92eef","translation":"좋아, 잘됐네. 목록 소리가 들려. 애나, 목록에 있는 재료를 전부 사 와 줘.","context":"마샤가 목록을 보고 재료를 빠짐없이 사 오라고 부탁해요.","terms":[["buy","사다","low"],["ingredient","재료","medium","식재료"],["on the list","목록에 있는","low"]]},
+    {"row":6,"digest":"ff839b0962fac6b272637e9fa677db90ef204a5a1291709cd76c9d3f9dc9c6df","translation":"그리고 장보는 데 시간을 너무 많이 쓰지 마.","context":"마샤가 오래 걸리지 않도록 당부해요.","terms":[["spend","쓰다","low","보내다"],["too much","너무 많은","low","너무 많이"]]},
+    {"row":9,"digest":"3c1d7966f346736bea26bd82eee016d711a6df7a2f9552c4465cab34102c3abc","translation":"애나, 왜 이렇게 오래 걸렸어? 손님들이 곧 올 거야!","context":"마샤가 손님들이 도착할 시간이 가깝다며 초조해해요.","terms":[["what took you so long","왜 이렇게 오래 걸렸어","medium"],["guest","손님","low"],["soon","곧","low"]]},
+    {"row":10,"digest":"bcaecb54beabef6a0454413f9d7ea0b88789e85bff0974c7d59e49a90d99ea5e","translation":"걱정 마, 마샤. 목록에 있는 건 다 샀어.","context":"애나가 장보기를 마쳤다고 마샤를 안심시켜요.","terms":[["everything","모든 것","low","전부"],["don't worry","걱정 마","low","걱정하지 마"]]},
+    {"row":14,"digest":"aa02acec563b4e8c085d4649aec31f9d5f4799549c18097b9d2b13e3698c2ec4","translation":"이 재료들은 다 목록에 있어! 난 조리대에서 이 목록을 가져왔어.","context":"애나가 어떤 목록을 가져갔는지 설명해요.","terms":[["counter","조리대","medium"],["take","가져가다","low","가져오다"]]}
+  ]
+}

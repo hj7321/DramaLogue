@@ -1,0 +1,13 @@
+{
+  "episode": 6,
+  "heading": "Lesson 6: Where Is the Gym?",
+  "digest": "672d868ea89ece4373ead628a798c0a2ae43387bf7b0faeeae8a19f68c8414b7",
+  "cues": [
+    {"row":2,"digest":"38ca1e8da18b2952765a4d3d20c076f31c2d1cd53996a2e39fab472e41f8c770","translation":"안녕하세요, 애나. 아주 잘 지내요. 애나는 어떻게 지내요?","context":"피트가 자신의 근황을 전하고 애나에게도 안부를 물어요.","terms":[["how's it going","어떻게 지내요","medium","잘 지내요","어떻게 지내"],["it's going great","아주 잘 지내요","medium","아주 잘돼 가요"]]},
+    {"row":3,"digest":"19eaa4b3525ea5df7411efd1ee6aa60c92ac8e8258ed1ce3aa22148de6aed058","translation":"아주 잘 지내요! 피트, 운동하고 싶은데 헬스장이 어디예요?","context":"애나가 운동할 곳을 찾으려고 피트에게 헬스장 위치를 물어요.","terms":[["awesome","아주 좋은","low","멋진","굉장한"],["work out","운동하다","low","운동을 하다"],["gym","헬스장","low","체육관"]]},
+    {"row":8,"digest":"873592d6c69ad8f65422611f81141cfd6104c08ce64c40a906982c8d3a9cd009","translation":"맞아요, 애나. 여기가 우편물 보관실이에요.","context":"피트가 애나에게 지금 있는 곳이 어디인지 확인해 줘요.","terms":[["that's right","맞아요","low","그렇습니다","맞아"],["mailroom","우편물 보관실","low","우편실"]]},
+    {"row":13,"digest":"344c77abb3d194f8fc26ee7b7898acb2c3fa012fc0447cdf2d640b5b735fe5ea","translation":"헬스장은 휴게실 맞은편에 있어요. 로비 뒤쪽이에요.","context":"피트가 휴게실과 로비를 기준으로 헬스장 위치를 설명해요.","terms":[["across from","~의 맞은편에","medium","맞은편에","건너편에"],["lounge","휴게실","low","라운지"],["behind","~의 뒤에","low","뒤에","뒤쪽에"]]},
+    {"row":18,"digest":"46f2b2428711cf1e772f5126d5e6a9c016fa45d004cc55de9c07103a494f04b5","translation":"여기는 헬스장이 아니에요. 여기는 실내 주차장이에요.","context":"애나가 헬스장을 찾다가 주차장에 온 걸 알아차려요.","terms":[["parking garage","실내 주차장","medium","주차 건물"]]},
+    {"row":20,"digest":"0b2b4daf115768bcf774f37b0c12943e0e444d299e6216961df42a198f2a6770","translation":"여기는 헬스장이 아니에요. 옥상이에요.","context":"애나가 찾던 헬스장이 아닌 옥상에 와 있다고 말해요.","terms":[["rooftop","옥상","low","지붕 위"]]}
+  ]
+}

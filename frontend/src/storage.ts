@@ -11,12 +11,20 @@ export function rightIsActive(rights:Rights,action:keyof Rights,now=Date.now()):
   const expiry=rights.expires_at===null?null:Date.parse(rights.expires_at);
   return rights[action]===true&&(expiry===null||(Number.isFinite(expiry)&&expiry>now));
 }
+export const voaStorageNotice = 'VOA 시범 연동에서는 단어와 뜻, 출처만 저장합니다.';
+export function retentionNotice(example:Example,forExport=false){
+  if(example.source_id==='voa-learning-english'){
+    return forExport?'VOA 시범 연동에서는 단어와 뜻, 출처만 내보냅니다.':voaStorageNotice;
+  }
+  if(!forExport&&example.quote)return '권리 제한으로 예문·해설은 보존하지 않고, 허용되는 출처와 상태만 저장합니다.';
+  return forExport?'이 자료의 텍스트 내보내기가 허용되지 않아 출처와 상태만 포함합니다.':'이 자료의 텍스트 보존이 허용되지 않아 출처와 상태만 저장했습니다.';
+}
 export function sanitizeExample(input:Example,forExport=false):Example{
   const example=clone(input);
   // Older IndexedDB records may still carry a playback position.
   if ('timestamp' in example) delete example.timestamp;
   const keepText=rightIsActive(example.rights,'persist_text')&&(!forExport||rightIsActive(example.rights,'export_text'));
-  if(!keepText){example.quote='';example.segments=[];example.meaning='';example.explanation='';example.context=null;example.retention_notice=forExport?'이 자료의 텍스트 내보내기가 허용되지 않아 출처와 상태만 포함합니다.':'이 자료의 텍스트 보존이 허용되지 않아 출처와 상태만 저장했습니다.';}
+  if(!keepText){example.quote='';example.segments=[];example.meaning='';example.explanation='';example.context=null;example.retention_notice=retentionNotice(example,forExport);}
   if(!rightIsActive(example.rights,'retain_url')){example.source_url='';example.rights.evidence_url=null;}
   return example;
 }
@@ -69,6 +77,10 @@ export function findVocabularyEntry(entries:VocabularyEntry[],term:VocabularyTer
 export function saveVocabularyExample(input:VocabularyTerm & {example:Example}){
   return saveVocabularyTerm(input,input.example);
 }
+function meaningSourceKey(source:MeaningSource){
+  // Dictionary credits saved before contextual definitions had no kind.
+  return JSON.stringify({kind:'dictionary',...source});
+}
 export async function saveVocabularyTerm(input:VocabularyTerm,inputExample?:Example):Promise<VocabularyEntry>{
   const example=inputExample&&sanitizeExample(inputExample);
   if(example&&!example.quote&&!example.source_url)throw new Error('이 자료는 텍스트와 출처 링크 모두 저장이 허용되지 않습니다.');
@@ -78,7 +90,7 @@ export async function saveVocabularyTerm(input:VocabularyTerm,inputExample?:Exam
   if(existing){entry={...existing,examples:existing.examples.map(e=>sanitizeExample(e))};}
   else{const last=Number(await settings.get('lastVocabularyNumber')??0);const number=Math.max(last,...entries.map(e=>e.number),0)+1;entry={id:crypto.randomUUID(),number,language:input.language,word:input.word,meaning:input.meaning,examples:[],created_at:new Date().toISOString(),reviewed:false};await settings.put(number,'lastVocabularyNumber');}
   if(example&&!entry.examples.some(e=>e.id===example.id))entry.examples.push(example);
-  if(input.meaning_source){const source=clone(input.meaning_source);source.modified=input.meaning!==source.original_definition;const sources=entry.meaning_sources??[];if(!sources.some(previous=>JSON.stringify(previous)===JSON.stringify(source)))sources.push(source);entry.meaning_sources=sources;}
+  if(input.meaning_source){const source=clone(input.meaning_source);source.modified=input.meaning!==source.original_definition;const sources=entry.meaning_sources??[];if(!sources.some(previous=>meaningSourceKey(previous)===meaningSourceKey(source)))sources.push(source);entry.meaning_sources=sources;}
   await vocab.put(entry);await transaction.done;return clone(entry);
 }
 export async function deleteVocabulary(id:string){await(await db()).delete('vocabulary',id);}

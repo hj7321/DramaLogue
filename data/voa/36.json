@@ -1,0 +1,14 @@
+{
+  "episode": 36,
+  "heading": "Lesson 36: I Can Fix This!",
+  "digest": "3f62b903c7f0b9a013959681a3d4a2e2920645f416cc30b14d408fd14af2f681",
+  "cues": [
+    {"row":1,"digest":"104614ee9f0fe305af3fa78ec1fed5ec6acdcd9415ed58c5a4d367c5040842a3","translation":"재료 몇 가지만 더 있으면 돼. 마샤, 밀가루 좀 건네줘.","context":"애나가 요리에 필요한 밀가루를 마샤에게 부탁해요.","terms":[["flour","밀가루","low"],["a couple of","두어 개의","low","몇 개의","몇 가지의"],["ingredient","재료","medium","식재료"],["hand","건네다","medium","건네주다"]]},
+    {"row":2,"digest":"00ca554a1ad4a3cc1da44376b57233c1219e2563968565e0c03fd2540bf5726b","translation":"애나, 밀가루 어디 있어? 찬장에 없는데.","context":"마샤가 찬장을 살펴봤지만 밀가루를 찾지 못해요.","terms":[["cabinet","찬장","low","수납장"],["where","어디","low"]]},
+    {"row":3,"digest":"4310588729f4249bf88d7d3272028eb17995aed4a1b89a1b8d48da0ce877caf4","translation":"내가 밀가루를 냉장고 안에 넣어 뒀어.","context":"애나가 밀가루를 둔 곳을 알려 줘요.","terms":[["refrigerator","냉장고","low"],["inside","안에","low","속에"],["put","놓다","low","넣다"]]},
+    {"row":7,"digest":"041ff95150244c4049c7ad60a8b05d3563e55bde654ee57f7beddf97f5bea508","translation":"달걀은 싱크대 아래 수납장 안에 있어.","context":"애나가 달걀을 찾을 수 있는 위치를 알려 줘요.","terms":[["egg","달걀","low","계란"],["under","아래에","low","밑에"],["sink","싱크대","low","개수대"]]},
+    {"row":10,"digest":"9c1e0c8127b47f7e0ad48fa3b5d77aa3d9eebc00806b5c84c64adff94a7a10cc","translation":"이 재료로 뭘 만들 거야?","context":"마샤가 애나에게 어떤 요리를 할 계획인지 물어요.","terms":[["make","만들다","low"],["going to","할 예정이다","medium","할 거야"]]},
+    {"row":12,"digest":"01c9a702bb3848778e7c6379f965b4407d8e474db7d30746d8d1e9002397470b","translation":"그래, 집은 깨끗하네. 주방은 아니지만. 뭐 요리해?","context":"마샤가 집과 주방의 상태를 비교하며 요리에 대해 물어요.","terms":[["clean","깨끗한","low","깨끗하다"],["kitchen","주방","low","부엌"],["cook","요리하다","low"]]},
+    {"row":16,"digest":"16796795d5f8361a376cf95e369c5994d7a51e5c86fcbe50022a583102596f59","translation":"애나! 음! 야, 이거 맛있다! 애나, 해냈구나!","context":"마샤가 음식을 맛본 뒤 애나에게 감탄해요.","terms":[["taste","맛이 나다","low"],["tastes good","맛있다","medium"]]}
+  ]
+}

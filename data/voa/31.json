@@ -1,0 +1,13 @@
+{
+  "episode": 31,
+  "heading": "Lesson 31: Take Me Out to the Ball Game",
+  "digest": "25cba5666df7e63c486d57d417b3af3be11239957ed83e79a7f536fc23949330",
+  "cues": [
+    {"row":4,"digest":"7241e16b0db17b4688531ab0f7d575655e052ffc2864bd2e6f2c292d94d15100","translation":"버스를 타고 내셔널스 야구 경기를 보러 가요!","context":"애나가 야구장에 어떻게 갈지 말해요.","terms":[["baseball","야구","low"],["bus","버스","low"],["game","경기","low"]]},
+    {"row":5,"digest":"7a0554793ee804b44f9752a13797474bb40b47b67af538f47338facbc5305494","translation":"버스 타지 마. 택시가 버스보다 빨라.","context":"조너선이 두 교통수단의 속도를 비교해요.","terms":[["take the bus","버스를 타다","low"],["taxi","택시","low"],["faster than","보다 빠른","medium","보다 빠르다"]]},
+    {"row":11,"digest":"7f2d12125568ebfa6124a9a414629f6c75d522a442c696c28cc1f7cc150b2f83","translation":"야구를 정말 좋아하는구나. 경기 재미있게 봐, 애나.","context":"조너선이 경기를 즐기라고 인사해요.","terms":[["have fun","즐거운 시간을 보내다","low","재미있게 보내다"],["really","정말","low"]]},
+    {"row":15,"digest":"4abd8e37b75d1155994ead4d86a4642d1b48bd70f14836b53852217444670a91","translation":"경기는 몇 시야?","context":"애슐리가 경기 시작 시간을 물어요.","terms":[["what time","몇 시","low","몇시"]]},
+    {"row":19,"digest":"c08d134ab712c1191002d49e240283d45fe05103a1f39de72019e35602eb7a29","translation":"애나, 일곱 시보다 훨씬 일찍 가야 해.","context":"애슐리가 더 일찍 출발하라고 조언해요.","terms":[["earlier","더 일찍","medium"],["a lot","훨씬","low"]]},
+    {"row":27,"digest":"e0afbf37f11bb4c7275f59b932f7f77164ff5a542b41f753f654b5f969c84724","translation":"자전거 타는 법을 배운다니 무슨 말이야? 아, 애나! 애나, 애나!","context":"애슐리가 자전거 타는 법을 배운다는 말에 놀라요.","terms":[["ride a bike","자전거를 타다","low"],["what do you mean","무슨 뜻이야","medium","무슨 말이야"]]}
+  ]
+}

@@ -1,6 +1,6 @@
 import {describe,expect,it} from 'vitest';
 import {sessionsJSON,sessionsMarkdown,vocabularyCSV,vocabularyMarkdown} from '../../frontend/src/export';
-import type {VocabularyEntry} from '../../frontend/src/types';
+import type {MeaningSource,VocabularyEntry} from '../../frontend/src/types';
 import {example,meaningSource,session} from './fixtures';
 const entry:VocabularyEntry={id:'v1',number:7,language:'en',word:'light',meaning:'빛',examples:[example],created_at:'2026-11-17T00:00:00Z',reviewed:false};
 describe('Rights-aware exports',()=>{
@@ -54,8 +54,48 @@ describe('Rights-aware exports',()=>{
   }
   expect(vocabularyMarkdown([item])).toContain('사용자가 수정함');expect(vocabularyCSV([item])).toContain('사용자가 수정함');
  });
+ it('keeps reviewed meanings distinct from dictionary entries in both export languages',()=>{
+  const source:MeaningSource={kind:'reviewed',source:'DramaLogue · 작품 문맥 풀이',
+   source_url:'https://www.sitasingstheblues.com/transcript/Sita_transcription.txt',
+   license:'CC BY-SA 3.0',license_url:'https://creativecommons.org/licenses/by-sa/3.0/',
+   original_definition:'그런데',modified:false,lemma:'by the way'};
+  const item={...entry,word:'by the way',meaning:'그런데',meaning_sources:[source],examples:[]};
+  const journal=session();
+  journal.terms=[{id:'t1',word:item.word,meaning:item.meaning,confirmed:true,meaning_source:source}];
+  journal.results=[];
+  for(const locale of ['ko','en'] as const){
+   for(const text of [vocabularyMarkdown([item],locale),vocabularyCSV([item],locale),sessionsMarkdown([journal],locale)]){
+    expect(text).toContain(locale==='ko'?source.source:'DramaLogue · Meaning in context');
+    expect(text).toContain(source.source_url);
+    expect(text).toContain(source.license_url);
+    expect(text).not.toMatch(/사전|dictionary/i);
+   }
+  }
+  expect(JSON.parse(sessionsJSON([journal])).sessions[0].terms[0].meaning_source).toEqual(source);
+  const mixed=vocabularyCSV([item,{...entry,examples:[],meaning_sources:[meaningSource]}]);
+  expect(mixed).toContain('풀이 원문 URL');
+  expect(mixed).toContain(meaningSource.source);
+  expect(mixed).toContain(source.source);
+ });
  it('exports the numbered word, confirmed sense, source, context and explicit demo label',()=>{const text=vocabularyMarkdown([entry]);for(const value of ['[ 단어 7 ]','학습 언어: 영어','light — 빛','Carry the light.','https://example.org','장면 맥락','실제 드라마 대사 아님'])expect(text).toContain(value);});
  it('keeps chosen and supplemental examples in separate sections',()=>{const text=vocabularyMarkdown([{...entry,examples:[example,{...example,id:'extra',supplement_type:'격언'}]}]);expect(text).toContain('선택 작품 예문');expect(text).toContain('외부 보완 예문');});
  it('never leaks restricted text through Markdown, CSV or JSON exports',()=>{const noExport={...example,rights:{...example.rights,export_text:false}};const item={...entry,examples:[noExport]};expect(vocabularyMarkdown([item])).not.toContain(example.quote);expect(vocabularyCSV([item])).not.toContain(example.quote);const value=session();value.results[0].selected_examples=[noExport];expect(sessionsJSON([value])).not.toContain(example.quote);expect(sessionsMarkdown([value])).not.toContain(example.quote);});
+ it('exports a VOA lesson with its episode title, without inventing a season or keeping the excerpt',()=>{
+   const pilot={...example,source_id:'voa-learning-english',episode:1,episode_title:'Welcome!',
+     rights:{...example.rights,persist_text:false,export_text:false}};
+   const item={...entry,examples:[pilot]};
+   const journal=session();
+   journal.results[0].selected_examples=[pilot];
+   for(const locale of ['ko','en'] as const){
+     for(const text of [vocabularyMarkdown([item],locale),vocabularyCSV([item],locale),sessionsMarkdown([journal],locale)]){
+       expect(text).toContain(locale==='ko'?'1화 · Welcome!':'Episode 1 · Welcome!');
+       expect(text).toContain(locale==='ko'?'VOA 시범 연동에서는':'The VOA pilot exports');
+       expect(text).toContain(pilot.source_url);
+       expect(text).not.toMatch(/시즌|Season|Carry the light|빛을 가져가세요|창작 예문/);
+     }
+   }
+   const saved=JSON.parse(sessionsJSON([journal])).sessions[0].results[0].selected_examples[0];
+   expect(saved).toMatchObject({episode:1,season:null,episode_title:'Welcome!',quote:'',segments:[],meaning:'',explanation:'',context:null});
+ });
  it('escapes CSV formulas, quotes and newlines',()=>{const csv=vocabularyCSV([{...entry,word:'=HYPERLINK("bad")',meaning:'첫 줄\n두 번째 줄'}]);expect(csv).toContain('"\'=HYPERLINK(""bad"")"');expect(csv).toContain('"첫 줄\n두 번째 줄"');expect(csv.startsWith('\uFEFF')).toBe(true);});
 });

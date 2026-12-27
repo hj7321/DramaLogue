@@ -1,0 +1,12 @@
+{
+  "episode": 9,
+  "heading": "Lesson 9: Is It Cold?",
+  "digest": "6578cf082145364b45c27afc93e8235240da9f631a0c9a4724c45e225c06be53",
+  "cues": [
+    {"row":3,"digest":"5056f0bed47743db26c91ffd4928384a88d3633a70891ae8ccbe793e63ce2a55","translation":"18도요! 춥네요!","context":"애나가 기온이 18도라는 말을 듣고 춥겠다고 해요.","terms":[["degree","도","low","온도의 단위"],["cold","추운","low","춥다"]]},
+    {"row":7,"digest":"9ba81e034875644f25501daec6994248d8240e32056bc96991aef3b0e24358e4","translation":"저기요, 휴대폰님. 오늘 바람이 많이 부나요?","context":"애나가 휴대폰에 오늘 바람이 많이 부는지 물어봐요.","terms":[["excuse me","저기요","low","실례합니다"],["windy","바람이 많이 부는","low","바람이 부는"],["today","오늘","low"]]},
+    {"row":16,"digest":"0056345c072c9819a9ae8572ab338e6fe90d5a89256819d105e6fb6bb687c591","translation":"오늘은 따뜻하고 화창해서 워싱턴 D.C.를 둘러보기 딱 좋은 날씨예요.","context":"애나가 도시를 구경하기 좋은 날이라고 말해요.","terms":[["weather","날씨","low"],["warm","따뜻한","low","따뜻하다"],["sunny","화창한","low","햇빛이 잘 드는"],["great for","~하기에 딱 좋은","medium","~하기에 좋은"]]},
+    {"row":17,"digest":"c6608b57c033ee93f2cd69657036b0f85c7aa5baaa9c9f1721240acfa7dcebc0","translation":"휴대폰님! 따뜻하고 화창하기는커녕 춥고 바람 불고 눈까지 오잖아요!","context":"애나가 예상과 다른 날씨에 놀라 휴대폰에 항의해요.","terms":[["snowy","눈이 오는","low","눈이 내리는"]]},
+    {"row":20,"digest":"589f08520337421a43e03acf4288f7fa9fb5ab6967469b2e34464a271b8fad61","translation":"워싱턴은 날씨가 자주 바뀌어요. 꼭 일기 예보를 확인하세요. 제대로 된 예보를요.","context":"애나가 날씨가 자주 변하니 맞는 예보를 확인하라고 당부해요.","terms":[["often","자주","low","종종"],["check the forecast","일기 예보를 확인하다","medium","날씨 예보를 확인하다"]]}
+  ]
+}

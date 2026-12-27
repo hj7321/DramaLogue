@@ -1,0 +1,12 @@
+{
+  "episode": 5,
+  "heading": "Lesson 5: Where Are You?",
+  "digest": "e93e0f4838474acca2a762bb037375cd0ea0595d9a9e0c18beff1097c401826e",
+  "cues": [
+    {"row":2,"digest":"9edbed4569eef827b5c031f3a40dd90f70cb6f6cb7f35a1f84bad4db5fd3ce53","translation":"마샤, 저 주방에 있어요! 정말 예쁜 주방이네요!","context":"애나가 마샤에게 자신이 있는 곳을 알리고 주방을 칭찬해요.","terms":[["kitchen","주방","low","부엌"],["beautiful","아름다운","low","예쁜","아름답다"]]},
+    {"row":6,"digest":"963604de1135b6c584cfc17227e898d7f2080a2decf5ae3701d63128a55713d3","translation":"저는 거실에서 쉬어요. 마샤, 위층으로 올라가요!","context":"애나가 어디서 쉬는지 말한 뒤 마샤에게 함께 위층으로 가자고 해요.","terms":[["relax","쉬다","low","휴식을 취하다"],["living room","거실","low"],["upstairs","위층으로","low","위층에"],["go upstairs","위층으로 올라가다","medium","위층으로 가다"]]},
+    {"row":7,"digest":"0f21c0f2b62a39128f7c02ee7b4dcbc9c4b1b1bea2f01032d3d530395ad1d4dd","translation":"애나? 어디 있어요?","context":"마샤가 애나를 부르며 어디에 있는지 물어요.","terms":[["where are you","어디 있어요","low","어디에 있어요","어디야"]]},
+    {"row":8,"digest":"ea3413b7f165349415ccdc412d6ab3c10606e4f3a1d56f2ae6270662a4d8871b","translation":"마샤, 저 욕실에 있어요! 저는 욕실에서 씻어요.","context":"애나가 욕실에서 무엇을 하는지 이야기해요.","terms":[["bathroom","욕실","low","화장실"],["wash","씻다","low","몸을 씻다"]]},
+    {"row":9,"digest":"115a2d490c6459187c94adf4f49a8c2a340dc56c89c213f0e9f22289f6ea2fac","translation":"저는 침실에 있어요. 우리는 침실에서 자요.","context":"마샤가 지금 있는 방이 잠을 자는 곳이라고 설명해요.","terms":[["bedroom","침실","low"],["sleep","자다","low","잠을 자다"]]}
+  ]
+}

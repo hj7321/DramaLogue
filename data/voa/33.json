@@ -1,0 +1,13 @@
+{
+  "episode": 33,
+  "heading": "Lesson 33: Learning America's Sport",
+  "digest": "9e6a1e4bfc4bb53f1cf62a205b8b40a5ca382020cc0882a95af0e0a9fc3ff7cf",
+  "cues": [
+    {"row":5,"digest":"5173e07c1f9b0cf5c49785c2449561133f6b2498462c47b602a7d00cd1c64e80","translation":"민디! 도와줘! 바다에 상어랑 같이 있어!","context":"애나가 바다에서 상어를 보고 도움을 청해요.","terms":[["ocean","바다","low"],["shark","상어","low"],["help me","도와줘","low","도와주세요"]]},
+    {"row":2,"digest":"47399f65e3ecf8269473db7c16c2a2502241412867871acf73cbe93bae18f02a","translation":"시간이 됐어! 시간이 됐어! 정말 기대돼!","context":"동료가 기다리던 시간이 왔다며 들떠요.","terms":[["i can't wait","정말 기대돼","medium","빨리 보고 싶어"],["time","시간","low"]]},
+    {"row":6,"digest":"ec1902d3c3a9d7e96ab6324a180f4fe8a279b7826171315aedf67b01becf7436","translation":"애나, 한 번 더 해 볼게요.","context":"민디가 한 번 더 시도하겠다고 말해요.","terms":[["one more time","한 번 더","low","다시 한번"],["try","시도하다","low","해 보다"]]},
+    {"row":9,"digest":"3ccc9da7ee8f516af4987bc9e4c54cbb1231533251241bd0a4a3f040581e0fc8","translation":"고마워요, 애나. 답을 찾으면 전화해 주세요.","context":"민디가 답을 알아내면 연락해 달라고 부탁해요.","terms":[["give me a call","전화해 주세요","medium","전화해 줘"],["answer","답","low","정답"]]},
+    {"row":14,"digest":"1acdd0c3ec92259bb3fbf66561cb94d7bb16ebd166ff53b96bb9cea74da12106","translation":"민디, 민디, 우리가 답을 찾았어! 이제 나무 위 집으로 돌아갈 시간이야.","context":"애나가 답을 찾았다고 민디에게 알려요.","terms":[["find","찾다","low"],["return","돌아가다","low"],["it's time to","할 시간이다","medium"]]},
+    {"row":20,"digest":"a1244bc34e7780f1c307f94f4b320726fa156e9e8960911ab635ae38290bcbcf","translation":"여보세요, 민디? 거기 있어?","context":"애나가 민디가 듣고 있는지 확인해요.","terms":[["are you there","거기 있어요","low","거기 있어"]]}
+  ]
+}

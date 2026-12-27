@@ -1,0 +1,12 @@
+{
+  "episode": 4,
+  "heading": "Lesson 4: What Is It?",
+  "digest": "2088bd7607b53f2b435b1b39f59b88f2bfa3c4b2ce7508e362617dd42194ae1c",
+  "cues": [
+    {"row":6,"digest":"189c5157cfaaaf34067253cdc9137cbee09bf96641714c8d7cee2cba31e6c169","translation":"피트, 있잖아요. 전 워싱턴 D.C.에 온 지 얼마 안 됐어요. 도시가 참 커요.","context":"애나가 피트에게 새로 온 도시가 얼마나 큰지 이야기해요.","terms":[["you know","있잖아요","medium","있잖아"],["city","도시","low"],["big","큰","low","크다"]]},
+    {"row":7,"digest":"c5139960f5b99647a2cf558b105843ce20b6ee76234ea2a08483e1c3eef340d5","translation":"맞아요. 그래도 매일 조금씩 더 알아 가잖아요. 새 아파트는 어때요?","context":"피트가 도시 이야기를 하다가 애나의 새집이 어떤지 물어요.","terms":[["a little","조금","low","약간"],["every day","매일","low","날마다"],["learn","배우다","low","알아 가다"]]},
+    {"row":8,"digest":"703cd31425fef6e3d2d3578c56df7882122f48f0f53b943e665760439ea6e9ff","translation":"새 아파트는 정말 좋아요! 커피 마시러 가요!","context":"애나가 새집이 마음에 든다고 말하고 피트에게 커피를 마시자고 해요.","terms":[["great","아주 좋은","low","훌륭한","좋다"],["coffee","커피","low"],["let's get coffee","커피 마시러 가요","medium","커피 한잔해요","커피 마시러 가자"]]},
+    {"row":12,"digest":"824484a6e15889b344dd5faf6bb4cbc49a7b7a6806a390e6659aab3e880e1a93","translation":"그건 펜이 아니에요. 책이에요. 큰 책이네요.","context":"피트가 그 물건은 펜이 아니라 책이라고 알려 줘요.","terms":[["pen","펜","low"],["book","책","low"]]},
+    {"row":20,"digest":"c8a2351f99b2cf76f4be60e243eed245eee89983f9606cca3caa39c0314912d3","translation":"왜 세계 지도를 가지고 있어요?","context":"피트가 애나에게 세계 지도를 갖고 있는 이유를 물어요.","terms":[["map","지도","low"],["world","세계","low","세상"]]}
+  ]
+}

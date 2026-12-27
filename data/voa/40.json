@@ -1,0 +1,12 @@
+{
+  "episode": 40,
+  "heading": "Lesson 40: The Woods Are Alive",
+  "digest": "9e183ee26de5c76def8bb1b24e38ac363f8a259266c88cf97832918e38364b38",
+  "cues": [
+    {"row":12,"digest":"e95b1fe613a7f53ebac015964b2b0eddf268833b5a613a325d1d8f09102e8842","translation":"애나, 애나! 지금은 빠르고 시끄럽게 걷고 있잖아요. 천천히 조용히 걸어요.","context":"감독이 애나에게 걷는 속도와 소리를 조절해 달라고 해요.","terms":[["slowly","천천히","low"],["quietly","조용히","low"],["quickly","빠르게","low","빨리"]]},
+    {"row":11,"digest":"7f4df44a72414b1bfac5df091a65a0e080679c62449943ea4cefbb52be90af7c","translation":"네, 그 정도면 충분히 커요. 25쪽을 펴 봅시다. 이 장면에서는 숲을 천천히 조용히 지나가는 거예요.","context":"감독이 다음 장면의 동작을 설명해요.","terms":[["scene","장면","low"],["turn to","펼치다","medium","페이지를 펴다"],["woods","숲","low"],["loud enough","충분히 큰","low"]]},
+    {"row":13,"digest":"0b1cd6940d5c975c9f48c01f90d9060841fe05eb031669733ffcb66de8adf2ea","translation":"천천히 조용히 걷고 있어요. 걷고 있다고요…","context":"애나가 감독의 지시에 자신이 걷는 방식을 설명해요.","terms":[["walk","걷다","low"]]},
+    {"row":25,"digest":"c4e7767280889f1db6e5ca7716adb6bb7bdd4511ba14c457cf869c76d910c40f","translation":"있잖아요, 애나. 당신에게 딱 맞는 역할이 있는 것 같아요.","context":"감독이 애나에게 잘 어울릴 역할을 떠올려요.","terms":[["part","역할","medium","배역"],["perfect","완벽한","low","딱 맞는"]]},
+    {"row":26,"digest":"5697b3af52e01316b1e38ebbbb483a1c5ab039622bd22fcd74ce570ed4ffb744","translation":"의상은 뒤쪽에 있어요. 가서 입어 보세요.","context":"감독이 의상이 있는 위치를 알려 주며 착용을 부탁해요.","terms":[["costume","의상","low"],["in the back","뒤쪽에","low"],["try it on","입어 보다","medium","입어 보세요"]]}
+  ]
+}

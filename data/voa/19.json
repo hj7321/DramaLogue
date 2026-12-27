@@ -1,0 +1,13 @@
+{
+  "episode": 19,
+  "heading": "Lesson 19: When Do I Start?",
+  "digest": "c3cca3c67e6ba996b897b9f136fd7e3bb6899bfea256ccb7d7222261493e02a8",
+  "cues": [
+    {"row":4,"digest":"f14dbd15427884bf924447798a8340b857fbac261a4c3cfecf5536ddfb22ce76","translation":"도착하면 제 사무실로 와 주세요. 전할 중요한 소식이 있어요.","context":"위버 씨가 애나에게 도착하는 대로 사무실에 들러 달라고 해요.","terms":[["arrive","도착하다","low"],["office","사무실","low"],["important","중요한","low","중요하다"]]},
+    {"row":8,"digest":"f25091624a618cfbf38243e72e24add8ee3381d8a4fc3954477c37e768181532","translation":"좋은 소식이요. 아니… 그래요, 나쁜 소식이요.","context":"애나가 좋은 소식을 골랐다가 나쁜 소식으로 마음을 바꿔요.","terms":[["good news","좋은 소식","low","기쁜 소식"],["bad news","나쁜 소식","low","안 좋은 소식"]]},
+    {"row":16,"digest":"2d6dabec50e2d0c22c6d322f518f99bf093e2ff8b14e895200afa2a594aa3373","translation":"감사합니다, 위버 씨. 그런데 그게 다 무슨 뜻이에요?","context":"애나가 위버 씨에게 방금 한 말의 뜻을 물어요.","terms":[["mean","의미하다","low","뜻하다"]]},
+    {"row":18,"digest":"18a8a862ba8ca1b6473211ca17c9a0b288f85ea87c7853ef27d7c2a7102ab94e","translation":"어린이 프로그램이라니… 정말 멋져요! 언제부터 시작하나요?","context":"애나가 어린이 프로그램을 맡게 돼 기뻐하며 시작 날짜를 물어요.","terms":[["show","프로그램","low","방송 프로그램"],["awesome","멋진","low","굉장한","멋지다"],["start","시작하다","low"]]},
+    {"row":19,"digest":"5357bd5ffce8fa9dc7d68557cb9cf91950ee5a49ee710923b5bfc47059659ecd","translation":"다음 달에 시작해요. 프로그램에 쓸 아이디어를 생각해 보세요.","context":"위버 씨가 애나에게 언제 시작하는지 알려 주고 아이디어를 내 보라고 해요.","terms":[["next month","다음 달","low","다음달"]]},
+    {"row":23,"digest":"f3821b8a43a925911280f6ff5f50f378e1dea89914f18372bdce9dc50698235f","translation":"좋은 아이디어들이네요, 애나. 가서 좀 더 생각해 보세요… 본인 책상에서요.","context":"위버 씨가 애나의 아이디어를 칭찬하며 자리로 돌아가 더 생각해 보라고 해요.","terms":[["think of","생각해 내다","medium","떠올리다","생각하다"],["desk","책상","low"]]}
+  ]
+}

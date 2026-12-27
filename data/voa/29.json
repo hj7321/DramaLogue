@@ -1,0 +1,13 @@
+{
+  "episode": 29,
+  "heading": "Lesson 29: A Long Time Ago",
+  "digest": "486d754059cd87bd3e9571bc1a6f898e27991cd7fc99b90ace1f4787f4d22b84",
+  "cues": [
+    {"row":2,"digest":"e8e0cdbddbec6fc2e583c6a21c3b0dded03948ad0a631847f3c35f834b57b699","translation":"고마워. 이거 좋은 생각이었어. 야외에서 일하니까 좋네.","context":"애나가 밖에서 일하는 게 마음에 든다고 말해요.","terms":[["good idea","좋은 생각","low"],["outdoors","야외에서","low","밖에서"]]},
+    {"row":4,"digest":"b52ca790206b0191d1fdc0f654dead7d84ec566f20439d46ea1bd73e6286036b","translation":"피곤해. 오늘 회사에서 바쁜 하루를 보냈어. 그런데 아직도 할 일이 있어!","context":"애나가 바쁜 하루를 보낸 뒤에도 일이 남았다고 해요.","terms":[["tired","피곤한","low","피곤하다"],["at work","직장에서","low","회사에서"],["still","아직","low"]]},
+    {"row":7,"digest":"df84654680ac56bd07a596c2c73fa209cbf7185fc8dd045772c3e7c71559f0cf","translation":"나도 정말 바빠, 애나. 이제 일하자.","context":"마샤가 함께 일을 시작하자고 해요.","terms":[["get to work","일을 시작하다","medium","일에 착수하다"],["busy","바쁜","low","바쁘다"]]},
+    {"row":9,"digest":"1461e784a06d48f2cd5154bf44a2f6a0d110540317e0ffa6a3ac9f24c23e9f45","translation":"저건 포드 극장 광고야. 새 공연을 한대.","context":"마샤가 광고에 나온 공연을 설명해요.","terms":[["advertisement","광고","medium"],["show","공연","low"]]},
+    {"row":25,"digest":"e7eba2b2e240ae67f5610d7f220ab8f77cb84038bf4a431a02cdca19c0df7067","translation":"그거 알아, 마샤? 어릴 때 꿈은 정말 중요해.","context":"애나가 어린 시절 꿈의 의미를 이야기해요.","terms":[["important","중요한","low","중요하다"],["childhood","어린 시절","medium"],["dream","꿈","low"]]},
+    {"row":29,"digest":"2487c1f61430a8dbc0c6f58542277f9f477c419399953b645f5888bb40b814a6","translation":"우리 어릴 때 꿈을 이루러 가자.","context":"애나가 함께 꿈을 실현하자고 제안해요.","terms":[["come true","이루어지다","medium","실현되다"],["childhood dreams","어릴 때 꿈","low"]]}
+  ]
+}

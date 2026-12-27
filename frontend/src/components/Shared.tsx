@@ -47,7 +47,7 @@ export function Modal({ title, children, onClose, compact = false, className = '
 }
 
 export const languageNames: Record<string, string> = { en: '영어', ja: '일본어', ko: '한국어' };
-export const mediaNames: Record<string, string> = { live_action_series: '실사 드라마', tv_series: 'TV 시리즈', anime_series: '애니메이션', film: '영화', other: '세부 유형 미확인' };
+export const mediaNames: Record<string, string> = { live_action_series: '실사 드라마', tv_series: 'TV 시리즈', anime_series: '애니메이션', educational_series: '영어 학습 시리즈', film: '영화', other: '세부 유형 미확인' };
 export const statusNames: Record<string, string> = { metadata_only: '목록 정보만', text_listed: '대사 자료 목록 확인', original_verified: '원문 확인 · 권리 별도', rights_blocked: '권리 확인 전', demo: '가상 데모 작품' };
 export const countryNames: Record<string, string> = { US: '미국', GB: '영국', JP: '일본', KR: '한국', USA: '미국', UK: '영국', 'United States': '미국', 'United Kingdom': '영국', Japan: '일본', 'South Korea': '한국' };
 export function countriesLabel(countries: string[], locale: UiLanguage = 'ko') { const t = translator(locale); return [...new Set(countries.map((country) => t(countryNames[country] ?? (/^Q\d+$/.test(country) ? '추가 제작 지역(출처 참조)' : country))))].join(' · ') || t('제작 지역 미확인'); }

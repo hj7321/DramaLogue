@@ -1,0 +1,13 @@
+{
+  "episode": 30,
+  "heading": "Lesson 30: Rolling on the River",
+  "digest": "820ea53faf2544ad553f199bd449faa8e0bf0192e4b69de25f1031b971f4844c",
+  "cues": [
+    {"row":6,"digest":"55ed93dfa2fe86c2940e1add196e8baa45227a16f9695c1dc576b56bc902c312","translation":"나 여기서 일해. 있잖아, 작가로 사는 건 쉽지 않아.","context":"피트가 일하는 곳과 작가 생활의 어려움을 이야기해요.","terms":[["writer","작가","low"],["work","일하다","low"],["not easy","쉽지 않은","low","쉽지 않다"]]},
+    {"row":8,"digest":"df31849ef2731c7cb863a31cf8262a2877f48633db52d4a6a8bbc4d55e102ddb","translation":"하지만 이 일은 정말 좋아. 강가에서 야외 근무를 하거든. 해산물도 마음껏 공짜로 먹을 수 있어!","context":"피트가 지금 하는 일이 좋은 이유를 설명해요.","terms":[["river","강","low"],["free","공짜의","low","무료인"],["seafood","해산물","low"]]},
+    {"row":14,"digest":"9e32b84d09c73d18e5a2801d99a89ee2215d25e3405ea918c3dceabb6640e5f5","translation":"물론이지. 따라와. 새우는 얼마나 줄까?","context":"피트가 필요한 새우의 양을 물어요.","terms":[["sure thing","물론이지","medium","그럼요"],["follow me","따라오세요","low","따라와"],["shrimp","새우","low"]]},
+    {"row":21,"digest":"8a11b44a575819d7c932128e41f2f64829e2a7e69031f291eb5f35e6092155b2","translation":"더 큰 게를 사는 게 좋겠어. 살이 제일 많거든.","context":"피트가 살이 많은 게를 고르는 법을 알려 줘요.","terms":[["crab","게","low"],["meat","살","medium","살코기"]]},
+    {"row":29,"digest":"e3d64944fa1291f9fec8d174e4358300e278750266217a0d7435a3619396d3ea","translation":"애나, 해산물 먹는 걸 정말 좋아하네. 물가에서 자랐어?","context":"피트가 애나에게 어린 시절을 어디서 보냈는지 물어요.","terms":[["grow up","자라다","low","성장하다"],["water","물","low"]]},
+    {"row":34,"digest":"66e16dfa898f51f1dca61595b9619206fcce83dadaf789e3f4be21a56d16f902","translation":"특별한 배야, 피트. 아무튼 도와줘서 고마워. 나중에 봐!","context":"애나가 피트에게 감사를 전하고 헤어져요.","terms":[["special","특별한","low"],["see you later","나중에 봐","low","나중에 만나요"]]}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "episode": 14,
+  "heading": "Lesson 14: How About This?",
+  "digest": "5e2490c3045e8400db84fd0dc8b0c28a10a4f39fe053167c852d8ba571cc2a49",
+  "cues": [
+    {"row":5,"digest":"3577932df713c8f276794591c6217d4a87d8696a750f1183974685819b7af3a1","translation":"멋져요! 청바지랑 티셔츠는 어때요?","context":"애나가 편한 옷차림을 제안해요.","terms":[["jeans","청바지","low"],["how about","어때요","low","어때"],["awesome","멋진","low","멋지다"]]},
+    {"row":6,"digest":"70f08bd786ad97a9ce2fe7ff470c42f19f5486b9fb9ce7b777f892bd358d35c1","translation":"안 돼요! 청바지에 티셔츠는 너무 편한 옷차림이에요. 좀 더 격식 있는 건 어때요?","context":"지니가 애나에게 다른 옷차림을 권해요.","terms":[["casual","격식을 차리지 않은","low","편한"],["formal","격식 있는","medium","격식을 갖춘"]]},
+    {"row":8,"digest":"ef53fc48136d3a583c11aaa7e03c88d3fe0ad437bb12425a23ddc87d404ca62a","translation":"와! 지니, 이 원피스 정말 예뻐요. 그런데 사이즈가 안 맞아요. 너무 작아요.","context":"애나가 옷은 마음에 들지만 크기가 맞지 않는다고 해요.","terms":[["dress","원피스","low","드레스"],["size","사이즈","low","크기"],["too small","너무 작은","low","너무 작다"]]},
+    {"row":11,"digest":"7a2175511f7a4b06a051135815780bf216e6f5d072dc48d5066d766bc3baa712","translation":"초록색 원피스를 벗어요. 초록색 셔츠랑 치마를 입어 봅시다.","context":"지니가 다른 옷을 입어 보자고 제안해요.","terms":[["take off","벗다","low"],["skirt","치마","low"],["try","입어 보다","low","입어보다"]]},
+    {"row":13,"digest":"7afa981a330d8c7c5a38c3e891aca2c5d4d343ea7f3b51cf5d6f9d8b29f5b7df","translation":"네, 맞는 사이즈는 중간 크기예요. 다시 해 보죠.","context":"지니가 적당한 사이즈를 알려 주고 다시 시도해요.","terms":[["medium","중간 크기","low","중간"],["try again","다시 해 보다","low","다시 시도하다"]]},
+    {"row":14,"digest":"5bf4ff266d0a3cb0b82afdeafcb281b4c6b29c9220cf0e161d0eedc2c1ec26e9","translation":"아, 이 옷차림은 마음에 안 들어요.","context":"애나가 지금의 옷차림에 대한 의견을 말해요.","terms":[["outfit","옷차림","medium","복장"]]}
+  ]
+}

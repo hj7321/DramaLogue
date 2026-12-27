@@ -1,0 +1,13 @@
+{
+  "episode": 45,
+  "heading": "Lesson 45: This Land is Your Land",
+  "digest": "aa1978d751e237cff87aaeb0c9d0ae5dce0aad420d9eb51d91bf74ac49cd4330",
+  "cues": [
+    {"row":4,"digest":"4e43288f4d97f17e6e81950ed0ca1a9744dd36d48540a77304195f405457c7d6","translation":"보고 싶은 곳을 전부 목록으로 적었어?","context":"마샤가 애나에게 여행지 목록을 작성했는지 물어요.","terms":[["place","장소","low","곳"],["make a list","목록을 만들다","low","목록을 작성하다"]]},
+    {"row":5,"digest":"7fb99c9038470f2a1844a887f5de96472975a1c1352a88579cdea3d3b3ccf5ab","translation":"응. 난 뉴욕시랑 자유의 여신상을 보고 싶어!","context":"애나가 가 보고 싶은 여행지를 말해요.","terms":[["want to","하고 싶다","low"],["see","보다","low"]]},
+    {"row":10,"digest":"2f2a9523413d10f16c7dcac13763ad1d5364695731dd2705c005781589c4b7e5","translation":"아주 오래 운전하게 될 거야. 그러니 지루해질 수도 있어.","context":"마샤가 긴 운전 시간을 걱정해요.","terms":[["for a long time","오랫동안","low","오래"],["get bored","지루해지다","medium"],["drive","운전하다","low"]]},
+    {"row":23,"digest":"72db07ae7ff1466d7deba3b604b05cd529a72366ee13180b0d11538dd4ef60be","translation":"자, 곧 뉴욕시에 도착할 거야!","context":"마샤가 뉴욕에 거의 다 왔다고 알려 줘요.","terms":[["arrive","도착하다","low"],["very soon","아주 곧","low","곧"]]},
+    {"row":35,"digest":"2880e28a00bc8f414cc40a63d47a11770aeda6fd2555d5d673df0cc125b4208c","translation":"와, 기분이 좀 나아졌어. 마샤, 넌 정말 남의 말을 잘 들어 줘.","context":"애나가 이야기를 들어 준 마샤를 칭찬해요.","terms":[["feel better","기분이 나아지다","low"],["listener","듣는 사람","medium","청자"]]},
+    {"row":42,"digest":"654d894879cdcfd66db43102ec2eb3cade65590750667aa53d2beb2f65af1e3c","translation":"해냈어, 마샤! 드디어 캘리포니아에 도착했어! 정말 아름다워!","context":"애나가 캘리포니아에 도착한 기쁨을 표현해요.","terms":[["we did it","해냈어","low","우리가 해냈어"],["made it to","도착했다","medium","마침내 도착했다"],["beautiful","아름다운","low","아름답다"]]}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "episode": 51,
+  "heading": "Lesson 51: A Good Habit",
+  "digest": "b2427ee0290e1506d779d2a4c7dcce5a3646c1e0f66054bcfb34d6cfaae0ea65",
+  "cues": [
+    {"row":15,"digest":"77dde4d4be5591ebde8f72dd6318a1b1d0b92331155b95e2c22a57c2183c7d21","translation":"애나, 매일 조금씩 훈련하는 건 들이면 좋은 습관이야. 한꺼번에 다 하지 말고!","context":"애슐리가 한 번에 몰아서 하지 말고 매일 연습하라고 조언해요.","terms":[["habit","습관","low"],["every day","매일","low"],["all at once","한꺼번에","medium","한 번에"]]},
+    {"row":16,"digest":"d5b03eaaa446f9e426658378aa5944fa86b2c842e90177f8818bc003d0b10d8f","translation":"조언 고마워, 애슐리. 그런데 난 특별한 경주에 나가거든.","context":"애나가 자신이 나갈 경주에 대해 말해요.","terms":[["advice","조언","low","충고"],["race","경주","low","경기"],["special","특별한","low"]]},
+    {"row":19,"digest":"2e34be56ff818a170328b5fb60692afad4f76868a8597277163bbcd79ad08ad4","translation":"그래, 그럼 행운을 빌어, 애나!","context":"애슐리가 애나를 응원해요.","terms":[["good luck","행운을 빌어","low","행운을 빕니다"]]},
+    {"row":28,"digest":"e960cee81eb50ace70a1c3bbd78ca9540116a90dfa0b3f1b7b8477f261363d9c","translation":"손님, 이 경주는 어린이용이에요. 아이들과 함께 뛰실 수 없어요.","context":"여성이 애나에게 참가 대상이 어린이라고 설명해요.","terms":[["children","어린이들","low","아이들"],["run","달리다","low","뛰다"]]},
+    {"row":29,"digest":"e6df6a8a4518ad01bf0b055c8ad624cde21d78dc3b9a48f1b5f92255b85c1741","translation":"아이들이요? 아이들이라니. 잘됐네요. 어쩌면 제가 이길 수도 있겠어요!","context":"애나가 어린이 경기라는 말을 듣고 우승 가능성을 떠올려요.","terms":[["win","이기다","low","우승하다"],["perfect","완벽한","low","딱 좋은"]]},
+    {"row":31,"digest":"340d44bb52fa5b11a1441ce22a13f03646ff9c41bdc46e80b5b68c8399ce6b6d","translation":"죄송해요. 당연하죠. 제 목표만 생각했어요.","context":"애나가 자기 목표에만 신경 썼다고 사과해요.","terms":[["goal","목표","low"],["of course","물론","low","당연하죠"],["thinking of","생각하는 중인","medium"]]}
+  ]
+}

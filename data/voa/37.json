@@ -1,0 +1,14 @@
+{
+  "episode": 37,
+  "heading": "Lesson 37: Let's Agree to Disagree",
+  "digest": "b37b7eefb71c68a302094fd74979fc38a8b2f9e21ed88b2adedf5011e3adc982",
+  "cues": [
+    {"row":4,"digest":"b6fc4a8542b277b1026fa72b3dcf0794c3fddfa47eece11c59972b391dd6b52a","translation":"고맙습니다. 안녕하세요. 이 가방이 당신 건가요?","context":"애나가 가방 주인을 찾으려고 물어봐요.","terms":[["bag","가방","low"],["yours","당신의 것","low","네 것"]]},
+    {"row":1,"digest":"0cf3bb46788a870438de7731eb45a86b3d991a55625b70a2e77302181d6ad8d7","translation":"아뇨. 제 게 아니에요. 저분 것일지도 몰라요.","context":"질 박사가 물건이 자기 것이 아니라고 말하며 다른 주인을 짐작해요.","terms":[["mine","내 것","low","제 것"],["might be","일지도 모른다","medium","일 수도 있다"]]},
+    {"row":9,"digest":"86dd09b44028a477155c97bb07106423d58a74899361c9cacbbc2022920e0dfb","translation":"그런데 시골에 사는 게 좋아요, 도시에 사는 게 좋아요?","context":"필이 애나에게 살고 싶은 곳을 물어요.","terms":[["country","시골","low","전원"],["city","도시","low"],["live","살다","low","거주하다"]]},
+    {"row":14,"digest":"ff3e9dc3e9f3878eeccafdd3933bfde103f6b71cc0398effb806106801bf5998","translation":"전 생각이 달라요. 다양한 건물들이 모두 아름답다고 생각해요. 여러 사람을 구경하는 것도 좋아하고요.","context":"애나가 도시의 건물과 사람들을 좋아하는 이유를 설명해요.","terms":[["disagree","동의하지 않다","low","의견이 다르다"],["beautiful","아름다운","low","아름답다"],["different","다양한","low","다른"]]},
+    {"row":16,"digest":"c2258b10101d29bb5937a7bdca0993ffdb5c02a207dc2940fb858d85c8255770","translation":"그건 동의해요. 시골 사람들은 친절하죠. 하지만 도시 사람들이 무례하다고 생각하진 않아요. 그냥 바쁜 거죠.","context":"애나는 시골 사람들의 친절함에는 동의하지만 도시 사람들에 대해서는 다른 의견을 내요.","terms":[["agree","동의하다","low"],["friendly","친절한","low","친절하다"],["rude","무례한","medium","무례하다"],["busy","바쁜","low","바쁘다"]]},
+    {"row":24,"digest":"77534752220e1529216285539ce63c6feedf11714414a4ffda277af02c1e05a0","translation":"자, 가서 사람들에게 인사해 봐요.","context":"애나가 다른 사람들에게 직접 인사를 건네 보자고 제안해요.","terms":[["come on","자","low","어서"],["say \"hello\"","인사하다","low"]]},
+    {"row":25,"digest":"ef5275f53eefb150303424f335091ba3399bd571b078bccaf39f309bc4d244d1","translation":"꼭 남과 의견이 같을 필요는 없어요. 사람들에겐 각자의 의견이 있고 우리에겐 우리 의견이 있죠. 흔히 말하듯, 서로 의견이 다르다는 데는 언제든 동의할 수 있잖아요! 다음에 만나요! 안녕하세요!","context":"애나가 의견이 달라도 서로 인정할 수 있다고 말하며 인사를 건네요.","terms":[["opinion","의견","medium","견해"],["agree to disagree","서로 의견이 다름을 인정하다","high","의견 차이를 인정하다"],["until next time","다음에 만나요","low"]]}
+  ]
+}

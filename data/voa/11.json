@@ -1,0 +1,13 @@
+{
+  "episode": 11,
+  "heading": "Lesson 11: This Is My Neighborhood",
+  "digest": "74bc225c364cde0113fc3f63a2d9439804fd5c00e315f13219380a2cd169301a",
+  "cues": [
+    {"row":5,"digest":"13d39866aff3af4d5e4afe9be34fa593dea1952f4f3b8aa07663cdd26257c6e0","translation":"마샤, 여기서 책을 반납할 수 있어.","context":"애나가 책을 돌려줄 장소를 마샤에게 알려 줘요.","terms":[["return","반납하다","low","돌려주다"],["book","책","low"]]},
+    {"row":2,"digest":"cb0d7e42f017cc7218f7f009ea33236a9f6dd2a825a2f39e045278e6124b6b53","translation":"이 길모퉁이에 있어.","context":"마샤가 길모퉁이를 기준으로 위치를 알려 줘요.","terms":[["on the corner","모퉁이에","low","길모퉁이에"],["street","길","low","거리"]]},
+    {"row":8,"digest":"4be1f79e60f0d0d9097d00cd22ef25118f3d60f78cea2ad60a0e144f1e69533b","translation":"음, 아니야. 우체국은 여기서 멀어. 하지만 가게 맞은편에 우체통이 있어.","context":"마샤가 우체국 대신 가까운 우체통의 위치를 알려 줘요.","terms":[["post office","우체국","low"],["across from","맞은편에","medium","건너편에"],["mailbox","우체통","low"]]},
+    {"row":12,"digest":"f60e901ae4e98c4787684e76a07a72d8c060f392baa3beed4a0d2d40688b5e82","translation":"아니. 이 근처에 은행이 있어?","context":"애나가 가까운 은행을 찾아요.","terms":[["bank","은행","low"],["near here","이 근처에","low","이 근처"]]},
+    {"row":14,"digest":"76d2d9457858e2a9d1d0dcd272128c33bb058c6d330fc4ada1d7e6d346a537a8","translation":"고마워, 마샤. 넌 우리 동네를 정말 잘 아는구나.","context":"길을 안내받은 애나가 마샤에게 감사를 전해요.","terms":[["neighborhood","동네","low","이웃"],["so well","아주 잘","low"]]},
+    {"row":15,"digest":"02b9f6ce54144d682a0898aedae872eef5d172a7517797e576620a3295601418","translation":"이제 현금이 있어. 우표를 살 수 있겠다.","context":"애나가 우표를 살 현금을 마련했어요.","terms":[["cash","현금","low"],["stamp","우표","low"],["buy","사다","low"]]}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "episode": 24,
+  "heading": "Lesson 24: Yesterday Was Amazing!",
+  "digest": "2b2109fd3722d7c7f029e758d1f0d14136b664b3f4c8f6fec7f6c1b238c946eb",
+  "cues": [
+    {"row":1,"digest":"ae058abea904c633738232617edb5f4ff72adf89b7db7095aed12f2a85e0f2c5","translation":"어제는 정말 최고의 하루였어요. 고향에 있는 친구에게 어제 이야기를 들려주고 싶어요. 그래서 그 친구에게 편지를 쓰고 있어요!","context":"애나가 어제 겪은 일을 고향 친구에게 전하려고 펜을 들어요.","terms":[["yesterday","어제","low"],["amazing","놀라운","low","굉장한","멋진"],["back home","고향에","medium","고향에서","고향에 있는"],["letter","편지","low"]]},
+    {"row":9,"digest":"1894a213c027282e67dd441e800679fcbac4ba5fe87d28c75b4277646725dd6c","translation":"저분들이 바스크 전통 음식을 만들고 있어요.","context":"애나가 바스크 음식을 요리하는 사람들을 소개해요.","terms":[["traditional","전통적인","medium","전통의"],["food","음식","low"]]},
+    {"row":13,"digest":"fe39223daad2395fb0d3d46dbffee00e87920736c3f6e3fcc18ab6efc32baee8","translation":"정말 아름답네요! 이건 바스크 전통 예술이에요.","context":"애나가 바스크 예술 작품을 보고 감탄해요.","terms":[["beautiful","아름다운","low","아름답다","예쁜"],["art","예술","low","미술"]]},
+    {"row":14,"digest":"617b1761b41f51a50ff314acc7d87b3f6d253c8b662aa6014d35c485f40d363f","translation":"저분들은 바스크 전통 배를 만들고 있어요. 이 축제 정말 재미있네요!","context":"애나가 배를 만드는 모습을 보며 축제를 즐겨요.","terms":[["ship","배","low","선박"],["festival","축제","low"],["a lot of fun","정말 재미있는","low","아주 재미있다","아주 재미있는 일"]]},
+    {"row":16,"digest":"756a461bcd985afe746b64fdc5d6efa6f78d14526db7fab3c1ab6a4c0607db10","translation":"방금 누가 그런 말을 했죠? 전 친구들에게 편지를 써서 오늘 있었던 일을 들려주고 싶어요!","context":"애나가 누가 말했는지 묻고 친구들에게 편지를 쓰고 싶다고 해요.","terms":[["write","편지를 쓰다","low","쓰다"]]}
+  ]
+}

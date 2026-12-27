@@ -1,0 +1,13 @@
+{
+  "episode": 12,
+  "heading": "Lesson 12: Meet My Family",
+  "digest": "18275e7f002609b8668007ea001ae91db6fbc4bcb1226fa4fff81efc71d12f7f",
+  "cues": [
+    {"row":5,"digest":"2e34f273321b722e6a738cdc0c3f17e4afd798711cceda4b1a25bd7f9217507f","translation":"가족 생각을 하고 있어. 집이 그리워.","context":"애나가 가족과 떨어져 지내는 마음을 털어놔요.","terms":[["family","가족","low"],["homesick","집이 그리운","medium","향수병에 걸린"],["thinking about","생각하고 있는","medium"]]},
+    {"row":12,"digest":"d6986140bec321e934f04cd8f42543ddc71389a1913af6f1545bc3af4c3b9fc3","translation":"부모님은 로데오에서 농담을 하셔. 사람들을 웃기시지.","context":"애나가 부모님이 사람들을 어떻게 즐겁게 하는지 설명해요.","terms":[["joke","농담","low"],["laugh","웃다","low"],["make people laugh","사람들을 웃기다","medium"]]},
+    {"row":14,"digest":"010d82e64bf7041b31c4f47c89564318de2b0c38962f2a399cf4d44faac0444a","translation":"사진 속 저 여자는 누구야?","context":"마샤가 가족사진을 보며 질문해요.","terms":[["picture","사진","low"],["in the picture","사진 속에","low","사진에서"]]},
+    {"row":23,"digest":"ef81da7a64f9c60c5cb66936b9aaef21b708a7b9aebddd1fd4b5f6154b9e7c6b","translation":"내 사촌들이야. 존 삼촌의 딸과 아들이지.","context":"애나가 사진 속 사촌들과의 관계를 설명해요.","terms":[["cousin","사촌","low"],["daughter","딸","low"],["son","아들","low"]]},
+    {"row":25,"digest":"1aef4fb0fac6ebe680c035a8f9fd04a01af3b9c99b56f2fef4686d7678d41842","translation":"그 사람들은 양을 키우고 스웨터를 만들어.","context":"애나가 가족들이 하는 일을 말해요.","terms":[["raise","기르다","medium","키우다"],["sheep","양","low"],["sweater","스웨터","low"]]},
+    {"row":28,"digest":"387aab3fbe95cd2f3c277f90a5c5a90d4c221fb06bb9e35dc3cc760cd7e07262","translation":"정말 기분이 나아졌어. 들어 줘서 고마워. 사진이 더 많아!","context":"가족 이야기를 한 애나가 마음이 한결 나아졌다고 해요.","terms":[["feel better","기분이 나아지다","low","나아지다"],["thanks for listening","들어 줘서 고마워","low","들어줘서 고마워"]]}
+  ]
+}

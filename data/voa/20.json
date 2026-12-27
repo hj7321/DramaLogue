@@ -1,0 +1,13 @@
+{
+  "episode": 20,
+  "heading": "Lesson 20: What Can You Do?",
+  "digest": "68c0866c3f486e96223cf8c2a844060bf0268d856785a2e7d60c757079933947",
+  "cues": [
+    {"row":2,"digest":"56f297fefef23d4073ff268bd8dfd899aab7568b2349fd5f64d92428e774b4d3","translation":"좀 달라 보이네요. 수염이… 정말 많이 자랐어요.","context":"애나가 피트의 달라진 모습에서 턱수염을 눈여겨봐요.","terms":[["look different","달라 보이다","low","다르게 보이다"],["beard","턱수염","low","수염"]]},
+    {"row":10,"digest":"cc5cb6f7da4d20e4e3fd0c56ba4070e553270f4f28fbb4d4c44f87d4aef1f2de","translation":"누구에게나 잘하는 게 있어요. 피트도 자기가 뭘 잘하는지 찾아봐야 해요.","context":"애나가 피트에게 자신이 잘하는 일을 찾아보라고 해요.","terms":[["skill","기술","low","재주","능력"],["find","찾다","low","찾아내다"]]},
+    {"row":12,"digest":"9f5f57b47ba468d8b3d85a78697a7e6327d0cb92766f617c763db9f2c148b3f0","translation":"피트, 저는 질문을 잘해요. 몇 가지 물어볼게요.","context":"애나가 피트의 재주를 알아보려고 질문을 꺼내요.","terms":[["good at","~을 잘하는","low","잘하다","~에 능숙한"],["let me ask you","제가 물어볼게요","medium","물어볼게요","하나 물어볼게요"]]},
+    {"row":23,"digest":"d0cdaeb7ef3f9df3fffc227526e26315de5fdadf20169237c0e382ce443ed2b3","translation":"아니요, 전 운전만 하면 늘 잠이 들어요.","context":"택시나 버스를 운전해 보라는 말에 피트가 왜 어려운지 설명해요.","terms":[["drive","운전하다","low"],["fall asleep","잠들다","medium","잠이 들다"]]},
+    {"row":26,"digest":"26c9fccc5b2b4fa08d2e0ae04fd9e1a1e231d900a614da0f1a1e032ff4399ea8","translation":"요리할 줄 알아요? 식당에서 요리사로 일할 수도 있잖아요.","context":"애나가 피트에게 요리 솜씨가 있는지 물어요.","terms":[["cook","요리하다","low","음식을 만들다"],["chef","요리사","low","주방장"]]},
+    {"row":32,"digest":"160d52d787e93454727d4fcbd994ef4173d0d955512a96c2f40232ebafc669ea","translation":"피트, 팔로워가 정말 많네요! 글을 써서 돈을 벌 수 있겠어요!","context":"애나가 피트의 팔로워 수를 보고 글쓰기로 수입을 올릴 수 있다고 말해요.","terms":[["a lot of","많은","low","아주 많은"],["make money","돈을 벌다","low","돈 벌다"]]}
+  ]
+}

@@ -1,0 +1,46 @@
+[
+  {
+    "id": "voa:lets-learn-english-level-1",
+    "title": "Let's Learn English - Level 1",
+    "original_title": "Let's Learn English - Level 1",
+    "aliases": [
+      "VOA",
+      "VOA Learning English",
+      "VOA Let's Learn English",
+      "VOA Let's Learn English - Level 1",
+      "VOA Let’s Learn English - Level 1",
+      "Let’s Learn English - Level 1",
+      "Let's Learn English Level 1",
+      "Let’s Learn English",
+      "Lets Learn English",
+      "렛츠 런 잉글리시",
+      "렛츠 런 잉글리쉬",
+      "브이오에이",
+      "미국의 소리",
+      "Lesson 1: Welcome!",
+      "VOA 1화"
+    ],
+    "media_type": "educational_series",
+    "countries": [
+      "US"
+    ],
+    "original_language": "en",
+    "text_languages": [],
+    "year": null,
+    "source_id": "voa-learning-english",
+    "source_url": "https://learningenglish.voanews.com/p/5644.html",
+    "status": "metadata_only",
+    "is_demo": false,
+    "verified_episode_count": null,
+    "declared_episode_count": 52,
+    "provenance": {
+      "title": "https://learningenglish.voanews.com/p/5644.html",
+      "countries": "https://learningenglish.voanews.com/p/6021.html",
+      "media_type": "https://learningenglish.voanews.com/p/5644.html",
+      "original_language": "https://learningenglish.voanews.com/p/5644.html",
+      "declared_episode_count": "https://learningenglish.voanews.com/p/5644.html",
+      "aliases": "DramaLogue 검색용 별칭",
+      "metadata_checked_at": "2026-12-27T00:49:46Z"
+    }
+  }
+]

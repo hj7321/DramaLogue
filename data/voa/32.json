@@ -1,0 +1,13 @@
+{
+  "episode": 32,
+  "heading": "Lesson 32: Welcome to the Treehouse!",
+  "digest": "e04364df4a5f171de970aed19bb0e2cbd7c182fd0ff3509ed3e825dca76942b2",
+  "cues": [
+    {"row":5,"digest":"18d51a553af0f8a5ee8c2f2b0d36f4bc0201bd7d4885c29784dfc98ed2b3a5fd","translation":"회의실에 있어요. 회의실에 있다고요.","context":"위버 씨가 사람들이 있는 곳을 반복해서 알려 줘요.","terms":[["conference room","회의실","low"],["room","방","low","실"]]},
+    {"row":7,"digest":"c0f706e0dac85b77cedd0dfe837f0a53da4c3cb22e38f5c0329536dc9aa93e22","translation":"오늘은 제 새 프로그램을 보실 거예요. 마음에 드시면 좋겠어요.","context":"애나가 새 프로그램을 소개하며 기대를 전해요.","terms":[["show","프로그램","low","방송"],["i hope","바라요","medium","이면 좋겠어요"],["watch","보다","low","시청하다"]]},
+    {"row":24,"digest":"1ced7a88c7d6f4d156c796c6ac5e93aaab6936764d76c9c4cd211136668fd8c0","translation":"정말 좋은 질문이에요! 민디, 우리가 그분에게 답을 찾아 드려야 해요!","context":"애나가 민디에게 함께 답을 찾자고 해요.","terms":[["question","질문","low"],["answer","답","low","대답"],["find","찾다","low"]]},
+    {"row":26,"digest":"e269abe73913f0e732bce8b77e604cab022e31c0859943b37d872da7801db567","translation":"지금 여기가 어디죠? 민디, 지금 전 눈 덮인 산에 있어요!","context":"애나가 자신이 있는 곳을 확인해요.","terms":[["snowy","눈 덮인","low","눈이 많은"],["mountain","산","low"]]},
+    {"row":31,"digest":"e436aa4d572480a76fee5daeaa63c963a851d998b7c0346579ada7c3b65fa795","translation":"소리 지르지 말아요, 애나. 바다에서 서핑을 배울 수 있어요.","context":"민디가 애나를 진정시키며 서핑을 이야기해요.","terms":[["yell","소리치다","medium","소리 지르다"],["ocean","바다","low","대양"]]},
+    {"row":34,"digest":"d6f98fbd501a952474649999bc96de48080c0e3415569fdfb92839ffe8a7db94","translation":"민디, 좀 더 빨리 고쳐 줘요. 그리고 여기서 꺼내 줘요… 지금 당장!","context":"애나가 민디에게 빨리 도와 달라고 재촉해요.","terms":[["fix","고치다","low","수리하다"],["get me out of here","여기서 꺼내 줘","medium","여기서 나가게 해 줘"]]}
+  ]
+}

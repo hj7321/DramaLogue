@@ -1,0 +1,13 @@
+{
+  "episode": 16,
+  "heading": "Lesson 16: Where Are You From?",
+  "digest": "9432f2b41ee0de2500930dd770665a78e774e71e020fb9bddcf35969538c1a3b",
+  "cues": [
+    {"row":5,"digest":"d16155877361eac0da337855c935e5ea18deef57e852493e2c8d99547d02e465","translation":"어느 나라에서 오셨어요?","context":"애나가 상대의 출신 국가를 물어요.","terms":[["country","나라","low","국가"],["what country","어느 나라","low"]]},
+    {"row":18,"digest":"dc1ea473bd031cd6539f3baa675c975bb3c5a1078dc5d1b40db75ee776cef357","translation":"아! 실례합니다. 뉴스의 애나 마테오입니다. 질문 몇 가지 드려도 될까요?","context":"애나가 자신을 소개하며 잠시 시간을 내 달라고 해요.","terms":[["excuse me","실례합니다","low","저기요"],["question","질문","low"],["a couple of","몇 가지","medium","두어 개의"]]},
+    {"row":22,"digest":"ed4a432860c56939abd44c3aa21b11d043f31ed8f4ec0ea5c58e903ce71958fa","translation":"이름이 뭐고 어디서 오셨어요?","context":"애나가 이름과 출신지를 한꺼번에 물어요.","terms":[["name","이름","low"],["where are you from","어디서 오셨어요","low","어디 출신이에요"]]},
+    {"row":23,"digest":"020e008e1d36d7d26fe6ed88641147dd45aee2a5b044ae1b728e07dbabbffb34","translation":"제 이름은 루이예요. 중국에서 왔어요.","context":"루이가 이름과 출신 국가를 소개해요.","terms":[["my name is","제 이름은","low","내 이름은"],["i'm from","저는 ~에서 왔어요","low"]]},
+    {"row":33,"digest":"f722b35ab051ae07b9f5ae1f8d6b566311fe6286281070d44179a55c0480cca1","translation":"안녕하세요! 뉴스의 애나 마테오입니다. 질문 몇 가지에 답해 주실 시간 있으세요?","context":"애나가 인터뷰에 응할 시간이 있는지 물어요.","terms":[["answer","대답하다","low","답하다"],["have time","시간이 있다","low"]]},
+    {"row":40,"digest":"eeeb1b08922b4a6bf6e03eecff8f37380fd97379af9cf881531d1b2037ecd3fb","translation":"음, 저는 정부와 정치에 대해 배우는 걸 좋아해요.","context":"메르누시가 관심 있는 분야를 이야기해요.","terms":[["learn","배우다","low"],["government","정부","medium"],["politics","정치","medium"]]}
+  ]
+}

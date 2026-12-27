@@ -1,0 +1,13 @@
+{
+  "episode": 34,
+  "heading": "Lesson 34: What Will I Do?",
+  "digest": "84e48ed5187fb61e25e02f1a68d11f320dc597047a2f4e48632a6150aa1029ab",
+  "cues": [
+    {"row":5,"digest":"c08c16d6e2f6b1933434c858228e79f12c497dc8adcd4509fbfd4e09a2282009","translation":"안녕, 애나! 뭐가 필요해?","context":"지니가 애나에게 필요한 게 뭔지 물어요.","terms":[["need","필요하다","low"],["what do you need","뭐가 필요해","low"]]},
+    {"row":16,"digest":"f700fb21a47e1d72b6f8c50193f4b6e066706cfc61097afa0d44f1267ef94d31","translation":"걱정 마, 지니! 그렇게 할게!","context":"애나가 지니를 안심시켜요.","terms":[["don't worry","걱정 마","low","걱정하지 마"],["worry","걱정하다","low"]]},
+    {"row":20,"digest":"43470cf2883612179b785950563c914d789b08029247a1170b753d54336a5587","translation":"물론이죠! 우선 무슨 일을 하세요?","context":"애나가 상대의 직업부터 물어봐요.","terms":[["first","우선","low","먼저"],["what do you do","무슨 일을 하세요","medium","직업이 뭐예요"]]},
+    {"row":24,"digest":"c354e0e69e4694b0498d90f26c1414749ed56f0dfa0ac449c8f3fd5e93275b05","translation":"좋아요. 잠깐만요. 지금 이런 생각을 하시네요… 약 1년 뒤면 대학을 졸업하겠구나.","context":"애나가 상대방의 졸업 시기를 짐작해요.","terms":[["graduate from","졸업하다","medium"],["college","대학","low"],["about","약","low","대략"]]},
+    {"row":35,"digest":"6d562fbae1bca8f4a85b1c6f2dc0c7924787b8ae85f57443f933dcfc8f900f95","translation":"음, 오늘 여자 친구한테 결혼해 달라고 할 거예요. 제가 무슨 생각을 하고 있을까요?","context":"카베가 청혼 계획을 밝히며 자기 생각을 맞혀 보라고 해요.","terms":[["marry","결혼하다","low","~와 결혼하다"],["girlfriend","여자 친구","low","여자친구"]]},
+    {"row":39,"digest":"d37976dc33610a1e573370c6ae0980916420b14f2c887b734c69082c6dd29e7f","translation":"저 결혼식 올릴 수 있겠죠?","context":"카베가 결혼식을 올리게 될지 확인하고 싶어 해요.","terms":[["wedding","결혼식","low"]]}
+  ]
+}

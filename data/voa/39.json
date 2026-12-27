@@ -1,0 +1,13 @@
+{
+  "episode": 39,
+  "heading": "Lesson 39: It’s Unbelievable!",
+  "digest": "a532a0f08303665f4a6f80c0d1c367b52ff398a54096457c0f9e734c1d274b0f",
+  "cues": [
+    {"row":28,"digest":"6cb71184fe7167fbc51f08d8aecd667a655ebe3fab79f8b9b42d0d4ede430ec6","translation":"믿을 수가 없네!","context":"피트가 놀라움을 표현해요.","terms":[["unbelievable","믿을 수 없는","low","믿기 어려운"]]},
+    {"row":3,"digest":"f0891eb5df28f199f5f6a44cd6325e2ca01d64fc967786569abe91250981e5fc","translation":"네. 네, 맞아요. 그리고 이거… 불편하네요.","context":"애나가 잠시 망설인 뒤 불편하다고 말해요.","terms":[["uncomfortable","불편한","low","불편하다"]]},
+    {"row":13,"digest":"44ca2fd42feb6d628dc298a008f0d0506c1d100439970d05302000126d80f0c0","translation":"고마워요! 헤어 비 굿이라는 새 제품을 썼어요.","context":"애나가 사용한 제품의 이름을 말해요.","terms":[["product","제품","low","상품"],["use","사용하다","low","쓰다"],["new","새로운","low"]]},
+    {"row":29,"digest":"221b82f0f766613c02bea87f4a5c18b71a78105960b2c6645e53ff797a4731ee","translation":"피트, 난 네 광고를 믿었어. 그건 정직하지 못했어!","context":"애나가 광고를 믿었다며 피트에게 따져요.","terms":[["believe","믿다","low"],["ad","광고","low"],["dishonest","정직하지 않은","medium","부정직한"]]},
+    {"row":30,"digest":"baf3753e809f02f76619409ad160a4a7ecdb5c1e3e38b4adeb9ac441d10f0b9e","translation":"애나, 설마 광고에서 보는 걸 다 믿는 건 아니지?","context":"피트가 광고를 얼마나 믿는지 되물어요.","terms":[["everything","모든 것","low","전부"],["see","보다","low"]]},
+    {"row":32,"digest":"285df1a69b52a86bfae90f81bc99711bc11a3aa8cf9752335f7b400a4f884ae2","translation":"네 머리는 괜찮아질 거야. 그냥 몇 번만… 감으면 돼.","context":"피트가 애나에게 머리를 몇 번 감아 보라고 해요.","terms":[["hair","머리카락","low","머리"],["wash","감다","low","씻다"],["a couple of times","몇 번","medium","두어 번"]]}
+  ]
+}

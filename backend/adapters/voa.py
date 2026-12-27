@@ -1,0 +1,201 @@
+"""On-demand access to reviewed VOA Learning English Level 1 conversations."""
+
+from datetime import datetime, timezone
+from hashlib import sha256
+from functools import cache
+import json
+from threading import Lock
+import time
+from urllib.robotparser import RobotFileParser
+
+import httpx
+
+from backend.adapters.providers import ProviderUnavailable
+from backend.adapters.reviewed import Cue, Expression, ReviewedSource
+from backend.adapters.voa_page import DATA, LESSONS, ORIGIN, UNVERIFIED, digest, parse_page
+from backend.adapters.voa_review import CUES, EXPRESSIONS
+
+WORK_ID = "voa:lets-learn-english-level-1"
+SOURCE_ID = "voa-learning-english"
+DIRECTORY = ORIGIN + "/p/5644.html"
+URL = LESSONS[1]["url"]
+ROBOTS = ORIGIN + "/robots.txt"
+USER_AGENT = "DramaLogue/0.1 (+https://github.com/hj7321/DramaLogue)"
+RULES_DIGEST = "f4a689e00b99ee3b49f8665b1390e3da7b6cc2d3dc97b9c8a3d54b7f6bdd4a37"
+# Includes the surrounding turns used as context, even when they are not displayed.
+CONVERSATION_DIGEST = "0c827c7e9f0eff4dbc7e3b066e5a9b471f1a8fcf6e11231e09a6ee2433881a5b"
+SCOPE = "VOA Level 1에서 선택한 회차의 검토된 표현만 검색합니다. 시범 연동 중에는 단어와 뜻, 출처만 저장합니다."
+POLICY_CHANGED = "VOA의 자동 접근 정책을 다시 확인해야 합니다. 공식 원문 링크를 이용해 주세요."
+
+
+@cache
+def _review(episode: int):
+    """Load only our annotations and fingerprints. Source sentences stay out of the catalogue."""
+    record = json.loads((DATA / "voa" / f"{episode:02}.json").read_text("utf-8"))
+    if record["episode"] != episode or not record["cues"]:
+        raise ProviderUnavailable(UNVERIFIED)
+    cues = []
+    groups = {}
+    for item in record["cues"]:
+        frame = f"l{episode}-{item['row']:02}"
+        cues.append(Cue(frame, item["digest"], item["translation"], item["context"]))
+        for word, meaning, level, *aliases in item["terms"]:
+            meanings, difficulty, frames = groups.setdefault(word, ([], level, []))
+            if meanings and (meanings[0] != meaning or difficulty != level):
+                raise ProviderUnavailable(UNVERIFIED)
+            meanings.extend([meaning, *aliases])
+            frames.append(frame)
+    expressions = tuple(
+        Expression(word, tuple(dict.fromkeys(meanings)), (), tuple(frames), level,
+                   "VOA 생활 영어 대화에서 쓰인 표현이에요.",
+                   {"low": "익숙한 일상 상황에서 바로 쓰는 기본 표현이에요.",
+                    "medium": "단어의 조합과 문맥을 함께 살펴보세요.",
+                    "high": "문자 그대로의 뜻과 실제 쓰임을 구분해 보세요."}[level])
+        for word, (meanings, level, frames) in groups.items()
+    )
+    return record["heading"], record["digest"], tuple(cues), expressions
+
+
+def inventory(episode: int):
+    if episode == 1:
+        return "Lesson 1: Welcome!", CONVERSATION_DIGEST, CUES, EXPRESSIONS
+    return _review(episode)
+
+
+def scope_counts() -> dict[str, int]:
+    lines, words, phrases = 0, set(), set()
+    for episode in LESSONS:
+        _, _, cues, expressions = inventory(episode)
+        lines += len(cues)
+        for item in expressions:
+            (words if item.kind == "word" else phrases).add(item.word)
+    return {"lines": lines, "words": len(words), "idioms": len(phrases)}
+
+
+def assets(rights: dict) -> list[dict]:
+    rows = []
+    for number, lesson in LESSONS.items():
+        terms = inventory(number)[3]
+        sample = next((term for term in terms if term.level == "low" and term.kind == "word"), terms[0])
+        rows.append({
+            "id": f"voa-l1-{number:02}-en", "work_id": WORK_ID, "source_id": SOURCE_ID,
+            "language": "en", "kind": "transcript", "edition": "VOA Learning English · Level 1",
+            "episode": number, "episode_title": lesson["title"], "source_url": lesson["url"],
+            "has_timecodes": False, "accuracy": "공식 대화문 일부 검토 · 영상 대조 미확인",
+            "sample_word": sample.word, "sample_meaning": sample.meanings[0], "rights": rights,
+        })
+    return rows
+
+
+def source(episode: int = 1) -> ReviewedSource:
+    lesson = LESSONS[episode]
+    heading, _, cues, expressions = inventory(episode)
+    return ReviewedSource(
+        key="voa" if episode == 1 else f"voa-{episode}", work_id=WORK_ID, source_id=SOURCE_ID,
+        name="VOA Learning English · learningenglish.voanews.com", link_title=f"VOA Learning English · {heading}",
+        url=lesson["url"], scope=SCOPE, meaning_license="DramaLogue · MIT",
+        meaning_license_url="https://github.com/hj7321/DramaLogue/blob/main/LICENSE",
+        cues=cues, expressions=expressions, transcript=transcript if episode == 1 else _reader(episode),
+        episode=episode, episode_title=lesson["title"],
+    )
+
+
+def _fetch(url: str) -> str:
+    if url != ROBOTS and url not in {row["url"] for row in LESSONS.values()}:
+        raise ProviderUnavailable(UNVERIFIED)
+    mime, limit = ("text/plain", 64 * 1024) if url == ROBOTS else ("text/html", 1024 * 1024)
+    try:
+        with httpx.stream("GET", url, headers={"User-Agent": USER_AGENT}, timeout=10,
+                          follow_redirects=False) as response:
+            if response.status_code != 200 or response.headers.get("content-type", "").split(";")[0].lower() != mime:
+                raise ProviderUnavailable(UNVERIFIED)
+            data = bytearray()
+            for chunk in response.iter_bytes(chunk_size=16384):
+                if len(data) + len(chunk) > limit:
+                    raise ProviderUnavailable(UNVERIFIED)
+                data.extend(chunk)
+            return data.decode("utf-8-sig")
+    except (httpx.HTTPError, UnicodeError) as exc:
+        raise ProviderUnavailable(UNVERIFIED) from exc
+
+
+def check_robots(text: str) -> None:
+    rules = [line.split("#")[0].strip() for line in text.splitlines()]
+    digest = sha256("\n".join(line for line in rules if line).encode()).hexdigest()
+    policy = RobotFileParser()
+    policy.parse(rules)
+    if digest != RULES_DIGEST or not all(policy.can_fetch(USER_AGENT, item["url"]) for item in LESSONS.values()):
+        raise ProviderUnavailable(POLICY_CHANGED)
+
+
+def verify_cues(html: str, episode: int = 1) -> dict[str, str]:
+    parser = parse_page(html, episode)
+    heading, expected, cues, _ = inventory(episode)
+    if parser.titles != [heading] or digest("\n".join(parser.rows)) != expected:
+        raise ProviderUnavailable(UNVERIFIED)
+    lines = {}
+    for cue in cues:
+        number = int(cue.frame.split("-")[1])
+        if not 1 <= number <= len(parser.rows):
+            raise ProviderUnavailable(UNVERIFIED)
+        row = parser.rows[number - 1]
+        if digest(row) != cue.digest:
+            raise ProviderUnavailable(UNVERIFIED)
+        lines[cue.frame] = row.partition(": ")[2]
+    return lines
+
+
+class AccessGate:
+    """Share the robots review and space page requests across lessons in this process."""
+
+    def __init__(self):
+        self.lock = Lock()
+        self.robots_until = self.next_request = 0
+
+    def fetch(self, url: str) -> str:
+        with self.lock:
+            wait = self.next_request - time.monotonic()
+            if wait > 0:
+                time.sleep(wait)
+            self.next_request = time.monotonic() + 2
+            if time.monotonic() >= self.robots_until:
+                check_robots(_fetch(ROBOTS))
+                self.robots_until = time.monotonic() + 3600
+            return _fetch(url)
+
+
+class OfficialLesson:
+    """One short-lived cache per lesson. Never keep HTML or serve stale excerpts."""
+
+    def __init__(self, episode: int = 1, gate: AccessGate | None = None):
+        self.episode = episode
+        self.gate = gate or AccessGate()
+        self._lock = Lock()
+        self._next_try = self._valid_until = 0
+        self._verified = None
+
+    def read(self) -> tuple[dict[str, str], str]:
+        with self._lock:
+            now = time.monotonic()
+            if self._verified and now < self._valid_until:
+                return self._verified
+            self._verified = None
+            if now < self._next_try:
+                raise ProviderUnavailable(UNVERIFIED)
+            self._next_try = now + 2
+            html = self.gate.fetch(LESSONS[self.episode]["url"])
+            lines = verify_cues(html, self.episode)
+            self._verified = lines, datetime.now(timezone.utc).isoformat()
+            self._valid_until = min(time.monotonic() + 60, self.gate.robots_until)
+            return self._verified
+
+
+_gate = AccessGate()
+
+
+@cache
+def _reader(episode: int) -> OfficialLesson:
+    return OfficialLesson(episode, _gate)
+
+
+transcript = _reader(1)

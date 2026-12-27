@@ -1,0 +1,13 @@
+{
+  "episode": 7,
+  "heading": "Lesson 7: What Are You Doing?",
+  "digest": "116a988d3d1859cb52bb33594018bfe7d923b6964f82bbbf28f0708e30ca9d69",
+  "cues": [
+    {"row":4,"digest":"bb8057159aa1a046423875fe17c6f6dba9e741754f8e507303752a7c47eac470","translation":"저는 애나 씨의 상사인 케이티 위버예요. 그냥 케이티라고 불러 주세요.","context":"케이티가 자신을 소개하고 이름으로 불러 달라고 해요.","terms":[["boss","상사","low","직장 상사"],["please call me","저를 ~라고 불러 주세요","medium","~라고 불러 주세요"]]},
+    {"row":14,"digest":"f2e429dfdfadce8174c60896f18a6915b68bc1f0fddb8ed3dcda369cbe5a09b0","translation":"만나서 반가워요. 지금 뭐 하고 계세요?","context":"애나가 처음 만난 사람에게 인사하고 무슨 일을 하고 있는지 물어요.","terms":[["nice to meet you","만나서 반가워요","low","만나서 반갑습니다","처음 뵙겠습니다"],["what are you doing","뭐 하고 있어요","low","뭐 하고 계세요","뭐 해요"]]},
+    {"row":16,"digest":"ac29541d3f1ba261952e7834c42e18e55855d48e8cfae984c7af5ad10e691ae9","translation":"글을 쓰고 계시네요! 정말 많이 쓰시네요!","context":"애나가 상대방이 쓰는 글의 양을 보고 놀라요.","terms":[["write","쓰다","low","글을 쓰다"],["a lot","많이","low","아주 많이"]]},
+    {"row":25,"digest":"734e3257cf042e5b299562e52e1d69aeef0aa5606e933c1665af48560382b6f3","translation":"조너선, 안녕하세요! 저 기억하세요? 저도 같은 건물에 살아요.","context":"애나가 조너선에게 같은 건물에 산다며 자신을 기억하는지 물어요.","terms":[["remember me","저 기억하세요","low","저를 기억하세요","나 기억해"],["live","살다","low","거주하다"],["building","건물","low"]]},
+    {"row":28,"digest":"26c995df3179d53e9a14364a1adc804008982106c9f3bd58077f0478c588a50c","translation":"제 방송을 하고 있어요!","context":"조너선이 애나에게 지금 방송 중이라고 답해요.","terms":[["show","방송","low","프로그램","방송 프로그램"]]},
+    {"row":30,"digest":"e89a87419f17decd27d01b3e40153ef4a45a78a7878fb9eea5e15e67181971dc","translation":"네! 그런데 이제 다시 녹화해야 해요!","context":"조너선이 방송을 다시 녹화해야 한다고 말해요.","terms":[["record","녹화하다","medium","녹음하다"],["again","다시","low","한 번 더"]]}
+  ]
+}

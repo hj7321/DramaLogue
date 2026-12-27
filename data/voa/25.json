@@ -1,0 +1,13 @@
+{
+  "episode": 25,
+  "heading": "Lesson 25: Watch Out!",
+  "digest": "47114abbfd115fff3430e7f689f620b5558f4f9d656e7ea0146f87a27fe00693",
+  "cues": [
+    {"row":4,"digest":"594a0e0acacafacf92556515585840fed3e55a53cd0e4041a340294f377e14d4","translation":"저기요! 조심하세요!","context":"애나가 다급히 상대에게 주의를 줘요.","terms":[["watch out","조심해","low","조심하세요","조심하다"]]},
+    {"row":6,"digest":"4263be55312bb745fddaf263f9c2489c90b68e832d18064059309468454e6d29","translation":"앞을 안 보고 계셨잖아요. 좀 더 조심하셔야죠.","context":"애나가 댄에게 앞을 잘 보고 다니라고 해요.","terms":[["careful","조심하는","low","주의 깊은","조심스러운"],["be more careful","좀 더 조심하다","low","더 조심하다"]]},
+    {"row":7,"digest":"df94e8f8e66c4e70904179c84c73b7b90ebcd7f8687de059aba5b31a7fdcadf7","translation":"저도 좀 더 조심해야 한다는 건 알아요. 그런데 이 게임이 정말 재미있어요.","context":"댄이 애나의 지적을 인정하며 게임 이야기를 꺼내요.","terms":[["game","게임","low","놀이"],["really","정말","low","진짜로","정말로"]]},
+    {"row":9,"digest":"546f220fa059b60fc369abdc713efd08f360e635d393cafbdfc7681ebe8ea2c3","translation":"실제로는 거기에 없는 것들을 찾아야 해요.","context":"댄이 게임에서 무엇을 찾아야 하는지 설명해요.","terms":[["find","찾다","low","찾아내다"],["things","것들","low","물건들"]]},
+    {"row":14,"digest":"a8d8e4cd7359b05bb5ff0783ee9ff2329c6e66c6b9b29eabc94ba287dd90d110","translation":"전 게임할 시간이 없어요. 미국 대통령들에 관해 배우고 싶거든요.","context":"애나가 게임보다 미국 대통령들에 관해 배우는 데 관심을 보여요.","terms":[["have time for","~할 시간이 있다","medium","~에 쓸 시간이 있다"],["learn about","~에 대해 배우다","low","~에 관해 알아보다"]]},
+    {"row":26,"digest":"72fd10a4b9aa662c02f7f1ffc0c8d617004facc55d292de546c83a6dd44242c7","translation":"여기 있다! 드디어 첫 번째예요. 미국 국기네요! 60점을 땄어요!","context":"애나가 게임에서 처음으로 미국 국기를 찾아 점수를 얻어요.","terms":[["first","첫 번째","low","첫째"],["flag","깃발","low","국기"],["points","점수","medium","점"]]}
+  ]
+}

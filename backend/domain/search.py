@@ -3,7 +3,7 @@
 from datetime import datetime, timezone
 
 from backend.adapters.dictionaries import demo_sense_id
-from backend.adapters import sita
+from backend.adapters.transcripts import reviewed_sources
 from backend.adapters.providers import ProviderUnavailable
 from backend.domain.analyzers import analyzer_status, match_word
 from backend.domain.demo import DEMO_NOTE, DEMO_RIGHTS, ENGLISH_DEMO_CONTEXTS, get_demo_lines, get_demo_works
@@ -76,23 +76,25 @@ def search(request: SearchRequest, *, get_work, sources: list[dict] | None = Non
         searched = []
         issues = []
         source_error = False
+        providers = reviewed_sources(request.voa_episode)
         for work in works:
-            asset = sita.asset_for(work)
-            if asset and request.language == "en":
-                policy = policies.get(sita.SOURCE_ID, {})
-                links.append(SourceLink(title="Sita Sings the Blues · 공식 영어 전사", url=sita.URL,
-                                        reason=sita.SCOPE, retain_url=permitted(policy, "retain_url")))
+            source = providers.get(work["id"])
+            asset = source.asset_for(work) if source else None
+            if source and asset and request.language == "en":
+                policy = policies.get(source.source_id, {})
+                links.append(SourceLink(title=source.link_title, url=source.url,
+                                        reason=source.scope, retain_url=permitted(policy, "retain_url")))
                 if not all(permitted(policy, key) and permitted(asset["rights"], key)
                            for key in ("auto_access", "display_excerpt", "translate")):
                     issues.append("공식 전사의 접근·표시·번역 권한 확인이 필요합니다.")
                     continue
-                if not sita.configured():
+                if not source.configured:
                     issues.append("이 서버는 공식 사이트의 요청 간격을 조율하는 연결이 필요합니다. 전사 원문 링크를 이용해 주세요.")
                     continue
                 try:
-                    examples.extend(sita.find_examples(work, request.term, Rights.model_validate(policy)))
+                    examples.extend(source.find_examples(work, request.term, Rights.model_validate(policy)))
                     searched.append(work["id"])
-                    issues.append(sita.SCOPE)
+                    issues.append(source.scope)
                 except ProviderUnavailable as exc:
                     source_error = True
                     issues.append(str(exc))

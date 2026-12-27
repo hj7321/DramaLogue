@@ -1,0 +1,12 @@
+{
+  "episode": 8,
+  "heading": "Lesson 8: Are You Busy?",
+  "digest": "e395b9c4f10df3d097c541fa2b79445982bac0960874c15bba8ff3ec643df858",
+  "cues": [
+    {"row":2,"digest":"a11f53cc947904d6e097a3b36354375b92ff955fe7d125e99afe769b35dc3ac3","translation":"안녕하세요, 앤. 바쁘세요?","context":"애나가 앤에게 인사를 건네며 바쁜지 물어요.","terms":[["busy","바쁜","low","바쁘다"],["are you busy","바쁘세요","low","바빠요","바빠"]]},
+    {"row":7,"digest":"e78b896cf6c6abff6de5c941d287eacd3a2a690fdf0fa1a2793657527d3425aa","translation":"네, 바빠요. 스튜디오에 불이 켜져 있을 때는 저녁 방송을 녹화하고 있어요.","context":"조너선이 스튜디오 불빛을 보면 언제 녹화 중인지 알 수 있다고 설명해요.","terms":[["light","불","low","조명"],["evening","저녁","low"],["studio","스튜디오","low","방송실"]]},
+    {"row":11,"digest":"46231f4fa54143dc19ebbb75b152103d378c3b1aea7a6555eeb3feeff056c131","translation":"음, 다음에 하면 어떨까요? 지금은 바빠요.","context":"조너선이 지금은 바쁘다며 다음으로 미루자고 해요.","terms":[["maybe another time","다음에 하면 어떨까요","medium","다음에 할까요","다음에 할까"],["right now","지금 당장","low","바로 지금","지금"]]},
+    {"row":15,"digest":"600cf8169570cf007bf69f619557979513173ece9d3df3e09ed496a97f8c4a2e","translation":"조금 바빠요.","context":"아멜리아가 지금은 조금 바쁘다고 답해요.","terms":[["a little","조금","low","약간"]]},
+    {"row":19,"digest":"f8e4da805d0d1a12c0425f8f101a69709f3ef080f7e2641a07f15620204dddc8","translation":"괜찮아요, 애나. 오늘 오후에 들러요.","context":"아멜리아가 애나에게 오늘 오후에 찾아오라고 해요.","terms":[["it's okay","괜찮아요","low","괜찮아","괜찮습니다"],["come by","들르다","medium","잠깐 들르다"],["this afternoon","오늘 오후에","low","오늘 오후"]]}
+  ]
+}
