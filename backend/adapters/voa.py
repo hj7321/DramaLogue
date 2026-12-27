@@ -1,4 +1,4 @@
-"""On-demand access to reviewed VOA Learning English Level 1 conversations."""
+"""On-demand access to reviewed VOA Learning English conversations."""
 
 from datetime import datetime, timezone
 from hashlib import sha256
@@ -12,26 +12,30 @@ import httpx
 
 from backend.adapters.providers import ProviderUnavailable
 from backend.adapters.reviewed import Cue, Expression, ReviewedSource
-from backend.adapters.voa_page import DATA, LESSONS, ORIGIN, UNVERIFIED, digest, parse_page
+from backend.adapters.voa_page import DATA, LESSONS, LESSON_URLS, ORIGIN, SERIES, UNVERIFIED, digest, parse_page
 from backend.adapters.voa_review import CUES, EXPRESSIONS
 
 WORK_ID = "voa:lets-learn-english-level-1"
+LEVEL2_WORK_ID = "voa:lets-learn-english-level-2"
+LEVELS = {WORK_ID: 1, LEVEL2_WORK_ID: 2}
 SOURCE_ID = "voa-learning-english"
 DIRECTORY = ORIGIN + "/p/5644.html"
+DIRECTORIES = {WORK_ID: DIRECTORY, LEVEL2_WORK_ID: ORIGIN + "/p/6765.html"}
 URL = LESSONS[1]["url"]
 ROBOTS = ORIGIN + "/robots.txt"
 USER_AGENT = "DramaLogue/0.1 (+https://github.com/hj7321/DramaLogue)"
 RULES_DIGEST = "f4a689e00b99ee3b49f8665b1390e3da7b6cc2d3dc97b9c8a3d54b7f6bdd4a37"
 # Includes the surrounding turns used as context, even when they are not displayed.
 CONVERSATION_DIGEST = "0c827c7e9f0eff4dbc7e3b066e5a9b471f1a8fcf6e11231e09a6ee2433881a5b"
-SCOPE = "VOA Level 1에서 선택한 회차의 검토된 표현만 검색합니다. 시범 연동 중에는 단어와 뜻, 출처만 저장합니다."
+SCOPE = "VOA Level {level}에서 선택한 회차의 검토된 표현만 검색합니다. 시범 연동 중에는 단어와 뜻, 출처만 저장합니다."
 POLICY_CHANGED = "VOA의 자동 접근 정책을 다시 확인해야 합니다. 공식 원문 링크를 이용해 주세요."
 
 
 @cache
-def _review(episode: int):
+def _review(episode: int, level: int):
     """Load only our annotations and fingerprints. Source sentences stay out of the catalogue."""
-    record = json.loads((DATA / "voa" / f"{episode:02}.json").read_text("utf-8"))
+    folder = "voa" if level == 1 else "voa-level2"
+    record = json.loads((DATA / folder / f"{episode:02}.json").read_text("utf-8"))
     if record["episode"] != episode or not record["cues"]:
         raise ProviderUnavailable(UNVERIFIED)
     cues = []
@@ -56,30 +60,31 @@ def _review(episode: int):
     return record["heading"], record["digest"], tuple(cues), expressions
 
 
-def inventory(episode: int):
-    if episode == 1:
+def inventory(episode: int, level: int = 1):
+    if level == 1 and episode == 1:
         return "Lesson 1: Welcome!", CONVERSATION_DIGEST, CUES, EXPRESSIONS
-    return _review(episode)
+    return _review(episode, level)
 
 
-def scope_counts() -> dict[str, int]:
+def scope_counts(level: int = 1) -> dict[str, int]:
     lines, words, phrases = 0, set(), set()
-    for episode in LESSONS:
-        _, _, cues, expressions = inventory(episode)
+    for episode in SERIES[level]:
+        _, _, cues, expressions = inventory(episode, level)
         lines += len(cues)
         for item in expressions:
             (words if item.kind == "word" else phrases).add(item.word)
     return {"lines": lines, "words": len(words), "idioms": len(phrases)}
 
 
-def assets(rights: dict) -> list[dict]:
+def assets(rights: dict, work_id: str = WORK_ID) -> list[dict]:
+    level = LEVELS[work_id]
     rows = []
-    for number, lesson in LESSONS.items():
-        terms = inventory(number)[3]
+    for number, lesson in SERIES[level].items():
+        terms = inventory(number, level)[3]
         sample = next((term for term in terms if term.level == "low" and term.kind == "word"), terms[0])
         rows.append({
-            "id": f"voa-l1-{number:02}-en", "work_id": WORK_ID, "source_id": SOURCE_ID,
-            "language": "en", "kind": "transcript", "edition": "VOA Learning English · Level 1",
+            "id": f"voa-l{level}-{number:02}-en", "work_id": work_id, "source_id": SOURCE_ID,
+            "language": "en", "kind": "transcript", "edition": f"VOA Learning English · Level {level}",
             "episode": number, "episode_title": lesson["title"], "source_url": lesson["url"],
             "has_timecodes": False, "accuracy": "공식 대화문 일부 검토 · 영상 대조 미확인",
             "sample_word": sample.word, "sample_meaning": sample.meanings[0], "rights": rights,
@@ -87,21 +92,24 @@ def assets(rights: dict) -> list[dict]:
     return rows
 
 
-def source(episode: int = 1) -> ReviewedSource:
-    lesson = LESSONS[episode]
-    heading, _, cues, expressions = inventory(episode)
+def source(episode: int = 1, *, work_id: str = WORK_ID) -> ReviewedSource:
+    level = LEVELS[work_id]
+    lesson = SERIES[level][episode]
+    heading, _, cues, expressions = inventory(episode, level)
+    # Keep the original identifiers in existing Level 1 notebooks.
+    key = ("voa" if episode == 1 else f"voa-{episode}") if level == 1 else f"voa-l2-{episode}"
     return ReviewedSource(
-        key="voa" if episode == 1 else f"voa-{episode}", work_id=WORK_ID, source_id=SOURCE_ID,
-        name="VOA Learning English · learningenglish.voanews.com", link_title=f"VOA Learning English · {heading}",
-        url=lesson["url"], scope=SCOPE, meaning_license="DramaLogue · MIT",
+        key=key, work_id=work_id, source_id=SOURCE_ID,
+        name="VOA Learning English · learningenglish.voanews.com", link_title=f"VOA Level {level} · {heading}",
+        url=lesson["url"], scope=SCOPE.format(level=level), meaning_license="DramaLogue · MIT",
         meaning_license_url="https://github.com/hj7321/DramaLogue/blob/main/LICENSE",
-        cues=cues, expressions=expressions, transcript=transcript if episode == 1 else _reader(episode),
+        cues=cues, expressions=expressions, transcript=transcript if level == episode == 1 else _reader(episode, level),
         episode=episode, episode_title=lesson["title"],
     )
 
 
 def _fetch(url: str) -> str:
-    if url != ROBOTS and url not in {row["url"] for row in LESSONS.values()}:
+    if url != ROBOTS and url not in LESSON_URLS:
         raise ProviderUnavailable(UNVERIFIED)
     mime, limit = ("text/plain", 64 * 1024) if url == ROBOTS else ("text/html", 1024 * 1024)
     try:
@@ -124,13 +132,13 @@ def check_robots(text: str) -> None:
     digest = sha256("\n".join(line for line in rules if line).encode()).hexdigest()
     policy = RobotFileParser()
     policy.parse(rules)
-    if digest != RULES_DIGEST or not all(policy.can_fetch(USER_AGENT, item["url"]) for item in LESSONS.values()):
+    if digest != RULES_DIGEST or not all(policy.can_fetch(USER_AGENT, url) for url in LESSON_URLS):
         raise ProviderUnavailable(POLICY_CHANGED)
 
 
-def verify_cues(html: str, episode: int = 1) -> dict[str, str]:
-    parser = parse_page(html, episode)
-    heading, expected, cues, _ = inventory(episode)
+def verify_cues(html: str, episode: int = 1, level: int = 1) -> dict[str, str]:
+    parser = parse_page(html, episode, level)
+    heading, expected, cues, _ = inventory(episode, level)
     if parser.titles != [heading] or digest("\n".join(parser.rows)) != expected:
         raise ProviderUnavailable(UNVERIFIED)
     lines = {}
@@ -167,7 +175,8 @@ class AccessGate:
 class OfficialLesson:
     """One short-lived cache per lesson. Never keep HTML or serve stale excerpts."""
 
-    def __init__(self, episode: int = 1, gate: AccessGate | None = None):
+    def __init__(self, episode: int = 1, gate: AccessGate | None = None, *, level: int = 1):
+        self.level = level
         self.episode = episode
         self.gate = gate or AccessGate()
         self._lock = Lock()
@@ -183,8 +192,8 @@ class OfficialLesson:
             if now < self._next_try:
                 raise ProviderUnavailable(UNVERIFIED)
             self._next_try = now + 2
-            html = self.gate.fetch(LESSONS[self.episode]["url"])
-            lines = verify_cues(html, self.episode)
+            html = self.gate.fetch(SERIES[self.level][self.episode]["url"])
+            lines = verify_cues(html, self.episode, self.level)
             self._verified = lines, datetime.now(timezone.utc).isoformat()
             self._valid_until = min(time.monotonic() + 60, self.gate.robots_until)
             return self._verified
@@ -194,8 +203,8 @@ _gate = AccessGate()
 
 
 @cache
-def _reader(episode: int) -> OfficialLesson:
-    return OfficialLesson(episode, _gate)
+def _reader(episode: int, level: int) -> OfficialLesson:
+    return OfficialLesson(episode, _gate, level=level)
 
 
-transcript = _reader(1)
+transcript = _reader(1, 1)

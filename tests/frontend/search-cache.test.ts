@@ -41,6 +41,18 @@ it('keys results by meaning, learning mode and ordered works', async () => {
   expect(fetch).toHaveBeenCalledTimes(4);
 });
 
+it('separates cached results when either VOA level changes episodes', async () => {
+  const fetch = serve();
+  const {searchTerm} = await import('../../frontend/src/api');
+  const request: SearchRequest = {...input, mode:'real', voa_episode:52, voa_level2_episode:30,
+    work_ids:['voa:lets-learn-english-level-2', 'voa:lets-learn-english-level-1']};
+  await searchTerm(request);
+  await searchTerm({...request, voa_episode:1});
+  await searchTerm({...request, voa_level2_episode:1});
+  await searchTerm(request);
+  expect(fetch).toHaveBeenCalledTimes(3);
+});
+
 it.each(['no-store', 'private, max-age=0'])('respects the server policy %s', async policy => {
   const fetch = serve(policy);
   const {searchTerm} = await import('../../frontend/src/api');

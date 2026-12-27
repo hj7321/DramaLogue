@@ -1,0 +1,13 @@
+{
+  "episode": 24,
+  "heading": "Lesson 24: I Feel Super!",
+  "digest": "102f0fe2a92ea05ee049c8747ba39a492871dd611ee31d2204c34a25ab7eb01e",
+  "cues": [
+    {"row":1,"digest":"a7107d7879c08c2ef722b090a2cbf2b0acec5af694bdf64fe05abe16edfc589d","translation":"안녕하세요! 슈퍼히어로 문화를 좋아하시나 봐요. 저도 그래요.","context":"애나가 상대와 관심사가 같아 반가워해요.","terms":[["like","좋아하다","low"],["me too","저도요","low","나도"],["culture","문화","medium"]]},
+    {"row":2,"digest":"8e8361d0df5c021e71f5b574a245e4bcc5bf3e46f9dcbf669e9cab2781458cff","translation":"사실 오늘 밤에 큰 슈퍼히어로 행사에 갈 거예요. 그쪽도 가세요?","context":"애나가 행사에 갈 계획을 밝히고 상대의 계획을 물어요.","terms":[["tonight","오늘 밤","low"],["in fact","사실","medium","실은"],["convention","대회","medium","행사"]]},
+    {"row":4,"digest":"b24818d0ee08662219e8e0e05288e9ce1f6d26bcd3e9b7e9f28464fe9d1adcfd","translation":"그럼 빨리 정하는 게 좋을 거예요. 작년에는 매진됐거든요.","context":"애나가 작년 매진 소식을 전하며 결정을 서두르라고 해요.","terms":[["decide","결정하다","low","정하다"],["sold out","매진됐다","medium","매진되다"],["you'd better","~하는 게 좋겠다","medium"]]},
+    {"row":6,"digest":"30f5af7bfe54d6d2853d2802a707fefac470b02711754436a8f37caa9c1d8611","translation":"천천히 생각해 보세요. 중요한 질문이니까요. 저도 며칠이나 생각했는데…","context":"애나가 자신도 오래 고민했다며 답을 재촉하지 않아요.","terms":[["take your time","천천히 하세요","medium","천천히 생각하세요"],["for days","며칠 동안","medium"],["question","질문","low"]]},
+    {"row":7,"digest":"1c5eee6225b7bf9be4b78164f381b83a2d0aafbbe131bbe4fab492d2789e3bd1","translation":"좋아요. 꼭 고르자면 전 슈퍼히어로로 태어나는 쪽이 더 좋아요.","context":"청년이 두 선택지 중에서 더 선호하는 쪽을 말해요.","terms":[["choose","고르다","low","선택하다"],["i'd rather","차라리 ~하겠다","medium","~하는 편이 더 좋다"]]},
+    {"row":19,"digest":"2414ead3a90151adac4c8c9d2bb7ae9ce76dbf2393b4ecd4955626cf9fb72b85","translation":"이렇게 몸 상태가 좋았던 적이 없어요!","context":"애나가 지금 컨디션이 최고라고 강조해요.","terms":[["i've never felt better","지금이 가장 좋아요","high","컨디션이 최고예요"]]}
+  ]
+}

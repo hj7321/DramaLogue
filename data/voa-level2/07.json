@@ -1,0 +1,14 @@
+{
+  "episode": 7,
+  "heading": "Lesson 7: Tip Your Tour Guide",
+  "digest": "2e9548087e98a3afeb58516507e2798b18ced14fbc3a6f8421969084e92ca4d5",
+  "cues": [
+    {"row":2,"digest":"53c165552e17d90d0e3e13fffa0df2fd6f430c82b8fbf09762e2f996a295424a","translation":"페넬로페, 곧 왼쪽에 링컨 기념관이 보일 거예요!","context":"애나가 곧 지나게 될 명소를 어느 쪽에서 볼 수 있는지 알려 줘요.","terms":[["coming up","곧 나타나는","medium","다가오는"],["on your left","왼쪽에","low","왼편에"],["memorial","기념관","medium","기념물"]]},
+    {"row":6,"digest":"3ea68d80046e70722f3d1de3ce64c18890e6415a8aeb1647d15c0d16cb3bc03f","translation":"뭐, 누구나 실수는 하잖아요.","context":"애나가 잘못 새긴 글자 이야기를 듣고 누구에게나 있을 수 있는 일이라고 해요.","terms":[["make mistakes","실수하다","low","실수를 하다"]]},
+    {"row":7,"digest":"e82c19bcbb592dcfda44671565855f0e667b725cb3af66bbfa30d42b4aee1ad7","translation":"네, 그런데 이 실수는 돌에 새겨졌잖아요!","context":"소년이 돌에 새긴 글자는 고치기 어렵다는 점을 짚어요.","terms":[["carved","새긴","medium","조각한"],["stone","돌","low"],["carved in stone","돌에 새겨진","high","돌에 새긴"]]},
+    {"row":8,"digest":"3105851e8efa0cb159eda5d7125a2fc0bcb59fdd57b93df2fea63897b385433b","translation":"맞아요. 그건 꽤 심각하네요. 자, 여기 1달러 더 받아요!","context":"애나가 소년의 설명에 수긍하며 돈을 더 건네요.","terms":[["pretty bad","꽤 심각한","medium","상당히 안 좋은"],["another","또 하나의","low","하나 더"],["dollar","달러","low"]]},
+    {"row":11,"digest":"c791e82f5f410018672a05d844fbc513cba323b42cb7e4eb324e8c4aa07f2db5","translation":"어, 지금 오른쪽으로 펜타곤을 지나고 있어요!","context":"페넬로페가 이동하면서 오른편에 있는 건물을 알려 줘요.","terms":[["passing by","~을 지나가는","medium","~을 지나치는"],["on our right","우리 오른쪽에","low","우리 오른편에"]]},
+    {"row":13,"digest":"1085e2f37533ea535109edddf484e20ff185f7315d18814ec0ee5ce2746f14eb","translation":"애나, 봐요! 비행기가 우리 머리 바로 위로 날아가고 있어요!","context":"페넬로페가 바로 위를 지나는 비행기를 가리켜요.","terms":[["airplane","비행기","low","항공기"],["right over","바로 위로","medium","바로 위에"]]},
+    {"row":15,"digest":"d56c4b5ea68a6073d7255612301f8b04a9c6cc1e130e0938fbc62ca797effa11","translation":"이제 물 밖으로 달려 나오네요. 이게 도로도 달리고 물 위도 다닌다니 아직도 믿기지 않아요!","context":"페넬로페가 물에서 육지로 나오는 순간에도 신기해해요.","terms":[["out of the water","물 밖으로","medium","물 밖에"],["i still can't believe","아직도 믿기지 않아요","medium","아직도 믿을 수 없어요"]]}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "episode": 18,
+  "heading": "Lesson 18: Flour Baby, Part 2",
+  "digest": "0b66e418baccdae43a2974682acdf30106f634770a0161aba00d04f7ab70a8df",
+  "cues": [
+    {"row":2,"digest":"6ecfc36b4d0a76aedd19d57613a9bdf63ace03ec0cfc53b25318c4650b0bda09","translation":"좋아요, 피트. 조사한 것부터 좀 볼게요.","context":"위버 씨가 먼저 피트의 조사 자료를 보겠다고 해요.","terms":[["let me see","어디 좀 볼게요","medium","한번 볼게요"],["research","조사","medium","연구"],["first","먼저","low","우선"]]},
+    {"row":3,"digest":"b607105e0596d6b6b4bf140132c618263cceb7af3959d9cb88bf3a8d259012e9","translation":"자료철이 무겁네요. 피트도 아기도 아주 좋아 보여요.","context":"위버 씨가 자료철의 무게에 놀라고 피트와 아기의 모습도 살펴봐요.","terms":[["heavy","무거운","low"],["binder","자료철","medium","바인더"],["look great","아주 좋아 보이다","low","멋져 보이다"]]},
+    {"row":5,"digest":"e3f605aebfbc29c1d349d056bd6861b8d5240033ce936ebd79c5ecfbfec60d46","translation":"애나. 애나, 다음은 애나 차례예요. 애나? 애나, 일어나요!","context":"위버 씨가 다음 차례인 애나를 깨워요.","terms":[["you're next","다음은 네 차례야","low","다음은 당신 차례예요"],["wake up","잠에서 깨다","low","일어나다"]]},
+    {"row":6,"digest":"63ea03910f727533ad0098759cdb5f1588bc5c67e634ac2a00d571c944142b82","translation":"아가야, 엄마 여기 있어! 여기 있어! 여기 있어! 자, 젖병 여기 있어.","context":"잠에서 깬 애나가 아기를 달래며 젖병을 건네요.","terms":[["bottle","젖병","low"],["i'm here","나 여기 있어","low"]]},
+    {"row":7,"digest":"c68e18d23da6fd14d693ee0991c89bae07bcb934886044a5dbf3c6dca8375b52","translation":"애나, 둘 다 상태가 영 안 좋아 보이네요. 무슨 일이 있었어요?","context":"위버 씨가 애나와 아기의 상태를 보고 이유를 물어요.","terms":[["look awful","꼴이 말이 아니다","medium","상태가 안 좋아 보이다"],["what happened","무슨 일이 있었어","low","어떻게 된 거야"]]},
+    {"row":14,"digest":"2cbe2763df1c4e89e74ca174b6e33a7c40de086216d57b88c0552727660eb1e4","translation":"애나, 애나, 정말 스스로를 자랑스러워해도 돼요.","context":"위버 씨가 애나의 노력을 인정하며 격려해요.","terms":[["proud of","~을 자랑스러워하는","medium"],["yourself","자기 자신","medium","너 자신"]]},
+    {"row":19,"digest":"face87eb816e23f32ff4832346a3b37361011f2deff5401d6d324f3e0834c346","translation":"네. 제가 나눠 드리고 싶은 건… 바로 이거예요! 오늘 아침에 제가 직접 만들었어요.","context":"애나가 아침에 손수 만든 것을 사람들에게 나눠 주려고 해요.","terms":[["i'd like to","~하고 싶어요","medium"],["share","나누다","low","나눠 주다"]]}
+  ]
+}

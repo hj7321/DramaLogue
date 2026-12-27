@@ -1,0 +1,14 @@
+{
+  "episode": 27,
+  "heading": "Lesson 27: Fish out of Water",
+  "digest": "3d85344cffd0c2db1825bc53f6ede2a7523a4d2dafd47a0cd66c2c51eef2cd47",
+  "cues": [
+    {"row":3,"digest":"262355d67bad351ed9bae534c59ad0c0a1177b6cf491125254485d693a386407","translation":"우리랑 같이 가는 게 어때요? 제가 살게요.","context":"위버 씨가 비용을 내겠다며 애나를 초대해요.","terms":[["join","함께하다","low","합류하다"],["my treat","내가 살게","medium","제가 살게요"],["why don't you","~하는 게 어때요","medium"]]},
+    {"row":4,"digest":"45b13943572bc970dc309c10306eaa6bc032bcd18c3e629658731fcde4bcb651","translation":"고마워요, 위버 씨. 그런데 이미 약속이 있어요. 친구가 자기 수상 가옥에 초대했거든요.","context":"애나가 친구의 초대를 받아 약속이 있다고 설명해요.","terms":[["already","이미","low"],["plans","약속","low","계획"],["have plans","약속이 있다","medium"]]},
+    {"row":6,"digest":"c3df5c545d59befce63e686f93ff8ad628b59a4012b4a320f5eccdffff7321b7","translation":"네, 그래요. 사실 저도 물 위에 떠 있는 집에서 살아 볼까 해요.","context":"애나가 수상 가옥에서 사는 걸 고려 중이라고 밝혀요.","terms":[["in fact","사실","medium","실은"],["thinking of","~할까 생각하는","medium","고려하는"]]},
+    {"row":13,"digest":"6c8f34f79dbd92662d8e5636fdaadb15d3ead424bf532a63cd531d489425b17b","translation":"애나, 와 줘서 정말 기뻐요!","context":"패니가 찾아온 애나를 반겨요.","terms":[["glad","기쁜","low","반가운"],["so glad","정말 기쁜","low"]]},
+    {"row":15,"digest":"6e4a7b8b25cf6a91552baf9d89a4f7761b3ab7dfba5a1acbae47a44f47350da0","translation":"안녕하세요. 여기는 제 아들 피닉스예요.","context":"패니가 애나에게 아들을 소개해요.","terms":[["son","아들","low"],["this is","이쪽은 ~입니다","low"]]},
+    {"row":17,"digest":"783ee0605bde8a37f5f9b21b0c2ab36ab40db8f014f48166fb4275ebaed9eee6","translation":"네가 애나한테 구경을 시켜 줄래? 나는 점심을 준비할게.","context":"패니가 점심을 준비하는 동안 피닉스에게 안내를 부탁해요.","terms":[["how about","~하는 게 어때","medium"],["lunch","점심","low"],["tour","구경","medium","안내"]]},
+    {"row":21,"digest":"37b2f37df2f07fa64493deef517c51855cd6e51b0eab8ec51a43ea33bc32b968","translation":"뭐, 어쩔 수 없이 그렇게 불러야 해요.","context":"피닉스가 엄마를 선장이라고 부르는 이유를 얼버무려요.","terms":[["kind of","뭐랄까","high","다소"],["have to","~해야 한다","low"]]}
+  ]
+}

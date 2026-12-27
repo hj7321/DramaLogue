@@ -149,6 +149,7 @@ class ConfirmedTerm(ApiModel):
 
 class LearningRequest(ApiModel):
     voa_episode: int = Field(default=1, ge=1, le=52, strict=True)
+    voa_level2_episode: int = Field(default=1, ge=1, le=30, strict=True)
     mode: Mode = "real"
     language: Language
     explanation_language: Literal["ko", "en"] = "ko"

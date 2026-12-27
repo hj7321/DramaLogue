@@ -1,0 +1,14 @@
+{
+  "episode": 5,
+  "heading": "Lesson 5: Greatest Vacation of All Time",
+  "digest": "52e1b9afbc90472e597bfafc1b02d86e029e008b64f0fadb3aa2c50ff5ccd32f",
+  "cues": [
+    {"row":3,"digest":"56c07e2360fbe5b5d4f3348c0c892595ad586f2d3222b59451c79c260cef4e57","translation":"안 돼요! 환불은 안 됩니다. 살면서 최악의 휴가였다고 하셔도 전 상관없어요!","context":"댄이 휴가에 불만을 제기한 고객에게 환불을 거절해요.","terms":[["get your money back","돈을 돌려받다","medium","환불받다"],["i don't care","전 상관없어요","medium","신경 안 써요"],["vacation","휴가","low"],["worst","최악의","medium","가장 나쁜"]]},
+    {"row":9,"digest":"be35b851e8879067b977deb234cf6a956ee1dd8a0e82b9734dedf227e4e33dfb","translation":"트루디, 전화는 연결하지 말아요. 우리 상품 중 제일 비싼 휴가 상품을 팔 거예요.","context":"댄이 판매에 집중할 수 있게 트루디에게 전화를 돌리지 말라고 해요.","terms":[["hold my calls","나한테 전화를 연결하지 말아요","high","걸려 오는 전화를 대신 받아 줘요"],["sell","팔다","low","판매하다"],["most expensive","가장 비싼","medium","제일 비싼"]]},
+    {"row":10,"digest":"e7909790072529572ab358b0e95e914fc741261a890a2b69c78ac691a4acc933","translation":"그럼요, 사장님.","context":"트루디가 상사의 부탁을 흔쾌히 받아들여요.","terms":[["sure thing","그럼요","low","물론이죠"],["boss","사장님","low","상사"]]},
+    {"row":12,"digest":"aeeeb6f8f46ec79dee6fb8151f36cbfc284ef30e5d0187e6bff614c35fc99381","translation":"전 높은 곳이 무서워요.","context":"애나가 높은 곳을 꺼리는 이유를 말해요.","terms":[["afraid of","~을 무서워하는","low","~을 두려워하는"],["high places","높은 곳","low","높은 데"]]},
+    {"row":16,"digest":"5fbb1f54a6600e0e466ed28796b153128fade6fc183ea31c9cc21c05d3e2ce98","translation":"저기요, 아무래도 이건 잘못 생각한 것 같아요.","context":"애나가 여행을 알아보러 온 걸 후회하는 기색을 보여요.","terms":[["look","저기요","low","있잖아요"],["bad idea","좋지 않은 생각","low","나쁜 생각"]]},
+    {"row":17,"digest":"03fefffb7bcf45f74918ab4b597717417d49d5fc9740f1a3fb98898938de4094","translation":"물론 가셔도 돼요. 하지만 그러면 최신 휴가 기술을 못 보실 텐데요.","context":"댄이 애나의 발길을 붙잡으려고 새로운 기술 이야기를 꺼내요.","terms":[["leave","떠나다","low","자리를 뜨다"],["latest","최신의","medium","가장 최근의"]]},
+    {"row":22,"digest":"1cd5905de3fbd627aeb38a48fcdf8e1ded72da53cc4a798e0f6409a13a8aa315","translation":"자, 말씀해 보세요. 어떤 식으로 여행하는 걸 좋아하세요?","context":"댄이 애나가 선호하는 여행 방식을 물어요.","terms":[["travel","여행하다","low"]]}
+  ]
+}

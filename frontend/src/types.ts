@@ -27,7 +27,7 @@ export interface Example {id:string;work_id:string|null;work_title:string;origin
 export interface MeaningSource {kind?:'dictionary'|'reviewed';source:string;source_url:string;license:string;license_url:string;original_definition:string;modified:boolean;lemma?:string|null}
 export interface SearchTerm {id:string;word:string;meaning:string;confirmed:boolean;meaning_source?:MeaningSource|null}
 export type UiLanguage = 'ko' | 'en';
-export interface SearchScope {work_ids:string[];voa_episode?:number}
+export interface SearchScope {work_ids:string[];voa_episode?:number;voa_level2_episode?:number}
 export interface SearchRequest extends SearchScope {mode:Mode;language:Language;explanation_language:UiLanguage;term:SearchTerm}
 export interface SearchResult {term_id:string;word:string;meaning:string;meaning_source?:MeaningSource|null;status:'complete'|'no_results'|'blocked'|'partial'|'error';selected_examples:Example[];supplement_examples:Example[];supplement_notice:string|null;links:{title:string;url:string;reason:string;retain_url?:boolean}[];issues:string[];searched_work_ids:string[];is_demo:boolean}
 export interface SearchSession {id:string;created_at:string;mode:Mode;language:Language;explanation_language:string;works:Work[];terms:SearchTerm[];results:SearchResult[];status:'running'|'complete'|'partial'|'error'|'interrupted'}
@@ -37,5 +37,5 @@ export interface CatalogResponse {items:Work[];next_cursor:string|null;total:num
 export interface DiscoveryResponse {items:Work[];status:'complete'|'partial'|'error';issues:string[];added_count:number}
 export interface DictionaryDetails {connected:boolean;definition_language:string;headwords?:number;source?:string;source_url?:string;license?:string;license_url?:string;source_version?:string;coverage?:{senses?:number;scope?:string}}
 export interface TranscriptScope {lines:number;words:number;idioms:number}
-export interface SourcesResponse {sources:Source[];coverage:CatalogCoverage[];providers:{search_enabled:boolean;explanation_enabled:boolean;catalog_discovery_enabled?:boolean;sita_configured?:boolean;sita_scope?:TranscriptScope;voa_configured?:boolean;voa_scope?:TranscriptScope;dictionaries:Record<string,string>;dictionary_details?:Record<string,DictionaryDetails>}}
+export interface SourcesResponse {sources:Source[];coverage:CatalogCoverage[];providers:{search_enabled:boolean;explanation_enabled:boolean;catalog_discovery_enabled?:boolean;sita_configured?:boolean;sita_scope?:TranscriptScope;voa_configured?:boolean;voa_scope?:TranscriptScope;voa_level2_scope?:TranscriptScope;dictionaries:Record<string,string>;dictionary_details?:Record<string,DictionaryDetails>}}
 export interface MeaningItem {word:string;candidates:{id:string;definition:string;language:string;source:string;source_url:string;license?:string;license_url?:string;lemma?:string;pos?:string;lookup_type?:'exact'|'inflected'|'reviewed'}[];status:'available'|'unconnected'|'not_found';total_candidates?:number;notice?:string|null}

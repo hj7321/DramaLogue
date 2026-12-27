@@ -1,0 +1,14 @@
+{
+  "episode": 30,
+  "heading": "Lesson 30: Dream a Little Dream",
+  "digest": "f02db4fdf2ee6bc187eed0b29305df0d8cd4af848341cd05775ffb662b259d84",
+  "cues": [
+    {"row":1,"digest":"339d51537a3c9651b3e57b9925c00067160d7b2d6d10c35d710d21f8b70f55fe","translation":"애나, 어딜 그렇게 급하게 가?","context":"애슐리가 서둘러 가는 애나를 보고 행선지를 물어요.","terms":[["hurry","서두름","low","급함","서두르다"],["in such a hurry","그렇게 급하게","medium","그렇게 서둘러"],["where","어디","low"]]},
+    {"row":3,"digest":"4f7a7980fc430f16049122cb2277886aea04e5494b17547715ba057cd140f583","translation":"분명 괜찮을 거야. 걱정하지 마.","context":"애슐리가 애나를 안심시켜요.","terms":[["don't worry","걱정하지 마","low","걱정 마"],["i'm sure","확신해","medium","분명 ~일 거야"],["fine","괜찮은","low","괜찮다"]]},
+    {"row":5,"digest":"4a73feeb1c14695c33d21c2ca2978f954c4d54aace1a15412aa18f35a91751b9","translation":"그럼! 난 개 훈련사가 되고 싶어. 사실 우리 개 더블린한테 재주도 많이 가르쳤어!","context":"애슐리가 꿈꾸는 직업과 반려견을 훈련한 경험을 얘기해요.","terms":[["dog","개","low","강아지"],["actually","사실","medium","실은"],["would love to","정말 ~하고 싶다","medium"],["lots of","많은","low"]]},
+    {"row":6,"digest":"46b1889e687ed52ff0c2bb9267f87305f2ae6b3283729f3b3059a120598718cd","translation":"그럼 난 간호사 선생님한테 가 볼게. 잘 가, 애슐리.","context":"애나가 애슐리에게 인사를 하고 자리를 떠나요.","terms":[["i'm off to","~하러 간다","medium","~로 간다"],["bye","잘 가","low"]]},
+    {"row":11,"digest":"3a5a1906010d3af8c8a1dce94bf6ee9066fd47a34f16da94b374765dfa8efa76","translation":"애나, 들어와요. 기분이 어때요?","context":"간호사가 애나를 안으로 부르며 상태를 물어요.","terms":[["come in","들어오다","low","들어와요"],["how are you","어때요","low","어떻게 지내요"]]},
+    {"row":13,"digest":"71682f6d4923be3bce343e75dd3c13cff237a7dea13d1e9aecc636d408f6d106","translation":"무슨 얘기를 하는 거예요?","context":"간호사가 애나가 한 말을 이해하지 못해 되물어요.","terms":[["what are you talking about","무슨 얘기를 하는 거예요","medium","무슨 소리야"]]},
+    {"row":17,"digest":"5d707bc6a44ee1e62959e2065808c9d3e5f0acd2a5478ebf9f1965926feb0e84","translation":"전적으로 동의해요.","context":"애나가 상대의 의견에 강하게 공감해요.","terms":[["i couldn't agree more","전적으로 동의해요","high","전적으로 동의하다"],["agree","동의하다","low"]]}
+  ]
+}

@@ -1,4 +1,4 @@
-"""Offline source boundaries and an opt-in live check of the reviewed VOA pilot."""
+"""Offline source boundaries and opt-in live checks for both VOA series."""
 
 from dataclasses import replace
 from hashlib import sha256
@@ -58,8 +58,10 @@ def lesson(monkeypatch):
 def test_lesson_scope_meanings_and_no_early_fetch(lesson):
     calls, _ = lesson
     for q in ("VOA", "렛츠 런 잉글리시", "Let’s Learn English", "Welcome!"):
-        work, = catalog.list_catalog("real", q=q, country="US", media_type="educational_series",
+        works = catalog.list_catalog("real", q=q, country="US", media_type="educational_series",
                                      text_language="en", status="original_verified")["items"]
+        assert {w["id"] for w in works} == ({voa.WORK_ID} if q == "Welcome!" else set(voa.LEVELS))
+        work = next(w for w in works if w["id"] == voa.WORK_ID)
         assert work["declared_episode_count"] == 52 and work["verified_episode_count"] == 52
         asset = work["assets"][0]
         assert [a["episode"] for a in work["assets"]] == list(range(1, 53))
@@ -88,12 +90,17 @@ def test_invalid_episode_is_rejected_before_access(lesson, episode):
     assert not calls
 
 
-def test_all_episode_bindings_are_complete_and_distinct():
-    work = catalog.get_work(voa.WORK_ID, "real")
-    assert len({a["source_url"] for a in work["assets"]}) == 52
+@pytest.mark.parametrize("work_id,count", [(voa.WORK_ID, 52), (voa.LEVEL2_WORK_ID, 30)])
+def test_all_episode_bindings_are_complete_and_distinct(work_id, count):
+    work = catalog.get_work(work_id, "real")
+    assert work["declared_episode_count"] == work["verified_episode_count"] == count
+    assert len({a["source_url"] for a in work["assets"]}) == count
+    other_id = next(key for key in voa.LEVELS if key != work_id)
+    other = catalog.get_work(other_id, "real")
     ids = set()
-    for episode in range(1, 53):
-        source = voa.source(episode)
+    for episode in range(1, count + 1):
+        source = voa.source(episode, work_id=work_id)
+        assert source.asset_for(other) is None
         asset = source.asset_for(work)
         assert asset["episode"] == episode
         assert source.episode_title.casefold() == source.link_title.split(": ", 1)[1].casefold()
@@ -105,6 +112,43 @@ def test_all_episode_bindings_are_complete_and_distinct():
         ids.update(source.example_id(frame) for frame in frames)
         assert all(1 <= len(set(item.frames)) == len(item.frames) <= 5 for item in source.expressions)
         assert all(item.level in ("low", "medium", "high") for item in source.expressions)
+
+
+def test_level2_catalog_reviewed_senses_and_no_cross_level_fetch(lesson, monkeypatch):
+    calls, html = lesson
+    work_id = voa.LEVEL2_WORK_ID
+    for query in ("VOA Level 2", "VOA 레벨 2", "Dream a Little Dream", "Budget Cuts"):
+        work, = catalog.list_catalog("real", q=query, media_type="educational_series")["items"]
+        assert work["id"] == work_id
+    assert CLIENT.get("/api/sources").json()["providers"]["voa_level2_scope"] == voa.scope_counts(2)
+    assert voa.source().transcript is not voa.source(1, work_id=work_id).transcript
+    with pytest.raises(ProviderUnavailable):
+        voa.verify_cues(html, 1, 2)
+    last = voa.source(30, work_id=work_id)
+    opts = {"work_ids": [work_id, voa.WORK_ID], "voa_level2_episode": 30}
+    rows = CLIENT.post("/api/meanings", json={**BASE, **opts, "words": ["hurry", "nice to meet you"]}).json()["items"]
+    assert rows[0]["candidates"][0]["source_url"] == last.url
+    assert rows[1]["candidates"][0]["source_url"] == voa.URL
+    assert lookup("hurry", "서두름", work_ids=[work_id])["status"] == "no_results"
+    assert not calls
+    frame = last.expression_for("hurry").frames[0]
+    monkeypatch.setattr(last.transcript, "read", lambda: ({frame: "I am in a hurry."}, "2026-12-27T01:00:00Z"))
+    result = lookup("hurry", "서두름", **opts)
+    example, = result["selected_examples"]
+    assert result["searched_work_ids"] == opts["work_ids"]
+    assert example["work_id"] == work_id and example["episode"] == 30 and example["source_url"] == last.url
+    assert not example["rights"]["persist_text"] and not example["rights"]["export_text"]
+    assert not calls
+
+
+@pytest.mark.parametrize("episode", [0, 31, 52, "1", True, None, 1.5])
+def test_invalid_level2_episode_is_rejected_before_access(lesson, episode):
+    calls, _ = lesson
+    data = {**BASE, "work_ids": [voa.LEVEL2_WORK_ID], "voa_level2_episode": episode}
+    term = {"word": "hurry", "meaning": "서두름", "confirmed": True, "id": "test"}
+    for path, args in (("meanings", {"words": ["hurry"]}), ("recommendations", {}), ("search", {"term": term})):
+        assert CLIENT.post(f"/api/{path}", json={**data, **args}).status_code == 422
+    assert not calls
 
 
 def test_lesson_specific_meanings_links_and_isolation(lesson, monkeypatch):
@@ -264,12 +308,14 @@ def test_live_lesson_all_reviewed_expressions():
                 assert all(ex["source_url"] == voa.URL and ex["context"] and ex["explanation"] for ex in examples)
 
 
-@pytest.mark.skipif(os.getenv("VOA_SERIES_LIVE_TEST") != "1", reason="explicit check of all 52 lesson pages")
-@pytest.mark.parametrize("episode", range(1, 53))
-def test_live_episode(episode):
+@pytest.mark.skipif(os.getenv("VOA_SERIES_LIVE_TEST") != "1", reason="explicit check of all 82 lesson pages")
+@pytest.mark.parametrize("work_id,episode", [
+    (work_id, episode) for work_id, level in voa.LEVELS.items() for episode in voa.SERIES[level]
+])
+def test_live_episode(work_id, episode):
     from backend.adapters.reviewed import match_expression
 
-    source = voa.source(episode)
+    source = voa.source(episode, work_id=work_id)
     lines, _ = source.transcript.read()
     errors = []
     for item in source.expressions:
@@ -279,7 +325,9 @@ def test_live_episode(episode):
             if not match_expression(item, lines[frame], item.word) or len(lines[frame]) > 240:
                 errors.append((item.word, frame))
     assert not errors, (episode, errors)
-    data = {**BASE, "voa_episode": episode}
+    field = "voa_episode" if work_id == voa.WORK_ID else "voa_level2_episode"
+    opts = {"work_ids": [work_id], field: episode}
+    data = {**BASE, **opts}
     response = CLIENT.post("/api/recommendations", json=data)
     assert response.status_code == 200
     items = response.json()["items"]
@@ -288,7 +336,7 @@ def test_live_episode(episode):
     sample = items[0]
     choice = CLIENT.post("/api/meanings", json={**data, "words": [sample["word"]]}).json()["items"][0]["candidates"][0]
     assert choice["id"] == sample["dictionary_candidate_id"]
-    result = lookup(sample["word"], choice["definition"], voa_episode=episode)
+    result = lookup(sample["word"], choice["definition"], **opts)
     assert result["status"] == "complete" and result["selected_examples"]
     for ex in result["selected_examples"]:
         assert ex["episode"] == episode and ex["episode_title"] == source.episode_title

@@ -1,0 +1,14 @@
+{
+  "episode": 21,
+  "heading": "Lesson 21: Trash to Treasure, Part 1",
+  "digest": "9bbe85581695cf75cb47dfe896b893420f04dbe40211a6122559e6af3ce50f53",
+  "cues": [
+    {"row":4,"digest":"07011025312d054d28b2247d978ef458ae55c33434bbd3498b9d0f914b7ff8fb","translation":"또 혼잣말하는 거야?","context":"애슐리가 애나에게 혼자 말하고 있었는지 물어요.","terms":[["again","또","low","다시"],["talking to yourself","혼잣말하는 것","medium","혼잣말하다"]]},
+    {"row":5,"digest":"48f0bec86ab8ca69bf9b7df617cd62c2dfd0f7426a06b7f16d7548a2ef66582c","translation":"아니, 이번엔 아니야. 피트한테 말하고 있었어.","context":"애나가 방금 대화한 상대는 피트였다고 해요.","terms":[["this time","이번에","low","이번엔"],["not this time","이번엔 아니야","medium"]]},
+    {"row":7,"digest":"779245cccafaece59e71521292422a189a50249091c7aabb25986e3bb0ae9fff","translation":"잘 지내. 곧 생일이야! 그런데 아무한테도 말하지 말랬어.","context":"애나가 피트의 생일이 다가온다고 귀띔해요.","terms":[["birthday","생일","low"],["coming up","다가오는","medium","다가오다"],["anyone","아무나","low","누구에게도"]]},
+    {"row":11,"digest":"df7a1fe6d100cb5c07aac6ac7bdd3039809460468a4496827c955bb2a4b74446","translation":"뭐, 상관없어. 난 선물을 줄 거야. 어디서 좀 특별한 걸 살 수 있을까?","context":"애나가 피트에게 줄 색다른 선물을 찾고 있어요.","terms":[["present","선물","low"],["unique","독특한","medium","특별한"],["i don't care","상관없어","medium"]]},
+    {"row":12,"digest":"b20f1792a2c597e3c657d1e357a081bc8651bd02ce90868e867fd4a50926c25e","translation":"알지. 탱글우드 웍스야. 거기라면 분명 특별한 걸 찾을 수 있을 거야.","context":"애슐리가 선물을 사기 좋은 가게를 추천해요.","terms":[["definitely","분명히","medium","틀림없이"],["unique","독특한","medium","특별한"],["find","찾다","low"]]},
+    {"row":19,"digest":"cf3141da99cfe9741e93e9290f29bf2ba672cff9f308defb07a7a5087a7e8b33","translation":"와! 그거 정말 환경에 좋네요.","context":"애나가 환경에 도움이 된다는 점에 감탄해요.","terms":[["environment","환경","medium"],["good for","~에 좋은","low"]]},
+    {"row":21,"digest":"0bdca451d4f8991a69097b274b3d0da95912df10684f732aa98144b884d56a3d","translation":"좀 둘러봐도 될까요?","context":"애나가 가게를 구경해도 되는지 물어요.","terms":[["look around","둘러보다","low","구경하다"]]}
+  ]
+}

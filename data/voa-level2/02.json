@@ -1,0 +1,14 @@
+{
+  "episode": 2,
+  "heading": "Lesson 2: The Interview",
+  "digest": "406ac9de73ddd29afe70a8ba37ef249f73e696a6ad5ac09aa7727d126fb52b07",
+  "cues": [
+    {"row":9,"digest":"e426042fe26b2d88dd34b4e4a4d49302bd45560161177b8a99189ddb4b6bae30","translation":"음, 애나는 아주 쾌활하고 사람들과 잘 어울리잖아요. 전 애나가… 그렇지 않은 사람과 한 팀을 이뤘으면 해요.","context":"위버 씨가 애나와 성격이 다른 사람을 짝으로 원해요.","terms":[["cheerful","쾌활한","medium","명랑한"],["people person","사람들과 잘 어울리는 사람","high","사교적인 사람"],["team up with","~와 한 팀을 이루다","medium","~와 힘을 합치다"]]},
+    {"row":11,"digest":"c95e7c9608c4f9bf6c8b88370b93a4375c56731c3ca464fc8d8467973742e965","translation":"실례합니다. 이 의자 쓰고 계세요?","context":"미미가 의자를 써도 될지 정중하게 물어봐요.","terms":[["excuse me","실례합니다","low","저기요"],["chair","의자","low"]]},
+    {"row":13,"digest":"dbd5bb3663ec1d9ecb9f9e0a2010465c0513439b29b05e2660622b288caa3ba7","translation":"피트, 안녕하세요! 만나러 나와 줘서 고마워요.","context":"애나가 피트에게 시간을 내 줘서 고맙다고 해요.","terms":[["thanks for","~해 줘서 고마워요","low","~에 감사해요"]]},
+    {"row":14,"digest":"3a8845428409fc924c55ad9a5413154e1e7e55d9c73cd3874794c5be047cbe6c","translation":"뭘요. 그런데 애나, 저 시간이 별로 없어요. 일자리 찾느라 바쁘거든요.","context":"피트가 구직 중이라 오래 머물 수 없다고 해요.","terms":[["busy","바쁜","low"],["looking for work","일자리를 찾는 중인","medium","구직 중인"]]},
+    {"row":15,"digest":"f9fb4b86117e0120fbac414e75e8fe3b832480879774776a3d9b2b16f327c8ce","translation":"피트, 이 구인 광고들은 찢어서 버려도 돼요! 좋은 소식이 있거든요!","context":"애나가 반가운 소식이 있다며 구인 광고가 이제 필요 없다고 해요.","terms":[["want ads","구인 광고","medium","구인란"],["throw them away","그것들을 버리다","medium"],["good news","좋은 소식","low","기쁜 소식"]]},
+    {"row":16,"digest":"4cb94343fa540ba48711de12eda07f9de13ece275aab221f92f5e0b97dae342a","translation":"애나, 저 그 십자말풀이 하고 있었는데요.","context":"피트가 신문에서 실제로 보고 있던 게 무엇인지 밝혀요.","terms":[["working on","~을 하고 있는","medium","~에 매달리고 있는"],["crossword puzzle","십자말풀이","medium","가로세로 낱말 맞추기"]]},
+    {"row":17,"digest":"af098a152b5f6d06acca1b25858d0be29c21d2c8f4bafdf1d2fd16ea3814dbfb","translation":"아, 미안해요. 정말 미안해요. 피트, 십자말풀이는 잊어버려요. 제가 피트한테 일자리를 제안하려고요!","context":"애나가 사과한 뒤 피트를 만나자고 한 이유를 알려 줘요.","terms":[["sorry","미안해요","low","죄송해요"],["forget about","~은 잊어버리다","medium","~은 신경 끄다"],["job offer","일자리 제안","medium","채용 제안"]]}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "episode": 15,
+  "heading": "Lesson 15: Before and After",
+  "digest": "1ef60ce3454d98ad7c12c127dc34ca6c58406708cf3d7d929f30fd6f79a1f718",
+  "cues": [
+    {"row":1,"digest":"741d22ae49080215d0cea3e7093dc794349f592e1bb1fd462a3bc628738a8de7","translation":"페넬로페, 우리 둘 다 빨리 걷는 걸 좋아하긴 하지만, 속도 좀 줄이면 안 될까?","context":"애나가 함께 걷는 페넬로페에게 조금만 천천히 걷자고 부탁해요.","terms":[["even though","~이긴 하지만","medium","비록 ~이지만"],["both","둘 다","low"],["slow down","속도를 줄이다","medium","천천히 하다"],["a bit","조금","low","약간"]]},
+    {"row":2,"digest":"97f48b277dc7fe76362ba78b557f1486a9251d8d9cb04d3a4335cf4b2f08846a","translation":"안 돼! 너랑 같이 걸으니까 더 빨리 걷게 되는 것 같아.","context":"페넬로페는 애나와 함께 걸으면 오히려 속도가 난다고 해요.","terms":[["no way","안 돼","low","절대 안 돼"],["faster","더 빨리","low"]]},
+    {"row":9,"digest":"3e440b979120332f12723903a2db1029f70a643df193fdc2b025f45c720e9080","translation":"애나, 네가 더 느리네. 개인 트레이너를 고용해 보는 게 어때?","context":"페넬로페가 애나에게 전문가의 도움을 받아 보라고 권해요.","terms":[["maybe you should","~해 보는 게 어때","medium"],["hire","고용하다","medium"],["personal trainer","개인 트레이너","medium"]]},
+    {"row":10,"digest":"ee50ee4ed1a8288b6ec92a83009f512e1165a0e39e269c54f3bf7b57e1631866","translation":"그러면 좋겠다. 트레이너가 속보에 대해 잘 알기만 한다면 말이야.","context":"애나가 트레이너를 구할 때 중요하게 생각하는 조건을 말해요.","terms":[["as long as","~하기만 한다면","high","~하는 한"],["speed walking","속보","medium","빠르게 걷기"]]},
+    {"row":12,"digest":"fa0a9dc711622a60f9450defaf28a2ed4889ebba101083cb5161d70c26d37033","translation":"오늘 저녁에 집에 도착하자마자 할게! 고마워.","context":"애나가 집에 돌아가면 바로 하겠다고 약속해요.","terms":[["as soon as","~하자마자","medium"],["get home","집에 도착하다","low","집에 돌아오다"]]},
+    {"row":21,"digest":"cfa939d64ce65458c4671765fd58ad64022a0ca395473295b65926f4f053c39b","translation":"오늘은 너무 춥고 바람도 많이 불어서 훈련할 수 없어요.","context":"애나가 날씨 때문에 훈련하기 어렵다고 말해요.","terms":[["train","훈련하다","medium","운동하다"],["cold","추운","low"],["windy","바람이 많이 부는","low"]]}
+  ]
+}

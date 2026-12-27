@@ -105,7 +105,7 @@ export default function WorkCard({ work, selected, onSelect, disabled }: Props) 
         </span>
         <span className="work-check">{selected ? <Check size={17}/> : <Plus size={18}/>}</span>
         <div className="work-body">
-          <h3 title={title}>{title}</h3>
+          <h3 className={isVoa(work) ? 'voa-title' : undefined} title={title}>{title}</h3>
           <p className="work-meta" title={work.media_type === 'tv_series' ? t("TV 시리즈로 확인됐으며 실사·애니메이션 세부 유형은 미확인입니다.") : undefined}>
             {t(mediaNames[work.media_type] ?? work.media_type)}{work.year && <span>{work.year}</span>}
             <span>{shortRegion}</span>

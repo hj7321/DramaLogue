@@ -1,0 +1,13 @@
+{
+  "episode": 25,
+  "heading": "Lesson 25: Only Human",
+  "digest": "01023689b0a1dd364daf19ca300b67bf678d16f20f121a426998189015761be7",
+  "cues": [
+    {"row":5,"digest":"692e8c3eee3d31c866113f86f639f53ec5e8bee16e09f82d3b3e2df41e401bb1","translation":"방금 좋은 생각이 떠올랐어!","context":"번개 소녀가 문득 아이디어를 떠올려요.","terms":[["idea","생각","low","아이디어"],["just","방금","low"],["great idea","좋은 생각","low"]]},
+    {"row":13,"digest":"f4d041c7128b091b82b93ceb6631a5fd37e2de245e9f3a2e4ac08d16ceaaa1ba","translation":"내 초능력을 알아내려면 번개에 대해 배워야겠어!","context":"번개 소녀가 자기 능력을 이해할 방법을 생각해 내요.","terms":[["learn about","~에 대해 배우다","medium"],["lightning","번개","medium"],["need to","~해야 한다","low"]]},
+    {"row":15,"digest":"027ff2a54f6c2aa5f10cdfaa5ecc7c8a6e56a227985d51afea079f8d889edfbc","translation":"와. 번개가 한 번 치는 데는 보통 1초도 안 걸리네.","context":"번개 소녀가 번개가 얼마나 짧게 지속되는지 알고 놀라요.","terms":[["usually","보통","low","대개"],["less than","~보다 적은","medium","~미만"],["second","초","low"]]},
+    {"row":19,"digest":"d0d4457e3d85d2518a382e42b5c78ca55efa738d7e6de006b2055a5f1c3352f7","translation":"와! 이 초능력으로 배터리를 잔뜩 충전할 수 있겠어!","context":"번개 소녀가 자신의 능력을 쓸 방법을 떠올려요.","terms":[["charge","충전하다","medium"],["batteries","배터리","low","건전지"],["a lot of","많은","low"]]},
+    {"row":20,"digest":"526883df799b5fa67b35caa2b0193664198389becae1c0a521ce6c6151141b4a","translation":"도와줄 사람을 몇 시간째 찾던 그때, 드디어 기회가 찾아왔어요.","context":"해설자가 누군가를 도울 기회가 생겼다고 전해요.","terms":[["chance","기회","low"],["for hours","몇 시간 동안","medium"]]},
+    {"row":21,"digest":"db30ef0755d55c190877fa572f4506a9aa446ab5510c0a3a74df18c132be625e","translation":"여보세요? 여보세요? 미안해요. 다시 전화할게요. 휴대폰 배터리가 다 돼 가요.","context":"통화 중인 여성이 휴대폰 전원이 곧 꺼질 것 같아 양해를 구해요.","terms":[["call you back","다시 전화하다","medium","다시 전화할게요"],["my phone is dying","휴대폰 배터리가 다 돼 가요","high"],["phone","전화기","low","휴대폰"]]}
+  ]
+}

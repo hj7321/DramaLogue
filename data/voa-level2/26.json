@@ -1,0 +1,13 @@
+{
+  "episode": 26,
+  "heading": "Lesson 26: Look-alikes",
+  "digest": "871320dc845b7bb94e9e7fd5f2e8357a9c7a322b6fc61413eaafef9842dadf1a",
+  "cues": [
+    {"row":3,"digest":"3dd194f1fa184c10df27e273c55691e5b26bf9949b315d53a4ab9fd7b1e6d21b","translation":"어머, 피트. 이 사이에 뭐가 끼었어.","context":"애나가 피트에게 이 사이에 낀 것을 알려 줘요.","terms":[["teeth","이","low","치아"],["between","~ 사이에","low"],["something","무언가","low"]]},
+    {"row":8,"digest":"0943b6a4cfeeb69037a72599554d03aacac64bfb6846f38c7c720661e42e787c","translation":"정말? 잠깐, 지금 나 놀리는 거야?","context":"애나가 피트의 말이 장난인지 되물어요.","terms":[["wait","잠깐","low","기다려"],["making fun of","~을 놀리는","medium","놀리다"]]},
+    {"row":11,"digest":"b481dea3d0b18b7d09a80e4c5d8a66740f993ada929c0246f14a70089cafd588","translation":"분명 좋은 조언을 많이 해 줄 거야. 빨리 만나 보고 싶어.","context":"애나가 새로 온 사람에 대한 기대를 드러내요.","terms":[["i bet","분명 ~일 거야","medium"],["advice","조언","medium"],["can't wait to","빨리 ~하고 싶다","medium"],["meet","만나다","low"]]},
+    {"row":13,"digest":"ff08060ae32ae5ea3b8f1c1b4853d4f1cd02c6b62862fc51aacb94f26076294b","translation":"피트, 그분은 이제 막 왔잖아. 기회를 줘야지. 이름이 뭐야?","context":"애나가 새 동료를 좀 더 지켜보자고 말해요.","terms":[["chance","기회","low"],["give her a chance","그녀에게 기회를 주다","medium"],["have to","~해야 한다","low"]]},
+    {"row":16,"digest":"5b03a6c7ab353d218c85eec972ab62665175ad5d53d0310d940b9cda99d3b2f3","translation":"아니요. 그런데 얘기는 벌써 들었어요. 저희가 닮았다면서요?","context":"애나가 새 동료와 외모가 비슷하다는 말을 확인해요.","terms":[["look alike","닮다","medium","비슷하게 생기다"],["already","이미","low","벌써"]]},
+    {"row":18,"digest":"95a6afa693995eefb6accad8e10cb363507a196adf145ee48b7f9702cae5a415","translation":"새 직장에 오면 긴장하는 걸지도 몰라요. 아니면 수줍음이 많거나요. 섣불리 판단하지 말아요, 페넬로피.","context":"애나가 새 동료의 입장을 생각해 보자고 해요.","terms":[["shy","수줍은","low","수줍음이 많은"],["nervous","긴장한","medium"],["judge","판단하다","medium"],["let's not","~하지 말자","medium"]]}
+  ]
+}

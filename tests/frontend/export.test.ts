@@ -80,22 +80,24 @@ describe('Rights-aware exports',()=>{
  it('exports the numbered word, confirmed sense, source, context and explicit demo label',()=>{const text=vocabularyMarkdown([entry]);for(const value of ['[ 단어 7 ]','학습 언어: 영어','light — 빛','Carry the light.','https://example.org','장면 맥락','실제 드라마 대사 아님'])expect(text).toContain(value);});
  it('keeps chosen and supplemental examples in separate sections',()=>{const text=vocabularyMarkdown([{...entry,examples:[example,{...example,id:'extra',supplement_type:'격언'}]}]);expect(text).toContain('선택 작품 예문');expect(text).toContain('외부 보완 예문');});
  it('never leaks restricted text through Markdown, CSV or JSON exports',()=>{const noExport={...example,rights:{...example.rights,export_text:false}};const item={...entry,examples:[noExport]};expect(vocabularyMarkdown([item])).not.toContain(example.quote);expect(vocabularyCSV([item])).not.toContain(example.quote);const value=session();value.results[0].selected_examples=[noExport];expect(sessionsJSON([value])).not.toContain(example.quote);expect(sessionsMarkdown([value])).not.toContain(example.quote);});
- it('exports a VOA lesson with its episode title, without inventing a season or keeping the excerpt',()=>{
-   const pilot={...example,source_id:'voa-learning-english',episode:1,episode_title:'Welcome!',
+ it.each([[1, 1, 'Welcome!'], [2, 30, 'Dream a Little Dream']] as const)(
+  'exports Level %i with its episode title, without inventing a season or keeping the excerpt',(level,episode,episode_title)=>{
+   const pilot={...example,source_id:'voa-learning-english',episode,episode_title,work_title:`Let's Learn English - Level ${level}`,
      rights:{...example.rights,persist_text:false,export_text:false}};
    const item={...entry,examples:[pilot]};
    const journal=session();
    journal.results[0].selected_examples=[pilot];
    for(const locale of ['ko','en'] as const){
      for(const text of [vocabularyMarkdown([item],locale),vocabularyCSV([item],locale),sessionsMarkdown([journal],locale)]){
-       expect(text).toContain(locale==='ko'?'1화 · Welcome!':'Episode 1 · Welcome!');
+       expect(text).toContain(pilot.work_title);
+       expect(text).toContain(locale==='ko'?`${episode}화 · ${episode_title}`:`Episode ${episode} · ${episode_title}`);
        expect(text).toContain(locale==='ko'?'VOA 시범 연동에서는':'The VOA pilot exports');
        expect(text).toContain(pilot.source_url);
        expect(text).not.toMatch(/시즌|Season|Carry the light|빛을 가져가세요|창작 예문/);
      }
    }
    const saved=JSON.parse(sessionsJSON([journal])).sessions[0].results[0].selected_examples[0];
-   expect(saved).toMatchObject({episode:1,season:null,episode_title:'Welcome!',quote:'',segments:[],meaning:'',explanation:'',context:null});
+   expect(saved).toMatchObject({episode,season:null,episode_title,quote:'',segments:[],meaning:'',explanation:'',context:null});
  });
  it('escapes CSV formulas, quotes and newlines',()=>{const csv=vocabularyCSV([{...entry,word:'=HYPERLINK("bad")',meaning:'첫 줄\n두 번째 줄'}]);expect(csv).toContain('"\'=HYPERLINK(""bad"")"');expect(csv).toContain('"첫 줄\n두 번째 줄"');expect(csv.startsWith('\uFEFF')).toBe(true);});
 });

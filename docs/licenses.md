@@ -10,7 +10,7 @@ DramaLogue에서 작성한 소스 코드에는 루트의 [MIT License](../LICENS
 
 ## 포함된 데이터
 
-VOA Learning English(learningenglish.voanews.com)의 [Let's Learn English - Level 1 전 52화](https://learningenglish.voanews.com/p/5644.html)에서 VOA가 직접 제작한 영어 대화문 일부를 출처와 함께 표시합니다. [재사용 안내](https://learningenglish.voanews.com/p/6861.html)와 [저작권 안내](https://learningenglish.voanews.com/p/6021.html)를 참고했습니다. 제3자 자료와 로고·영상·음성·음악은 사용하지 않습니다.
+VOA Learning English(learningenglish.voanews.com)의 [Let's Learn English - Level 1 전 52화](https://learningenglish.voanews.com/p/5644.html)와 [Level 2 전 30화](https://learningenglish.voanews.com/p/6765.html)에서 VOA가 직접 제작한 영어 대화문 일부를 출처와 함께 표시합니다. [재사용 안내](https://learningenglish.voanews.com/p/6861.html)와 [저작권 안내](https://learningenglish.voanews.com/p/6021.html)를 참고했습니다. 제3자 자료와 로고·영상·음성·음악은 사용하지 않습니다.
 
 한국어 번역·장면 맥락은 DramaLogue가 작성했습니다. VOA 회차별 ‘작품 문맥 풀이’에는 DramaLogue의 MIT를, 사전 뜻에는 해당 사전의 라이선스를 표시합니다. [VOA 시범 운영 방침](sources.md#voa-learning-english)에 따라 학습장·단어장과 복사·내보내기에 표현, 확정한 뜻과 출처 링크만 남깁니다. 대사와 번역, 장면 맥락은 제외합니다.
 

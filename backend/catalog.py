@@ -89,12 +89,13 @@ def _overlay_work(
                 "has_timecodes": True, "accuracy": "전사 일부 검토 · 상영본 재생 위치 미확인",
                 "source_url": sita.URL, "rights": source["rights"],
             }])
-    elif (work["id"] == voa.WORK_ID and work.get("source_id") == voa.SOURCE_ID
+    elif (work["id"] in voa.LEVELS and work.get("source_id") == voa.SOURCE_ID
           and work.get("original_language") == "en"
-          and any(link["source_id"] == voa.SOURCE_ID and link["url"] == voa.DIRECTORY for link in valid_links)):
+          and work.get("source_url") == voa.DIRECTORIES[work["id"]]
+          and any(link["source_id"] == voa.SOURCE_ID and link["url"] == work["source_url"] for link in valid_links)):
         source = next((s for s in _read("sources.json", []) if s["id"] == voa.SOURCE_ID), None)
         if source:
-            assets = voa.assets(source["rights"])
+            assets = voa.assets(source["rights"], work["id"])
             work.update(status="original_verified", text_languages=["en"], verified_episode_count=len(assets), assets=assets)
             work["aliases"] = list(dict.fromkeys(work["aliases"] + [
                 name for asset in assets for name in (
@@ -190,7 +191,8 @@ def _connect() -> sqlite3.Connection:
     cache_dir = Path(tempfile.gettempdir()) / "dramalogue" if HOSTED else DATA
     cache_dir.mkdir(exist_ok=True)
     paths = [DATA / name for name in (
-        "catalog.json", "educational-series.json", "voa-lessons.json", "sources.json", "coverage.json", "discovered-works.json",
+        "catalog.json", "educational-series.json", "voa-lessons.json", "voa-level2-lessons.json",
+        "sources.json", "coverage.json", "discovered-works.json",
         "source-links.json", "work-images.json", "work-imdb.json", "import-progress.json",
     )]
     signature = tuple((p.stat().st_mtime_ns, p.stat().st_size) if p.exists() else (0, 0) for p in paths)

@@ -37,13 +37,13 @@ Initial real mode shows real metadata, no selected favorites. Demo toggle explic
 - [x] **온디맨드 검색 연결.** 작품·언어·판본·출처 URL과 확인한 구간 식별자를 등록한다. 사용자가 작품과 뜻을 확정하면 허용된 경로에서 원문과 단어의 의미를 대조해 최대 5개를 표시한다. 전문은 저장소나 검색 인덱스에 적재하지 않는다. 결과 유형은 ‘영어 대사 전사’로 표시하고, 검증한 대화 흐름을 장면 맥락으로 설명한다.
 - [x] **공개 전 통과 기준.** `hire → 고용하다`로 검색하면 원문에서 확인한 고용 제안 대사가 나오고, `hire → 빌리다`에서는 그 대사가 제외되어야 한다. 가사 구간도 결과에서 제외되어야 한다. 결과 카드 → 학습장 자동 기록 → 단어장 수동 저장 → 내보내기·복사 전 과정에서 작품명·저작자·출처·라이선스 링크를 확인한다. 한국어 번역에는 번역 사실과 동일한 라이선스를 표시한다.
 
-### VOA 영어 학습 시리즈 52개 회차
+### VOA 영어 학습 시리즈 82개 회차
 
-[Let's Learn English - Level 1](sources.md#voa-learning-english)의 작품 ID는 `voa:lets-learn-english-level-1`로 유지하고 `declared_episode_count`와 `verified_episode_count`는 각각 52로 기록한다. 사용자는 한 번에 하나의 회차를 선택한다. 회차 선택을 바꾸면 확정한 뜻과 이전 결과를 비우고 작품 순서는 유지한다.
+[Let's Learn English - Level 1](sources.md#voa-learning-english)의 작품 ID는 `voa:lets-learn-english-level-1`로 유지하고 `declared_episode_count`와 `verified_episode_count`는 각각 52로 기록한다. Level 2의 작품 ID는 `voa:lets-learn-english-level-2`이고 두 회차 수는 각각 30이다. 두 레벨을 함께 선택할 수 있고 레벨마다 한 회차씩 지정한다. 회차 선택을 바꾸면 확정한 뜻과 이전 결과를 비우고 작품 순서는 유지한다.
 
 - **원문 확인** — `backend/adapters/voa.py`는 선택한 회차의 공식 페이지를 검증한다. 접근 정책 확인 결과는 최대 1시간, 회차별 검증된 대사는 최대 60초까지 서버 프로세스에서 재사용한다. 원문 확인에 실패한 회차는 다른 회차의 대사로 대체하지 않는다.
-- **추천과 검색** — `/api/meanings`, `/api/recommendations`, `/api/search`가 `work_ids`와 `voa_episode`(1~52 정수, 기본값 1)를 함께 받는다. 1화의 `meet`, 2화의 `roommate`, 52화의 `share`로 각각 해당 회차의 추천·검색과 출처 연결을 검증한다.
-- **보존 검사** — VOA 검색 응답에는 `Cache-Control: no-store`를 적용한다. 학습장과 단어장에 기록할 때 표현·확정한 뜻과 출처 링크는 유지하고 예문의 원문·강조 구간·번역·장면 맥락은 제거한다. 새로고침 뒤의 기록과 복사·내보내기에서도 같은 범위를 확인한다. 공식 사이트에 접속하는 검사는 [검증 절차](../README.md#검증)에 따라 `VOA_LIVE_TEST=1`로 대표 회차를, `VOA_SERIES_LIVE_TEST=1`로 52화 전체를 검사한다.
+- **추천과 검색** — `/api/meanings`, `/api/recommendations`, `/api/search`가 `work_ids`와 `voa_episode`(Level 1, 1~52 정수), `voa_level2_episode`(Level 2, 1~30 정수)를 받는다. 기본값은 각각 1이다. Level 2는 1화의 `meeting`과 30화의 `hurry`를, Level 1은 1화의 `meet`, 2화의 `roommate`, 52화의 `share`로 각각 해당 회차의 추천·검색과 출처 연결을 검증한다.
+- **보존 검사** — VOA 검색 응답에는 `Cache-Control: no-store`를 적용한다. 학습장과 단어장에 기록할 때 표현·확정한 뜻과 출처 링크는 유지하고 예문의 원문·강조 구간·번역·장면 맥락은 제거한다. 새로고침 뒤의 기록과 복사·내보내기에서도 같은 범위를 확인한다. 공식 사이트에 접속하는 검사는 [검증 절차](../README.md#검증)에 따라 `VOA_LIVE_TEST=1`로 대표 회차를, `VOA_SERIES_LIVE_TEST=1`로 두 레벨의 82개 회차를 검사한다.
 
 ### 병행할 드라마 한 회차의 권리 문의
 
