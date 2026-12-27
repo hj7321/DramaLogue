@@ -27,21 +27,47 @@ RECHECK_INTERVAL_SECONDS = 60 * 60
 REVIEW_BYTES = 6400
 
 
+def _rate_store() -> tuple[str, str] | None:
+    """Resolve one complete REST credential pair. Only local development can use SQLite."""
+    hosted = os.getenv("VERCEL") == "1"
+    pairs = [("SITA_RATE_REDIS_URL", "SITA_RATE_REDIS_TOKEN")]
+    if hosted:
+        pairs.extend([
+            ("KV_REST_API_URL", "KV_REST_API_TOKEN"),
+            ("UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN"),
+        ])
+    for url_key, token_key in pairs:
+        url, token = os.getenv(url_key, "").strip(), os.getenv(token_key, "").strip()
+        if not url and not token:
+            continue
+        try:
+            endpoint = urlsplit(url)
+            valid = endpoint.scheme == "https" and endpoint.hostname and endpoint.username is None
+        except ValueError:
+            valid = False
+        if token and valid:
+            return url, token
+        # Never send a token from another integration to a partially configured URL.
+        break
+    else:
+        if not hosted:
+            return None
+    raise ProviderUnavailable("서버 간 공식 사이트 요청 간격을 조율하는 저장소 연결이 필요합니다.")
+
+
 def configured() -> bool:
-    url = os.getenv("SITA_RATE_REDIS_URL", "")
-    token = os.getenv("SITA_RATE_REDIS_TOKEN", "")
-    if not url and not token:
-        return os.getenv("VERCEL") != "1"
-    return bool(token and url.startswith("https://"))
+    try:
+        _rate_store()
+    except ProviderUnavailable:
+        return False
+    return True
 
 
 def _reserve_slot() -> bool:
     """Reserve a site-wide request slot before contacting the origin."""
-    redis_url = os.getenv("SITA_RATE_REDIS_URL", "")
-    token = os.getenv("SITA_RATE_REDIS_TOKEN", "")
-    if redis_url or token or os.getenv("VERCEL") == "1":
-        if not token or not redis_url or urlsplit(redis_url).scheme != "https":
-            raise ProviderUnavailable("서버 간 공식 사이트 요청 간격을 조율하는 저장소 연결이 필요합니다.")
+    store = _rate_store()
+    if store is not None:
+        redis_url, token = store
         response = httpx.post(redis_url, json=["SET", "dramalogue:sita:request", "1", "NX", "EX", COOLDOWN + 1],
                               headers={"Authorization": f"Bearer {token}"}, timeout=4, follow_redirects=False)
         response.raise_for_status()

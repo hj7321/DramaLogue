@@ -120,21 +120,28 @@ def test_source_problem_is_not_zero_results_or_fallback(reviewed, monkeypatch, p
     assert result.links[0].url == sita.URL and not result.searched_work_ids
 
 
-def test_distributed_deployment_needs_shared_rate_gate(monkeypatch):
+@pytest.fixture
+def vercel_store(monkeypatch):
     monkeypatch.setenv("VERCEL", "1")
-    for key in ("SITA_RATE_REDIS_URL", "SITA_RATE_REDIS_TOKEN"):
-        monkeypatch.delenv(key, raising=False)
+    for prefix in ("SITA_RATE_REDIS", "KV_REST_API", "UPSTASH_REDIS_REST"):
+        for suffix in ("URL", "TOKEN"):
+            monkeypatch.delenv(f"{prefix}_{suffix}", raising=False)
+
+
+def test_distributed_deployment_needs_shared_rate_gate(vercel_store):
     assert not sita.configured()
     with pytest.raises(ProviderUnavailable):
         sita._reserve_slot()
 
 
-def test_shared_gate_requires_atomic_grant_and_sends_no_query_data(monkeypatch):
-    monkeypatch.setenv("SITA_RATE_REDIS_URL", "https://rate.example.test")
-    monkeypatch.setenv("SITA_RATE_REDIS_TOKEN", "test-only")
+@pytest.mark.parametrize("prefix", ["SITA_RATE_REDIS", "KV_REST_API", "UPSTASH_REDIS_REST"])
+def test_shared_gate_requires_atomic_grant_and_sends_no_query_data(monkeypatch, vercel_store, prefix):
+    monkeypatch.setenv(f"{prefix}_URL", "https://rate.example.test")
+    monkeypatch.setenv(f"{prefix}_TOKEN", "test-only")
     grants = iter(["OK", None])
 
     def post(url, *, json, headers, timeout, follow_redirects):
+        assert url == "https://rate.example.test"
         assert json == ["SET", "dramalogue:sita:request", "1", "NX", "EX", 11]
         assert not follow_redirects and headers["Authorization"] == "Bearer test-only"
         return httpx.Response(200, json={"result": next(grants)}, request=httpx.Request("POST", url))
@@ -144,9 +151,36 @@ def test_shared_gate_requires_atomic_grant_and_sends_no_query_data(monkeypatch):
     assert not sita._reserve_slot()
 
 
+@pytest.mark.parametrize("url,token", [
+    ("https://rate.example.test", ""), ("", "token"), ("http://rate.example.test", "token"),
+    ("https://", "token"), ("https://[", "token"), ("https://user@rate.example.test", "token"),
+])
+def test_partial_or_invalid_override_never_uses_marketplace_credentials(monkeypatch, vercel_store, url, token):
+    monkeypatch.setenv("KV_REST_API_URL", "https://kv.example.test")
+    monkeypatch.setenv("KV_REST_API_TOKEN", "marketplace-only")
+    monkeypatch.setenv("SITA_RATE_REDIS_URL", url)
+    monkeypatch.setenv("SITA_RATE_REDIS_TOKEN", token)
+    monkeypatch.setattr(httpx, "post", lambda *args, **kwargs: pytest.fail("invalid credentials"))
+    assert not sita.configured()
+    with pytest.raises(ProviderUnavailable):
+        sita._reserve_slot()
+
+
+def test_vercel_uses_custom_pair_first_and_ignores_read_only_token(monkeypatch, vercel_store):
+    monkeypatch.setenv("KV_REST_API_URL", "https://kv.example.test")
+    monkeypatch.setenv("KV_REST_API_READ_ONLY_TOKEN", "read-only")
+    assert not sita.configured()
+    monkeypatch.setenv("KV_REST_API_TOKEN", "marketplace-only")
+    monkeypatch.setenv("SITA_RATE_REDIS_URL", "https://rate.example.test")
+    monkeypatch.setenv("SITA_RATE_REDIS_TOKEN", "test-only")
+    assert sita._rate_store() == ("https://rate.example.test", "test-only")
+
+
 def test_local_gate_survives_separate_connections(monkeypatch, tmp_path):
     for key in ("VERCEL", "SITA_RATE_REDIS_URL", "SITA_RATE_REDIS_TOKEN"):
         monkeypatch.delenv(key, raising=False)
+    monkeypatch.setenv("KV_REST_API_URL", "https://kv.example.test")
+    monkeypatch.setenv("KV_REST_API_TOKEN", "marketplace-only")
     monkeypatch.setattr(sita, "__file__", str(tmp_path / "backend" / "adapters" / "sita.py"))
     clock = iter([100.0, 109.0, 111.0])
     monkeypatch.setattr(sita.time, "time", lambda: next(clock))

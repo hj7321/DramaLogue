@@ -53,7 +53,11 @@
 
 **확정한 뜻으로 검색하기**를 다시 누르면 같은 탭에서 모드·언어·선택 작품과 순서·단어·확정한 뜻 및 뜻 출처가 같은 데모와 Sita 검색 결과를 최대 1시간 재사용합니다. Sita 결과는 서버에서 공식 원문과 접근 정책을 확인한 뒤 남은 유효기간까지만 재사용합니다. 만료 시각은 처음 정해진 시각을 따릅니다. 탭은 최대 64개 결과를 메모리에 보관하며, 새로고침하거나 탭을 닫으면 비워집니다. VOA 결과는 탭에 캐시하지 않으며, 오류·부분 결과·권리 차단 응답도 다음 검색에서 다시 요청합니다. 검색 버튼을 누를 때마다 학습장에는 새 기록이 생기며, **검색 결과 다시 보기**는 기존 기록을 엽니다.
 
-Vercel과 같이 여러 서버가 동시에 요청할 수 있는 환경은 전체 서버가 같은 요청 간격을 지키도록 Redis REST 저장소의 서버 전용 `SITA_RATE_REDIS_URL`, `SITA_RATE_REDIS_TOKEN`을 설정합니다(HTTPS POST, Redis `SET NX EX` 지원). Vercel에서 이 설정이 없으면 해당 영화는 링크로만 안내합니다. Redis에는 요청 간격 키만 기록하며 검색어와 대사 본문은 보내지 않습니다.
+Sita의 공식 사이트 요청 간격은 로컬에서는 SQLite로, Vercel에서는 Redis REST의 `SET NX EX`로 관리합니다. Redis에는 11초 후 사라지는 요청 간격 키 하나만 기록합니다. 검색어와 대사 본문은 전송하지 않습니다.
+
+Vercel에서는 [Upstash for Redis](https://upstash.com/docs/redis/howto/vercelintegration)를 프로젝트의 Production 환경에 기본 접두사로 연결한 뒤 다시 배포합니다. 서버가 `KV_REST_API_URL`과 `KV_REST_API_TOKEN`을 자동으로 읽습니다. 기존 Upstash 연동의 `UPSTASH_REDIS_REST_URL`과 `UPSTASH_REDIS_REST_TOKEN`도 지원합니다. 키를 로컬로 복사할 필요가 없습니다.
+
+별도 저장소를 쓰려면 서버에 `SITA_RATE_REDIS_URL`과 `SITA_RATE_REDIS_TOKEN`을 함께 설정하세요. 이 두 값이 우선합니다. 주소는 HTTPS REST 엔드포인트여야 하며 토큰에 쓰기 권한이 필요합니다. 설정이 누락되거나 불완전하면 Vercel에서는 공식 원문 링크만 제공합니다. 배포 후 실제 카탈로그에서 영화를 선택하고 `hire`를 ‘고용하다’로 검색해 원문 확인 예문이 표시되는지 점검합니다.
 
 ## 작품 속 표현 둘러보기
 
